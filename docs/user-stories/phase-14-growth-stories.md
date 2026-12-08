@@ -59,6 +59,8 @@ feature request.
 
 **1 SP · S4 (US-72 symmetry follow-up, post-1.0)**
 
+**Status: ✅ Resolved (2026-06-14)** — commit `8f9a68c`.
+
 > As a user who deleted a wantlist record locally and chose to remove it from
 > Discogs too,
 > I want re-importing my Discogs wantlist to flag that record as pending removal
