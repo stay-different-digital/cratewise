@@ -284,6 +284,7 @@ void main() {
 
         await tester.pumpWidget(_buildSubjectWithRouter());
 
+        expect(find.text('Review sync changes'), findsOneWidget);
         expect(find.text('Import Collection from Discogs'), findsOneWidget);
         expect(find.text('Import Wishlist from Discogs'), findsOneWidget);
         expect(find.text('Export Collection to Discogs'), findsOneWidget);

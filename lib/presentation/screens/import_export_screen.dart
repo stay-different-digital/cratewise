@@ -56,6 +56,7 @@ class ImportExportScreen extends StatelessWidget {
         child: LayoutBuilder(
           builder: (context, constraints) => _ActionBody(
             isWide: constraints.maxWidth >= _kWideBreakpoint,
+            onReviewSync: () => context.push(AppRoutes.syncPreview),
             onImportCollection: () => context.push(AppRoutes.importCollection),
             onImportWishlist: () => context.push(AppRoutes.importWishlist),
             onExportCollection: () => context.push(AppRoutes.exportCollection),
@@ -103,6 +104,7 @@ class _ActionConfig {
 class _ActionBody extends StatelessWidget {
   const _ActionBody({
     required this.isWide,
+    required this.onReviewSync,
     required this.onImportCollection,
     required this.onImportWishlist,
     required this.onExportCollection,
@@ -116,6 +118,7 @@ class _ActionBody extends StatelessWidget {
   });
 
   final bool isWide;
+  final VoidCallback onReviewSync;
   final VoidCallback onImportCollection;
   final VoidCallback onImportWishlist;
   final VoidCallback onExportCollection;
@@ -128,6 +131,12 @@ class _ActionBody extends StatelessWidget {
   final VoidCallback onViewPendingDeletions;
 
   List<_ActionConfig> get _discogsActions => [
+    _ActionConfig(
+      icon: Icons.sync_alt,
+      title: 'Review sync changes',
+      badge: null,
+      onTap: (ctx) => onReviewSync(),
+    ),
     _ActionConfig(
       icon: Icons.cloud_download_outlined,
       title: 'Import Collection from Discogs',

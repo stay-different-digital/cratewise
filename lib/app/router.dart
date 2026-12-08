@@ -21,6 +21,7 @@ import '../presentation/screens/release_detail_screen.dart';
 import '../presentation/screens/saved_searches_screen.dart';
 import '../presentation/screens/search_screen.dart';
 import '../presentation/screens/settings_screen.dart';
+import '../presentation/screens/sync_preview_screen.dart';
 import '../presentation/screens/wishlist_detail_screen.dart';
 import '../presentation/screens/wishlist_screen.dart';
 import '../shared/route_observer.dart';
@@ -51,6 +52,7 @@ abstract final class AppRoutes {
   static const importWishlistCsv =
       '/settings/import-export/wishlist-csv-import';
   static const failedActions = '/settings/failed-actions';
+  static const syncPreview = '/settings/import-export/sync';
   static const duplicates = '/settings/duplicates';
 
   // Build typed paths for parameterised routes.
@@ -180,6 +182,10 @@ GoRouter createAppRouter({bool showOnboarding = false}) => GoRouter(
                     GoRoute(
                       path: 'history',
                       builder: (_, _) => const ImportExportHistoryScreen(),
+                    ),
+                    GoRoute(
+                      path: 'sync',
+                      builder: (_, _) => const SyncPreviewScreen(),
                     ),
                     GoRoute(
                       path: 'pending-deletions',
