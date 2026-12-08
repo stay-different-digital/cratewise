@@ -1667,7 +1667,7 @@ secrets require it)".
 
 **8 SP · S4 (post-1.0 growth)**
 
-**Status: In Progress**
+**Status: ✅ Resolved (2026-12-08)** — v1.5.0, in drie delen (`d8b5f90`, `c7743a2`, `39ba9e8`). Wijzigingsrichting via een basislijn per item (schema 14); gesynchroniseerde velden: media-/hoesconditie en notities. Live getest met release 1758356 (toegevoegd en weer verwijderd). Beperking: Discogs kan notities op de verlanglijst niet leegmaken; dat wordt als mislukt gemeld.
 
 > Als gebruiker die zowel in Cratewise als op Discogs wijzigingen maakt,
 > wil ik vooraf zien welke lokale en remote wijzigingen gesynchroniseerd worden,
