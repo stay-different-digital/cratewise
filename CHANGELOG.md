@@ -10,6 +10,24 @@ The detailed pre-1.0 development history (134 incremental entries) lives in
 
 ---
 
+## [1.5.0] — 2026-12-08
+
+### Added
+
+- **Review sync changes (US-119)** — Settings → Import & Export → Review sync
+  changes compares your collection and wishlist with Discogs before anything
+  is written: new here, new on Discogs, changed here, changed on Discogs,
+  awaiting removal, to link, conflicts and values Cratewise can't store.
+  Media/sleeve condition and notes now sync both ways. For every conflict you
+  choose: keep mine, use Discogs, or skip; removing from Discogs is always
+  opt-in. A sync that stops halfway can simply be run again; it shows up in
+  the import & export history.
+
+### Changed
+
+- Database schema 14: every record remembers the values both sides agreed on
+  at the last sync, so Cratewise can tell which side changed.
+
 ## [1.4.4] — 2026-12-08
 
 ### Added
