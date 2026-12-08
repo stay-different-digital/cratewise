@@ -1,3 +1,5 @@
+import '../../../domain/models/sync_fields.dart';
+
 class DiscogsCollectionPageDto {
   const DiscogsCollectionPageDto({
     required this.page,
@@ -42,10 +44,15 @@ class DiscogsCollectionItemDto {
     required this.genres,
     this.year,
     this.thumbUrl,
+    this.fields = const SyncFields(),
   });
 
   final int releaseId;
   final int instanceId;
+
+  /// Media/sleeve condition and notes: Discogs' default collection fields
+  /// 1, 2 and 3 (US-119).
+  final SyncFields fields;
   final String dateAdded;
   final int rating;
   final int folderId;
@@ -123,6 +130,20 @@ class DiscogsCollectionItemDto {
           [],
       year: info['year'] as int?,
       thumbUrl: (thumb != null && thumb.isNotEmpty) ? thumb : null,
+      fields: _fields(json['notes']),
+    );
+  }
+
+  static SyncFields _fields(Object? notes) {
+    final byId = <int, String>{
+      if (notes is List)
+        for (final n in notes.whereType<Map<String, dynamic>>())
+          if (n['field_id'] is int) n['field_id'] as int: '${n['value'] ?? ''}',
+    };
+    return SyncFields(
+      media: byId[1] ?? '',
+      sleeve: byId[2] ?? '',
+      notes: byId[3] ?? '',
     );
   }
 }

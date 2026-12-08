@@ -1,3 +1,4 @@
+import 'sync_fields.dart';
 import 'dart:convert';
 
 import 'sync_status.dart';
@@ -34,6 +35,7 @@ class WishlistItem {
     this.targetPrice,
     this.notes,
     this.syncStatus = SyncStatus.localOnly,
+    this.syncBaseline,
   });
 
   final String id;
@@ -50,6 +52,10 @@ class WishlistItem {
   final WishlistPriority priority;
   final String? notes;
   final SyncStatus syncStatus;
+
+  /// Values both sides agreed on at the last two-way sync (US-119); null
+  /// until the first sync.
+  final SyncFields? syncBaseline;
   final DateTime createdAt;
   final DateTime updatedAt;
 
@@ -68,6 +74,7 @@ class WishlistItem {
     'priority': priority.name,
     'notes': notes,
     'syncStatus': syncStatus.name,
+    if (syncBaseline != null) 'syncBaseline': syncBaseline!.toJson(),
     'createdAt': createdAt.toIso8601String(),
     'updatedAt': updatedAt.toIso8601String(),
   };
@@ -87,6 +94,9 @@ class WishlistItem {
     priority: WishlistPriority.values.byName(json['priority'] as String),
     notes: json['notes'] as String?,
     syncStatus: SyncStatus.values.byName(json['syncStatus'] as String),
+    syncBaseline: json['syncBaseline'] == null
+        ? null
+        : SyncFields.fromJson(json['syncBaseline'] as Map<String, dynamic>),
     createdAt: DateTime.parse(json['createdAt'] as String),
     updatedAt: DateTime.parse(json['updatedAt'] as String),
   );
@@ -115,6 +125,7 @@ class WishlistItem {
     WishlistPriority? priority,
     String? notes,
     SyncStatus? syncStatus,
+    SyncFields? syncBaseline,
     DateTime? createdAt,
     DateTime? updatedAt,
   }) {
@@ -133,6 +144,7 @@ class WishlistItem {
       priority: priority ?? this.priority,
       notes: notes ?? this.notes,
       syncStatus: syncStatus ?? this.syncStatus,
+      syncBaseline: syncBaseline ?? this.syncBaseline,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
     );

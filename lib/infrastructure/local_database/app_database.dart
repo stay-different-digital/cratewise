@@ -12,6 +12,7 @@ import '../../domain/models/import_export_status.dart';
 import '../../domain/models/release_detail.dart';
 import '../../domain/models/retry_action.dart';
 import '../../domain/models/saved_search.dart';
+import '../../domain/models/sync_fields.dart';
 import '../../domain/models/sync_status.dart';
 import '../../domain/models/wishlist_item.dart';
 
@@ -41,6 +42,17 @@ class StringListConverter extends TypeConverter<List<String>, String> {
 
   @override
   String toSql(List<String> value) => jsonEncode(value);
+}
+
+class SyncFieldsConverter extends TypeConverter<SyncFields, String> {
+  const SyncFieldsConverter();
+
+  @override
+  SyncFields fromSql(String fromDb) =>
+      SyncFields.fromJson(jsonDecode(fromDb) as Map<String, dynamic>);
+
+  @override
+  String toSql(SyncFields value) => jsonEncode(value.toJson());
 }
 
 class TrackListConverter extends TypeConverter<List<ReleaseTrack>, String> {
@@ -201,6 +213,8 @@ class CollectionItems extends Table {
   TextColumn get syncStatus =>
       text().nullable().map(const SyncStatusConverter())();
   IntColumn get discogsInstanceId => integer().nullable()();
+  TextColumn get syncBaseline =>
+      text().nullable().map(const SyncFieldsConverter())();
   DateTimeColumn get createdAt => dateTime()();
   DateTimeColumn get updatedAt => dateTime()();
 
@@ -225,6 +239,8 @@ class WishlistItems extends Table {
   TextColumn get notes => text().nullable()();
   TextColumn get syncStatus =>
       text().nullable().map(const SyncStatusConverter())();
+  TextColumn get syncBaseline =>
+      text().nullable().map(const SyncFieldsConverter())();
   DateTimeColumn get createdAt => dateTime()();
   DateTimeColumn get updatedAt => dateTime()();
 
@@ -366,7 +382,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 13;
+  int get schemaVersion => 14;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -412,6 +428,15 @@ class AppDatabase extends _$AppDatabase {
       // v11 simply never get them.
       if (from < 12) {
         await m.createTable(savedSearches);
+      }
+      // US-119: last-synced Discogs values. collection_items has existed
+      // since v1; add the column before the v11–12 rebuild below, because
+      // that rebuild copies every current column.
+      if (from < 14) {
+        await m.addColumn(collectionItems, collectionItems.syncBaseline);
+        if (from >= 2) {
+          await m.addColumn(wishlistItems, wishlistItems.syncBaseline);
+        }
       }
       if (from >= 11 && from < 13) {
         // Rebuild collection_items with the current columns, copying all

@@ -17,7 +17,7 @@ void main() {
 
   setUpAll(() => verifier = SchemaVerifier(GeneratedHelper()));
 
-  const latest = 13;
+  const latest = 14;
 
   test('schemaVersion matches the newest dumped schema', () async {
     final db = AppDatabase(DatabaseConnection(NativeDatabase.memory()));

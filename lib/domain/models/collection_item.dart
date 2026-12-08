@@ -1,3 +1,4 @@
+import 'sync_fields.dart';
 import 'dart:convert';
 
 import 'sync_status.dart';
@@ -58,6 +59,7 @@ class CollectionItem {
     this.notes,
     this.storageLocation,
     this.syncStatus = SyncStatus.localOnly,
+    this.syncBaseline,
     this.discogsInstanceId,
   });
 
@@ -82,6 +84,10 @@ class CollectionItem {
   final List<String> tags;
   final String? storageLocation;
   final SyncStatus syncStatus;
+
+  /// Values both sides agreed on at the last two-way sync (US-119); null
+  /// until the first sync.
+  final SyncFields? syncBaseline;
   final DateTime createdAt;
   final DateTime updatedAt;
 
@@ -102,6 +108,7 @@ class CollectionItem {
     'tags': tags,
     'storageLocation': storageLocation,
     'syncStatus': syncStatus.name,
+    if (syncBaseline != null) 'syncBaseline': syncBaseline!.toJson(),
     'createdAt': createdAt.toIso8601String(),
     'updatedAt': updatedAt.toIso8601String(),
     'discogsInstanceId': discogsInstanceId,
@@ -128,6 +135,9 @@ class CollectionItem {
     tags: (json['tags'] as List<dynamic>).cast<String>(),
     storageLocation: json['storageLocation'] as String?,
     syncStatus: SyncStatus.values.byName(json['syncStatus'] as String),
+    syncBaseline: json['syncBaseline'] == null
+        ? null
+        : SyncFields.fromJson(json['syncBaseline'] as Map<String, dynamic>),
     createdAt: DateTime.parse(json['createdAt'] as String),
     updatedAt: DateTime.parse(json['updatedAt'] as String),
     // Payloads stored before US-165 may still carry DJ fields; ignored.
@@ -159,6 +169,7 @@ class CollectionItem {
     List<String>? tags,
     String? storageLocation,
     SyncStatus? syncStatus,
+    SyncFields? syncBaseline,
     DateTime? createdAt,
     DateTime? updatedAt,
     int? discogsInstanceId,
@@ -180,6 +191,7 @@ class CollectionItem {
       tags: tags ?? this.tags,
       storageLocation: storageLocation ?? this.storageLocation,
       syncStatus: syncStatus ?? this.syncStatus,
+      syncBaseline: syncBaseline ?? this.syncBaseline,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
       discogsInstanceId: discogsInstanceId ?? this.discogsInstanceId,

@@ -1,3 +1,4 @@
+import 'package:cratewise/domain/models/sync_fields.dart';
 import 'package:cratewise/domain/models/collection_item.dart';
 import 'package:cratewise/domain/models/sync_status.dart';
 import 'package:cratewise/infrastructure/local_database/app_database.dart';
@@ -213,6 +214,14 @@ void main() {
         final fetched = await repo.getById('sync-upd');
         expect(fetched!.syncStatus, SyncStatus.synced);
       });
+    });
+
+    test('syncBaseline round-trips and starts as null (US-119)', () async {
+      await repo.add(makeItem());
+      expect((await repo.getById(makeItem().id))!.syncBaseline, isNull);
+      const baseline = SyncFields(media: 'Mint (M)', notes: 'n');
+      await repo.update(makeItem().copyWith(syncBaseline: baseline));
+      expect((await repo.getById(makeItem().id))!.syncBaseline, baseline);
     });
   });
 }

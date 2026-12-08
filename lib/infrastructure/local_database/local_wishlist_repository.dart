@@ -74,6 +74,7 @@ class LocalWishlistRepository implements WishlistRepository {
       priority: row.priority,
       notes: row.notes,
       syncStatus: row.syncStatus ?? SyncStatus.localOnly,
+      syncBaseline: row.syncBaseline,
       createdAt: row.createdAt,
       updatedAt: row.updatedAt,
     );
@@ -95,6 +96,7 @@ class LocalWishlistRepository implements WishlistRepository {
       priority: Value(item.priority),
       notes: Value(item.notes),
       syncStatus: Value(item.syncStatus),
+      syncBaseline: Value(item.syncBaseline),
       createdAt: Value(item.createdAt),
       updatedAt: Value(item.updatedAt),
     );
