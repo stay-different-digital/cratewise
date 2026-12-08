@@ -10,6 +10,8 @@ Verhaalvolgorde: US-112 → US-113 → US-114 (elk bouwt voort op de vorige).
 
 ### US-112: Stel i18n-infrastructuur op met flutter_localizations
 
+**Status: ✅ Resolved (2026-06-18, b27812f)**
+
 **Priority: Medium · 3 SP**
 
 > Als ontwikkelaar,
@@ -62,6 +64,8 @@ Geen nieuwe dependency nodig. Dit is de door Flutter officieel aanbevolen aanpak
 
 ### US-113: Vertaal kernsschermen naar alle vijf talen
 
+**Status: ✅ Resolved (2026-06-18, 38ad47a)**
+
 **Priority: Medium · 5 SP**
 
 > Als gebruiker die de app in zijn eigen taal wil gebruiken,
@@ -107,6 +111,8 @@ Alle vertalingen worden professioneel aangeleverd of via een vertaalservice beoo
 ---
 
 ### US-114: Taalvoorkeur instellen in het instellingenscherm
+
+**Status: ✅ Resolved (2026-06-18, 1353078)**
 
 **Priority: Medium · 3 SP**
 
