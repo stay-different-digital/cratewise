@@ -10,6 +10,14 @@ The detailed pre-1.0 development history (134 incremental entries) lives in
 
 ---
 
+## [1.6.0] — 2026-12-08
+
+### Added
+- iPad keyboard shortcuts (US-122): ⌘F search, ⌘1–⌘5 switch tabs, ⌘, settings,
+  ⌘[ or Esc back, ⌘/ shows the list. Ctrl works the same on other keyboards.
+- iPad drag-and-drop (US-122): long-press a wishlist card and drop it on
+  Collection in the side bar to move it into your collection.
+
 ## [1.5.0] — 2026-12-08
 
 ### Added
