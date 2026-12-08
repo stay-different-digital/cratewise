@@ -141,3 +141,61 @@ Bouwt voort op US-112 en US-113. Standaard volgt de app de apparaattaal (met fal
 - [ ] Sluit de app, open opnieuw — verifieer dat Duits behouden blijft.
 - [ ] Schakel terug naar "Apparaatinstelling" — verifieer dat de apparaattaal weer actief is.
 - [ ] Wissel snel tussen twee talen — verifieer dat de UI direct en zonder crash omschakelt.
+
+---
+
+### US-181: Alle zichtbare teksten vertalen, ook op schermen van na fase 15
+
+**Priority: Medium · 8 SP**
+
+> Als gebruiker die de app in het Nederlands (of Duits, Frans, Spaans) gebruikt,
+> wil ik dat elk scherm in mijn taal staat,
+> zodat ik geen mix van mijn taal en Engels zie.
+
+**Context:**
+US-113 vertaalde in juni 2026 alleen de kernschermen; detailschermen,
+import/export, onboarding en SnackBars vielen buiten scope ("fase 2"). Stories
+van daarna (o.a. filters/sorteren, statistieken, sync-preview US-119,
+duplicaten US-120, sneltoetsen US-122) voegden nieuwe Engelse teksten toe, ook
+weer op de kernschermen. Een telling op 2026-12-08 vond ongeveer 300 hardcoded
+teksten in 29 bestanden onder `lib/presentation`; de ARB-bestanden hebben
+ongeveer 90 sleutels. Grootste bestanden: de drie detailschermen, beide
+filter sheets, import/export (inclusief preview-, historie- en
+verwijderschermen) en statistieken.
+
+**Aanpak (slices, elk een eigen commit):**
+1. Kernschermen terug op nul: Zoeken, Collectie, Verlanglijst, Instellingen,
+   navigatie, filter sheets.
+2. Detailschermen (release, collectie, verlanglijst) en statistieken.
+3. Import/export en alle subschermen, sync-preview, duplicaten,
+   mislukte acties, wachtende verwijderingen.
+4. SnackBars, dialogen, onboarding en de sneltoetsenlijst.
+5. Een test die nieuwe hardcoded teksten tegenhoudt (zie AC).
+
+**Acceptance criteria:**
+- Alle voor de gebruiker zichtbare teksten in `lib/presentation` komen uit
+  `AppLocalizations`; uitzonderingen alleen voor debuglabels, Discogs-data
+  (artiest, titel, labels) en technische waarden (bijv. `⌘F`, bestandsnamen).
+- `app_en.arb`, `app_nl.arb`, `app_de.arb`, `app_fr.arb` en `app_es.arb`
+  bevatten elke sleutel; geen ontbrekende vertalingen (`flutter gen-l10n`
+  meldt geen untranslated messages).
+- Teksten met aantallen gebruiken ICU-plurals (bijv. "1 change" / "3 changes")
+  in plaats van string-concatenatie.
+- Een test (of check in `tool/ci_local.sh`) faalt bij een nieuwe hardcoded
+  `Text('…')`, `tooltip: '…'`, `label: '…'` of `title: '…'` met Engelse tekst in
+  `lib/presentation`, met een expliciete allowlist voor de uitzonderingen.
+- Bestaande widget-tests blijven groen; per slice minstens één test die een
+  scherm in het Nederlands rendert en een vertaalde tekst controleert.
+- Lange vertalingen (Duits) passen op een smal scherm (320 px) zonder
+  overflow; gecontroleerd met een widget-test op de drukste schermen
+  (detail, sync-preview, filter sheet).
+
+**Vertalingen:**
+Vertalingen door Claude; Fred controleert de Nederlandse teksten. De eis uit
+US-113 ("geen machine-only vertalingen voor de store-release") vervalt omdat
+er geen store-releases meer zijn en de app voor eigen gebruik is.
+
+**Buiten scope:**
+- Nieuwe talen.
+- Vertalen van Discogs-data of foutmeldingen die letterlijk van de Discogs API
+  komen.
