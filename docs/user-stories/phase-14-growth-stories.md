@@ -1619,6 +1619,8 @@ US-85 en bij voorkeur US-116.
 
 **8 SP · S4 (post-1.0 growth, security-sensitive)**
 
+**Status: ⏸ Geparkeerd (2026-12-08)** — wacht op Freds beslissing over hosting, kosten en beheer van de backend proxy. Tot die tijd blijft inloggen met een persoonlijk token de enige manier.
+
 > Als gebruiker,
 > wil ik mijn Discogs-account kunnen verbinden via een normale login-flow,
 > zodat ik geen personal access token hoef te kopiëren uit Discogs developer
@@ -1705,6 +1707,8 @@ bredere sync-preview en conflictafhandeling.
 ### US-120: Duplicaatdetectie en review
 
 **5 SP · S5 (post-1.0 growth)**
+
+**Status: In Progress**
 
 > Als verzamelaar,
 > wil ik mogelijke dubbele records in mijn collectie en verlanglijst kunnen
