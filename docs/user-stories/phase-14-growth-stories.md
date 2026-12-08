@@ -1131,6 +1131,8 @@ US-88's README); the Discogs disclaimer stays in the site footer.
 
 ### US-91: Fix the failing GitHub Pages build (Jekyll vs the Eleventy Actions workflow)
 
+**Status: ✅ Resolved (2026-12-08)** — Pages Source staat op "GitHub Actions" (build_type `workflow`); deploy van 18efcf9 geslaagd, site geeft 200.
+
 **2 SP · S5 (CI / release — release-blocking: the public site does not deploy)**
 
 > As the maintainer publishing the Cratewise site,
@@ -1619,7 +1621,7 @@ US-85 en bij voorkeur US-116.
 
 **8 SP · S4 (post-1.0 growth, security-sensitive)**
 
-**Status: ⏸ Geparkeerd (2026-12-08)** — wacht op Freds beslissing over hosting, kosten en beheer van de backend proxy. Tot die tijd blijft inloggen met een persoonlijk token de enige manier.
+**Status: ❌ Vervallen (2026-12-08)** — Fred wil geen backend proxy voor dit project. Inloggen met een persoonlijk Discogs-token blijft de enige manier.
 
 > Als gebruiker,
 > wil ik mijn Discogs-account kunnen verbinden via een normale login-flow,
