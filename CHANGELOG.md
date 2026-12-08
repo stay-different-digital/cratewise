@@ -10,6 +10,21 @@ The detailed pre-1.0 development history (134 incremental entries) lives in
 
 ---
 
+## [1.4.4] — 2026-12-08
+
+### Added
+
+- **Possible duplicates (US-120)** — Settings → Possible duplicates lists
+  records that may be in your collection or wishlist twice: the same Discogs
+  release, or the same artist, title and year on different releases. Each
+  group shows the differences (condition, location, tags, notes, sync status,
+  priority, target price). Nothing is merged or deleted automatically; open an
+  item to delete it, or mark the group as "Keep as multiple copies" to hide it.
+
+### Security
+
+- Website build tools: `ws` updated to 8.23.1 (US-180).
+
 ## [1.4.3] — 2026-11-18
 
 ### Changed
