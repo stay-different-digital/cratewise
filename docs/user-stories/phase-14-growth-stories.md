@@ -1797,7 +1797,8 @@ bredere sync-preview en conflictafhandeling.
 ⌘[/Esc, ⌘/ voor de lijst; Ctrl werkt ook), Split View-resize getest en
 drag-and-drop van verlanglijstkaart naar Collection in de zijbalk.
 Flutter kan de iPadOS ⌘-ingedrukt-overlay niet vullen; ⌘/ toont daarom een
-eigen overzicht. Handmatige QA op een fysieke iPad staat nog open [Fred].
+eigen overzicht. Handmatige QA op een fysieke iPad bewust overgeslagen
+(Fred, 2026-12-08: iPad heeft geen prioriteit; aangenomen dat het werkt).
 
 **8 SP · S5 (post-1.0 growth)**
 
