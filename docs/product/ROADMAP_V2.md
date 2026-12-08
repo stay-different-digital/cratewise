@@ -141,11 +141,14 @@ Done criteria:
 
 ## Phase 14: Growth (post-1.0)
 
+Status: done (2026-12-08, v1.6.0). US-118 (OAuth) dropped: no backend proxy
+for this project; login stays with a personal Discogs token.
+
 Possible features, to be prioritised after 1.0:
 
 - Collection statistics and insights (US-115).
 - Advanced filters (US-116) and saved searches (US-117).
-- Full Discogs OAuth login flow (US-118, with backend proxy if secrets require it).
+- ~~Full Discogs OAuth login flow (US-118)~~ — dropped 2026-12-08.
 - Two-way sync improvements between local data and Discogs (US-72, US-119).
 - Duplicate detection (US-120).
 - DJ fields: BPM, key, energy, gig crates (US-121).

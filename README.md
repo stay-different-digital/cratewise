@@ -31,12 +31,18 @@ not affiliated with or endorsed by Discogs.
 - **Collection statistics** in their own tab.
 - **Discogs import/export** — sync your collection and wantlist both ways,
   including opt-in deletion sync.
+- **Sync preview** — review every difference with Discogs (condition, sleeve,
+  notes) and choose per conflict: keep yours, use Discogs, or skip.
+- **Duplicate detection** — find records that are in your collection or
+  wishlist more than once, and ignore false matches.
 - **Automatic sync (opt-in)** — new records go to Discogs as you add them, and
   records added on Discogs come in when the app opens.
 - **CSV import/export** for moving data in and out.
 - **Offline-first** local storage — browse and edit without a connection.
 - **Thumbnail caching** for fast, low-bandwidth artwork.
 - **Sync status** and **failed-action retry** so nothing is silently lost.
+- **Keyboard shortcuts and drag-and-drop** on tablets: ⌘F search, ⌘1–⌘5 tabs,
+  ⌘/ lists them all; drag a wishlist card onto Collection to move it.
 
 ## Platforms
 
