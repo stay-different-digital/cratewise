@@ -213,6 +213,7 @@ class _SearchScreenState extends State<SearchScreen> with RouteAware {
     _savedSearchRepository = widget.savedSearchRepository ?? repos?.savedSearch;
     _controller.addListener(_onQueryChanged);
     searchTabReselectedNotifier.addListener(_onTabReselected);
+    searchFocusRequestedNotifier.addListener(_focusNode.requestFocus);
     _loadMembership();
     _loadVinylOnly();
     _shakeSub = (widget.accelerometerStream ?? accelerometerEventStream())
@@ -527,6 +528,7 @@ class _SearchScreenState extends State<SearchScreen> with RouteAware {
     _debounce?.cancel();
     _shakeSub?.cancel();
     searchTabReselectedNotifier.removeListener(_onTabReselected);
+    searchFocusRequestedNotifier.removeListener(_focusNode.requestFocus);
     _focusNode.dispose();
     _controller.dispose();
     super.dispose();

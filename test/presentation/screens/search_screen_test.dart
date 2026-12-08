@@ -2037,6 +2037,27 @@ void main() {
     });
   });
 
+  testWidgets('⌘F focus request focuses the box and keeps the query (US-122)', (
+    tester,
+  ) async {
+    final service = _RecordingSearchService(
+      page1: [_kindOfBlue],
+      page2: const [],
+    );
+    await tester.pumpWidget(_buildScreen(service));
+    await submitSearch(tester, 'blue note');
+    await tester.pumpAndSettle();
+    FocusManager.instance.primaryFocus?.unfocus();
+    await tester.pump();
+
+    searchFocusRequestedNotifier.value++;
+    await tester.pump();
+
+    final field = tester.widget<TextField>(find.byType(TextField));
+    expect(field.focusNode!.hasFocus, isTrue);
+    expect(field.controller!.text, 'blue note');
+  });
+
   group('SearchScreen — re-tapping the Search tab clears it (US-139)', () {
     void reselectSearchTab() => searchTabReselectedNotifier.value++;
     String fieldText(WidgetTester tester) =>

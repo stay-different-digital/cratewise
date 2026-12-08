@@ -1791,7 +1791,11 @@ bredere sync-preview en conflictafhandeling.
 
 ### US-122: iPad powerfeatures voor drag-and-drop, toetsenbord en multitasking
 
-**Status: In Progress**
+**Status: In Progress** — slice 1–2 klaar (2026-12-08): sneltoetsen (⌘F, ⌘1–5,
+⌘, , ⌘[/Esc, ⌘/ voor de lijst; Ctrl werkt ook) en Split View-resize getest.
+Open: drag-and-drop (slice 3) en handmatige QA op een fysieke iPad.
+Flutter kan de iPadOS ⌘-ingedrukt-overlay niet vullen; ⌘/ toont daarom een
+eigen overzicht.
 
 **8 SP · S5 (post-1.0 growth)**
 

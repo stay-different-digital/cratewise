@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
@@ -7,6 +8,18 @@ import '../widgets/app_nav_rail.dart';
 
 const _kWideBreakpoint = 700.0;
 const _kSearchTab = 0;
+const _kSettingsTab = 4;
+
+/// Shortcut list shown by ⌘/ (US-122). Flutter can't fill the iPadOS ⌘-hold
+/// overlay, so this dialog is how the shortcuts are discovered.
+const _kShortcutHelp = [
+  ('⌘F', 'Search'),
+  ('⌘1 – ⌘5', 'Switch tab'),
+  ('⌘,', 'Settings'),
+  ('⌘[ or Esc', 'Back'),
+  ('Return', 'Open the focused item'),
+  ('⌘/', 'Show keyboard shortcuts'),
+];
 
 class HomeShellScreen extends StatelessWidget {
   const HomeShellScreen({super.key, required this.navigationShell});
@@ -24,8 +37,76 @@ class HomeShellScreen extends StatelessWidget {
     navigationShell.goBranch(index, initialLocation: reselected);
   }
 
+  /// ⌘ on Apple keyboards, Ctrl elsewhere (Android tablets, simulators).
+  static Iterable<SingleActivator> _cmd(LogicalKeyboardKey key) => [
+    SingleActivator(key, meta: true),
+    SingleActivator(key, control: true),
+  ];
+
+  Map<ShortcutActivator, VoidCallback> _bindings(BuildContext context) {
+    void back() {
+      final router = GoRouter.of(context);
+      if (router.canPop()) router.pop();
+    }
+
+    const digits = [
+      LogicalKeyboardKey.digit1,
+      LogicalKeyboardKey.digit2,
+      LogicalKeyboardKey.digit3,
+      LogicalKeyboardKey.digit4,
+      LogicalKeyboardKey.digit5,
+    ];
+    return {
+      for (final a in _cmd(LogicalKeyboardKey.keyF))
+        a: () {
+          // initialLocation pops an open detail, so the box is visible.
+          navigationShell.goBranch(_kSearchTab, initialLocation: true);
+          searchFocusRequestedNotifier.value++;
+        },
+      for (final (i, key) in digits.indexed)
+        for (final a in _cmd(key)) a: () => _onTabSelected(i),
+      for (final a in _cmd(LogicalKeyboardKey.comma))
+        a: () => _onTabSelected(_kSettingsTab),
+      for (final a in _cmd(LogicalKeyboardKey.bracketLeft)) a: back,
+      const SingleActivator(LogicalKeyboardKey.escape): back,
+      for (final a in _cmd(LogicalKeyboardKey.slash))
+        a: () => _showShortcutHelp(context),
+    };
+  }
+
+  static void _showShortcutHelp(BuildContext context) {
+    showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Keyboard shortcuts'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final (keys, action) in _kShortcutHelp)
+              ListTile(dense: true, title: Text(action), trailing: Text(keys)),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text('Close'),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    // Focus sits above the tabs, so the shortcuts work wherever focus is
+    // inside the shell, including in text fields (US-122).
+    return CallbackShortcuts(
+      bindings: _bindings(context),
+      child: Focus(autofocus: true, child: _buildLayout(context)),
+    );
+  }
+
+  Widget _buildLayout(BuildContext context) {
     final isWide = MediaQuery.sizeOf(context).width >= _kWideBreakpoint;
 
     if (isWide) {
