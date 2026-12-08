@@ -1402,6 +1402,8 @@ git@github.com:itris/cratewise.git` (GitHub redirects regardless).
 
 **Priority: Low · 2 SP**
 
+**Status: ✅ Resolved (2026-06-18)** — commit `b0e2834`.
+
 > Als gebruiker die op het Zoekscherm staat,
 > wil ik dat de app naar de detailpagina van Rick Astley's "Never Gonna Give You Up" navigeert als ik mijn telefoon schud,
 > zodat er een verborgen verrassing zit in de app.
@@ -1428,6 +1430,8 @@ De Discogs-release is release ID `1758356` (Rick Astley – Never Gonna Give You
 
 **Priority: Low · 2 SP**
 
+**Status: ✅ Resolved (2026-06-18)** — commit `479284a`.
+
 > Als gebruiker die op het Collectiescherm staat,
 > wil ik dat de app me naar een willekeurige plaat uit mijn collectie brengt als ik mijn telefoon schud,
 > zodat ik op een speelse manier een plaat ontdek om te draaien.
@@ -1453,6 +1457,8 @@ De collectie is beschikbaar via de bestaande `LocalCollectionRepository`. Willek
 ### US-111: Easter egg — schud op Verlanglijstscherm → willekeurige plaat
 
 **Priority: Low · 2 SP**
+
+**Status: ✅ Resolved (2026-06-18)** — commit `3d9ae7a`.
 
 > Als gebruiker die op het Verlanglijstscherm staat,
 > wil ik dat de app me naar een willekeurige plaat uit mijn verlanglijst brengt als ik mijn telefoon schud,
