@@ -327,6 +327,7 @@ class _JobCard extends StatelessWidget {
     ImportExportJobType.csvCollectionImport => 'Added',
     ImportExportJobType.csvWishlistImport => 'Added',
     ImportExportJobType.autoSyncWithDiscogs => 'Sent',
+    ImportExportJobType.twoWaySyncWithDiscogs => 'Synced',
     _ => 'Exported',
   };
 

@@ -8,7 +8,8 @@ enum ImportExportJobType {
   csvCollectionImport,
   csvWishlistImport,
   // Stored by name, so adding a value needs no schema change.
-  autoSyncWithDiscogs;
+  autoSyncWithDiscogs,
+  twoWaySyncWithDiscogs;
 
   String get label => switch (this) {
     importCollectionFromDiscogs => 'Import collection from Discogs',
@@ -20,5 +21,6 @@ enum ImportExportJobType {
     csvCollectionImport => 'Import collection from CSV',
     csvWishlistImport => 'Import wishlist from CSV',
     autoSyncWithDiscogs => 'Automatic sync with Discogs',
+    twoWaySyncWithDiscogs => 'Two-way sync with Discogs',
   };
 }

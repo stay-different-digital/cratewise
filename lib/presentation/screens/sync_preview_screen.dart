@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/app_repositories.dart';
+import '../../application/use_cases/apply_sync_changes_use_case.dart';
 import '../../application/use_cases/fetch_sync_preview_use_case.dart';
 import '../../domain/models/pending_discogs_deletion.dart';
 import '../../domain/models/sync_preview.dart';
@@ -10,10 +11,11 @@ import '../../domain/models/sync_status.dart';
 /// local lists and Discogs would do, and lets the user pick a direction for
 /// every record that needs one. Opening this screen never writes anything.
 class SyncPreviewScreen extends StatefulWidget {
-  const SyncPreviewScreen({super.key, this.fetchUseCase});
+  const SyncPreviewScreen({super.key, this.fetchUseCase, this.applyUseCase});
 
   /// Injected only for testing.
   final FetchSyncPreviewUseCase? fetchUseCase;
+  final ApplySyncChangesUseCase? applyUseCase;
 
   @override
   State<SyncPreviewScreen> createState() => _SyncPreviewScreenState();
@@ -33,6 +35,9 @@ class _SyncPreviewScreenState extends State<SyncPreviewScreen> {
   /// The user's choice per change; missing means [SyncChange.defaultChoice].
   final _choices = <SyncChange, SyncChoice>{};
 
+  /// Progress while syncing; null when idle.
+  (int, int)? _progress;
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -40,13 +45,61 @@ class _SyncPreviewScreenState extends State<SyncPreviewScreen> {
   }
 
   FetchSyncPreviewUseCase _useCase() {
+    if (widget.fetchUseCase case final injected?) return injected;
     final repos = AppRepositoriesScope.of(context);
-    return widget.fetchUseCase ??
-        FetchSyncPreviewUseCase(
-          collection: repos.collection,
-          wishlist: repos.wishlist,
-          deletions: repos.pendingDeletion,
-        );
+    return FetchSyncPreviewUseCase(
+      collection: repos.collection,
+      wishlist: repos.wishlist,
+      deletions: repos.pendingDeletion,
+    );
+  }
+
+  ApplySyncChangesUseCase _applyUseCase() {
+    if (widget.applyUseCase case final injected?) return injected;
+    final repos = AppRepositoriesScope.of(context);
+    return ApplySyncChangesUseCase(
+      collection: repos.collection,
+      wishlist: repos.wishlist,
+      deletions: repos.pendingDeletion,
+      jobs: repos.importExportJob,
+      rows: repos.importExportRowResult,
+    );
+  }
+
+  int _toApply(SyncPreview p) => [...p.collection, ...p.wishlist]
+      .where(
+        (c) =>
+            c.kind != SyncChangeKind.unsupported &&
+            choiceFor(c) != SyncChoice.skip,
+      )
+      .length;
+
+  Future<void> _apply(SyncPreview preview) async {
+    setState(() => _progress = (0, 0));
+    final result = await _applyUseCase().execute(
+      preview,
+      Map.of(_choices),
+      onProgress: (i, n) {
+        if (mounted) setState(() => _progress = (i, n));
+      },
+    );
+    if (!mounted) return;
+    final message = switch (result) {
+      ApplySyncNoToken() => 'Link your Discogs account in Settings to sync.',
+      ApplySyncDone(:final applied, :final failed, :final stoppedEarly) => [
+        'Synced $applied.',
+        if (failed > 0) '$failed failed.',
+        if (stoppedEarly) 'Stopped early; try again to finish.',
+      ].join(' '),
+    };
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
+    setState(() {
+      _progress = null;
+      _result = null;
+    });
+    await _load();
   }
 
   Future<void> _load() async {
@@ -87,6 +140,26 @@ class _SyncPreviewScreenState extends State<SyncPreviewScreen> {
     return Scaffold(
       appBar: AppBar(title: const Text('Review sync changes')),
       body: SafeArea(top: false, child: _body(context)),
+      bottomNavigationBar: switch (_result) {
+        SyncPreviewReady(:final preview) when !preview.isEmpty => SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: switch (_progress) {
+              (final i, final n) => Text(
+                'Syncing $i of $n…',
+                textAlign: TextAlign.center,
+              ),
+              null => FilledButton(
+                onPressed: _toApply(preview) == 0
+                    ? null
+                    : () => _apply(preview),
+                child: Text('Sync ${_toApply(preview)} changes'),
+              ),
+            },
+          ),
+        ),
+        _ => null,
+      },
     );
   }
 

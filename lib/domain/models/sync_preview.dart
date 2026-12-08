@@ -46,6 +46,10 @@ class SyncChange {
     this.local,
     this.remote,
     this.reason,
+    this.year,
+    this.thumbUrl,
+    this.dateAdded,
+    this.folderId,
   });
 
   final SyncChangeKind kind;
@@ -64,6 +68,13 @@ class SyncChange {
   final SyncFields? remote;
 
   final SyncConflictReason? reason;
+
+  /// Discogs details, set when the record is on Discogs; used to create the
+  /// local item and to address the collection instance's folder.
+  final int? year;
+  final String? thumbUrl;
+  final DateTime? dateAdded;
+  final int? folderId;
 
   /// Whether the user must pick a direction before anything is written.
   /// Removing something from Discogs is destructive, so it is opt-in too.

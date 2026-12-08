@@ -51,6 +51,7 @@ List<SyncChange> diffCollection({
         title: pair.title,
         localId: pair.id,
         instanceId: r.instanceId,
+        folderId: r.folderId,
       );
       if (change != null) changes.add(change);
     } else if (copies != null && copies.isNotEmpty) {
@@ -67,6 +68,8 @@ List<SyncChange> diffCollection({
           instanceId: r.instanceId,
           local: SyncFields.ofCollection(copy),
           remote: r.fields,
+          folderId: r.folderId,
+          dateAdded: DateTime.tryParse(r.dateAdded),
         ),
       );
     } else {
@@ -153,6 +156,9 @@ List<SyncChange> diffWishlist({
           artist: r.artist,
           title: r.title,
           remote: remoteFields,
+          year: r.year,
+          thumbUrl: r.thumbUrl,
+          dateAdded: DateTime.tryParse(r.dateAdded),
         ),
       );
     }
@@ -187,6 +193,7 @@ SyncChange? _comparePair({
   required String title,
   required String localId,
   int? instanceId,
+  int? folderId,
 }) {
   if (local == remote) return null;
   SyncChange make(SyncChangeKind kind, [SyncConflictReason? reason]) =>
@@ -200,6 +207,7 @@ SyncChange? _comparePair({
         local: local,
         remote: remote,
         reason: reason,
+        folderId: folderId,
       );
 
   final remoteChanged = baseline == null || remote != baseline;
@@ -230,6 +238,10 @@ SyncChange _remoteOnly(DiscogsCollectionItemDto r, SyncChangeKind kind) =>
       title: r.title,
       instanceId: r.instanceId,
       remote: r.fields,
+      folderId: r.folderId,
+      year: r.year,
+      thumbUrl: r.thumbUrl,
+      dateAdded: DateTime.tryParse(r.dateAdded),
     );
 
 SyncChange _localOnly(

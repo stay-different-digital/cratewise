@@ -1,4 +1,5 @@
 import 'package:cratewise/app/app_repositories.dart';
+import 'package:cratewise/application/use_cases/apply_sync_changes_use_case.dart';
 import 'package:cratewise/application/use_cases/fetch_sync_preview_use_case.dart';
 import 'package:cratewise/domain/models/collection_item.dart';
 import 'package:cratewise/domain/models/sync_fields.dart';
@@ -14,6 +15,27 @@ class _Fetch implements FetchSyncPreviewUseCase {
   final FetchSyncPreviewResult result;
   @override
   Future<FetchSyncPreviewResult> execute() async => result;
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _Apply implements ApplySyncChangesUseCase {
+  Map<SyncChange, SyncChoice>? choices;
+  @override
+  Future<ApplySyncResult> execute(
+    SyncPreview preview,
+    Map<SyncChange, SyncChoice> choices, {
+    void Function(int current, int total)? onProgress,
+  }) async {
+    this.choices = choices;
+    return const ApplySyncDone(
+      applied: 2,
+      skipped: 0,
+      failed: 0,
+      stoppedEarly: false,
+    );
+  }
+
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
@@ -121,5 +143,38 @@ void main() {
   testWidgets('no linked account points to Settings', (tester) async {
     await _pump(tester, const SyncPreviewNoToken());
     expect(find.textContaining('Link your Discogs account'), findsOneWidget);
+  });
+
+  testWidgets('Sync sends the choices, reports and reloads', (tester) async {
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    final apply = _Apply();
+    await tester.pumpWidget(
+      AppRepositoriesScope(
+        repositories: AppRepositories(db),
+        child: MaterialApp(
+          home: SyncPreviewScreen(
+            fetchUseCase: _Fetch(
+              const SyncPreviewReady(
+                SyncPreview(collection: [_conflict, _remoteNew], wishlist: []),
+              ),
+            ),
+            applyUseCase: apply,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    // The conflict defaults to Skip, so only the remote-new record counts.
+    expect(find.text('Sync 1 changes'), findsOneWidget);
+
+    await tester.tap(find.text('Keep mine'));
+    await tester.pumpAndSettle();
+    expect(find.text('Sync 2 changes'), findsOneWidget);
+
+    await tester.tap(find.text('Sync 2 changes'));
+    await tester.pumpAndSettle();
+    expect(apply.choices, {_conflict: SyncChoice.keepLocal});
+    expect(find.text('Synced 2.'), findsOneWidget);
   });
 }

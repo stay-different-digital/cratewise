@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('ImportExportJobType', () {
-    test('has all nine expected values', () {
+    test('has all ten expected values', () {
       expect(
         ImportExportJobType.values,
         unorderedEquals([
@@ -16,6 +16,7 @@ void main() {
           ImportExportJobType.csvCollectionImport,
           ImportExportJobType.csvWishlistImport,
           ImportExportJobType.autoSyncWithDiscogs,
+          ImportExportJobType.twoWaySyncWithDiscogs,
         ]),
       );
     });
@@ -42,6 +43,7 @@ void main() {
           ImportExportJobType.csvCollectionImport => 'csvCollectionImport',
           ImportExportJobType.csvWishlistImport => 'csvWishlistImport',
           ImportExportJobType.autoSyncWithDiscogs => 'autoSyncWithDiscogs',
+          ImportExportJobType.twoWaySyncWithDiscogs => 'twoWaySyncWithDiscogs',
         };
         expect(label, isNotEmpty);
       }

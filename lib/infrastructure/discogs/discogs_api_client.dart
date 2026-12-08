@@ -221,6 +221,56 @@ class DiscogsApiClient {
     ];
   }
 
+  /// Sets one collection field (US-119) of a collection instance: field 1
+  /// is media condition, 2 sleeve condition, 3 notes. An empty [value]
+  /// clears it. Returns normally on success (HTTP 204).
+  Future<void> editCollectionField(
+    String username, {
+    required int folderId,
+    required int releaseId,
+    required int instanceId,
+    required int fieldId,
+    required String value,
+    required String token,
+  }) async {
+    await _write(
+      (uri, headers) => _client.post(uri, headers: headers),
+      '/users/$username/collection/folders/$folderId/releases/$releaseId'
+      '/instances/$instanceId/fields/$fieldId'
+      '?${Uri(queryParameters: {'value': value}).query}',
+      token,
+      expectedStatus: 204,
+    );
+  }
+
+  /// Replaces the notes of a release already on the wantlist (US-119) and
+  /// returns the notes Discogs stored. Discogs reads them from a JSON body
+  /// only, and ignores an empty value (it can't clear notes), so callers
+  /// must compare the result. Returns on HTTP 200.
+  Future<String> editWantlistNotes(
+    String username,
+    int releaseId,
+    String notes,
+    String token,
+  ) async {
+    final response = await _write(
+      (uri, headers) => _client.post(
+        uri,
+        headers: {...headers, 'Content-Type': 'application/json'},
+        body: jsonEncode({'notes': notes}),
+      ),
+      '/users/$username/wants/$releaseId',
+      token,
+      expectedStatus: 200,
+    );
+    try {
+      final body = jsonDecode(response.body) as Map<String, dynamic>;
+      return body['notes'] as String? ?? '';
+    } catch (_) {
+      return '';
+    }
+  }
+
   /// Removes [releaseId] from the authenticated user's Discogs wantlist.
   ///
   /// Returns normally on success (HTTP 204); throws an [AppError] subtype on
