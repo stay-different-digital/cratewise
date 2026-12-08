@@ -1667,6 +1667,8 @@ secrets require it)".
 
 **8 SP · S4 (post-1.0 growth)**
 
+**Status: In Progress**
+
 > Als gebruiker die zowel in Cratewise als op Discogs wijzigingen maakt,
 > wil ik vooraf zien welke lokale en remote wijzigingen gesynchroniseerd worden,
 > zodat ik conflicten bewust kan oplossen zonder data kwijt te raken.
