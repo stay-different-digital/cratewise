@@ -1791,6 +1791,8 @@ bredere sync-preview en conflictafhandeling.
 
 ### US-122: iPad powerfeatures voor drag-and-drop, toetsenbord en multitasking
 
+**Status: In Progress**
+
 **8 SP · S5 (post-1.0 growth)**
 
 > Als iPad-gebruiker,
