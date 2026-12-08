@@ -142,3 +142,5 @@ graphify-out/
 .serena/
 .remember/
 skills-lock.json
+
+.codex/
