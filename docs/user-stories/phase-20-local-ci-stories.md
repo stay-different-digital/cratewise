@@ -348,7 +348,9 @@ Na US-172 staat het communityprofiel van GitHub op 85%; alleen een code of condu
 
 ### US-180: Resterende npm-kwetsbaarheden in `site/` oplossen
 
-**Status: ⛔ Blocked — wacht op een gepatchte `picomatch` (2026-11-18)**
+**Status: ✅ Resolved (2026-12-08)** — `npm audit` meldt geen `picomatch`-meldingen meer, ook al is er geen nieuwe versie uitgekomen (4.0.7 is nog steeds de nieuwste), dus de advisory is waarschijnlijk aangepast. Wel kwam er een nieuwe melding bij: `ws` 8.21.0 (GHSA-37g9-w4hg-h9qr, via `@11ty/eleventy-dev-server`). Met `npm audit fix` gaat `ws` naar 8.23.1; alleen `package-lock.json` verandert. Daarna meldt `npm audit` 0 kwetsbaarheden en bouwt de site.
+
+_Eerder: ⛔ Blocked — wacht op een gepatchte `picomatch` (2026-11-18)._
 
 Uitgezocht: alle 9 meldingen komen van één advisory, [GHSA-fc5q-39xc-vjpf](https://github.com/advisories/GHSA-fc5q-39xc-vjpf) (ReDoS in `picomatch` via herhaalde extglobs). Kwetsbaar zijn **alle versies t/m 4.0.7**, en 4.0.7 is de nieuwste; er is nog geen gepatchte versie. `npm audit fix` meldt wel een fix, maar die bestaat niet: het hoogt Eleventy op van 3.1.6 naar 3.1.8 (site bouwt identiek) en dat geeft 10 in plaats van 9 meldingen. Teruggedraaid; er is niets gewijzigd.
 
