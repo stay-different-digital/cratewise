@@ -1708,7 +1708,7 @@ bredere sync-preview en conflictafhandeling.
 
 **5 SP · S5 (post-1.0 growth)**
 
-**Status: In Progress**
+**Status: ✅ Resolved (2026-12-08)** — v1.4.4. Soft match = artist/title/year (lokale items hebben geen barcode). Genegeerde groepen staan als JSON-lijst in de bestaande key-value store.
 
 > Als verzamelaar,
 > wil ik mogelijke dubbele records in mijn collectie en verlanglijst kunnen
