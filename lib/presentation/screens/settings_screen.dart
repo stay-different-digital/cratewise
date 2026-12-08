@@ -87,6 +87,17 @@ class SettingsScreen extends StatelessWidget {
         const SizedBox(height: 8),
         ListTile(
           contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.content_copy_outlined),
+          title: const Text('Possible duplicates'),
+          subtitle: const Text(
+            'Review records that may be in your lists twice',
+          ),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => context.push(AppRoutes.duplicates),
+        ),
+        const SizedBox(height: 8),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
           leading: const Icon(Icons.bookmarks_outlined),
           title: const Text('Saved searches & filters'),
           subtitle: const Text('Manage your saved searches and filter sets'),

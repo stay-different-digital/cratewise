@@ -11,6 +11,7 @@ import '../presentation/screens/export_preview_screen.dart';
 import '../presentation/screens/import_preview_screen.dart';
 import '../presentation/screens/collection_screen.dart';
 import '../presentation/screens/collection_statistics_screen.dart';
+import '../presentation/screens/duplicates_screen.dart';
 import '../presentation/screens/failed_actions_screen.dart';
 import '../presentation/screens/home_shell_screen.dart';
 import '../presentation/screens/import_export_history_screen.dart';
@@ -50,6 +51,7 @@ abstract final class AppRoutes {
   static const importWishlistCsv =
       '/settings/import-export/wishlist-csv-import';
   static const failedActions = '/settings/failed-actions';
+  static const duplicates = '/settings/duplicates';
 
   // Build typed paths for parameterised routes.
   static String searchRelease(int releaseId, {String? artist, String? title}) {
@@ -222,6 +224,10 @@ GoRouter createAppRouter({bool showOnboarding = false}) => GoRouter(
                 GoRoute(
                   path: 'failed-actions',
                   builder: (_, _) => const FailedActionsScreen(),
+                ),
+                GoRoute(
+                  path: 'duplicates',
+                  builder: (_, _) => const DuplicatesScreen(),
                 ),
               ],
             ),
