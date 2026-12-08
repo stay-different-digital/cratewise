@@ -1,4 +1,11 @@
+import 'package:cratewise/application/use_cases/add_to_collection_use_case.dart';
+import 'package:cratewise/application/use_cases/move_wishlist_to_collection_use_case.dart';
+import 'package:cratewise/domain/models/wishlist_item.dart';
+import 'package:cratewise/infrastructure/local_database/app_database.dart';
+import 'package:cratewise/infrastructure/local_database/local_collection_repository.dart';
+import 'package:cratewise/infrastructure/local_database/local_wishlist_repository.dart';
 import 'package:cratewise/l10n/app_localizations.dart';
+import 'package:drift/native.dart';
 import 'package:cratewise/presentation/screens/home_shell_screen.dart';
 import 'package:cratewise/shared/tab_reselect_notifier.dart';
 import 'package:flutter/services.dart';
@@ -9,12 +16,15 @@ import 'package:cratewise/app/localization_delegates.dart';
 
 /// Shell with five lightweight branches in the app's tab order, so tab taps
 /// can be tested without the real screens (US-139).
-Widget _app() {
+Widget _app({
+  MoveWishlistToCollectionUseCase? moveUseCase,
+  Widget Function(String path)? page,
+}) {
   StatefulShellBranch branch(String path) => StatefulShellBranch(
     routes: [
       GoRoute(
         path: path,
-        builder: (_, _) => Text(path),
+        builder: (_, _) => page?.call(path) ?? Text(path),
         routes: [
           GoRoute(path: 'detail', builder: (_, _) => Text('$path/detail')),
         ],
@@ -25,7 +35,10 @@ Widget _app() {
     initialLocation: '/search',
     routes: [
       StatefulShellRoute.indexedStack(
-        builder: (_, _, shell) => HomeShellScreen(navigationShell: shell),
+        builder: (_, _, shell) => HomeShellScreen(
+          navigationShell: shell,
+          moveToCollectionUseCase: moveUseCase,
+        ),
         branches: [
           branch('/search'),
           branch('/collection'),
@@ -184,5 +197,73 @@ void main() {
       expect(find.text('/wishlist/detail'), findsOneWidget);
     }
     expect(find.byType(NavigationBar), findsOneWidget);
+  });
+
+  testWidgets('dragging a wishlist card onto Collection moves it (US-122)', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1024, 768);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    final wishlist = LocalWishlistRepository(db);
+    final collection = LocalCollectionRepository(db);
+    final item = WishlistItem(
+      id: 'w1',
+      discogsReleaseId: 1758356,
+      artist: 'Rick Astley',
+      title: 'Never Gonna Give You Up',
+      priority: WishlistPriority.medium,
+      createdAt: DateTime(2026, 1, 1),
+      updatedAt: DateTime(2026, 1, 1),
+    );
+    await tester.runAsync(() => wishlist.add(item));
+
+    await tester.pumpWidget(
+      _app(
+        moveUseCase: MoveWishlistToCollectionUseCase(
+          AddToCollectionUseCase(collection),
+          wishlist,
+        ),
+        page: (path) => path == '/search'
+            ? Draggable<WishlistItem>(
+                data: item,
+                feedback: const Text('dragging'),
+                child: const Text('card'),
+              )
+            : Text(path),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final gesture = await tester.startGesture(
+      tester.getCenter(find.text('card')),
+    );
+    await gesture.moveTo(
+      tester.getCenter(find.byKey(const Key('collection-drop-target'))),
+    );
+    await tester.pump();
+    // Hover state: the target lights up with the "add" icon.
+    expect(find.byIcon(Icons.library_add), findsOneWidget);
+
+    await tester.runAsync(() async {
+      await gesture.up();
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+    });
+    await tester.pumpAndSettle();
+
+    expect(find.text('Moved to your collection.'), findsOneWidget);
+    final (inWishlist, owned) =
+        await tester.runAsync(
+              () async => (
+                await wishlist.getById('w1'),
+                await collection.containsRelease(1758356),
+              ),
+            )
+            as (WishlistItem?, bool);
+    expect(inWishlist, isNull);
+    expect(owned, isTrue);
   });
 }

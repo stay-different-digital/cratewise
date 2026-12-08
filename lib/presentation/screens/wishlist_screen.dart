@@ -482,11 +482,25 @@ class _WishlistList extends StatelessWidget {
         mainAxisExtent: _kGridItemExtent,
       ),
       itemCount: items.length,
-      itemBuilder: (context, index) => WishlistItemCard(
-        item: items[index],
-        onTap: () => _openDetail(context, index),
-        thumbnailCacheService: thumbnailCacheService,
-      ),
+      itemBuilder: (context, index) {
+        final card = WishlistItemCard(
+          item: items[index],
+          onTap: () => _openDetail(context, index),
+          thumbnailCacheService: thumbnailCacheService,
+        );
+        // iPad (US-122): long-press drag a card onto Collection in the nav
+        // rail to move it. Long-press keeps normal scrolling intact.
+        return LongPressDraggable<WishlistItem>(
+          data: items[index],
+          feedback: Material(
+            elevation: 6,
+            borderRadius: BorderRadius.circular(12),
+            child: SizedBox(width: 320, height: _kGridItemExtent, child: card),
+          ),
+          childWhenDragging: Opacity(opacity: 0.4, child: card),
+          child: card,
+        );
+      },
     );
   }
 }

@@ -2,6 +2,12 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../app/app_repositories.dart';
+import '../../application/services/discogs_auto_sync_service.dart';
+import '../../application/use_cases/add_to_collection_use_case.dart';
+import '../../application/use_cases/move_wishlist_to_collection_use_case.dart';
+import '../../domain/models/wishlist_item.dart';
+import '../../shared/import_notifier.dart';
 import '../../shared/tab_reselect_notifier.dart';
 import '../widgets/app_bottom_nav.dart';
 import '../widgets/app_nav_rail.dart';
@@ -22,9 +28,45 @@ const _kShortcutHelp = [
 ];
 
 class HomeShellScreen extends StatelessWidget {
-  const HomeShellScreen({super.key, required this.navigationShell});
+  const HomeShellScreen({
+    super.key,
+    required this.navigationShell,
+    this.moveToCollectionUseCase,
+  });
 
   final StatefulNavigationShell navigationShell;
+
+  /// Injected in tests; production builds it from [AppRepositoriesScope].
+  final MoveWishlistToCollectionUseCase? moveToCollectionUseCase;
+
+  MoveWishlistToCollectionUseCase? _moveUseCase(BuildContext context) {
+    if (moveToCollectionUseCase != null) return moveToCollectionUseCase;
+    final repos = AppRepositoriesScope.maybeOf(context);
+    if (repos == null) return null;
+    return MoveWishlistToCollectionUseCase(
+      AddToCollectionUseCase(
+        repos.collection,
+        autoSync: DiscogsAutoSyncService.shared,
+      ),
+      repos.wishlist,
+    );
+  }
+
+  /// Drop of a wishlist card on the Collection rail icon (US-122).
+  Future<void> _onWishlistItemDropped(
+    BuildContext context,
+    MoveWishlistToCollectionUseCase useCase,
+    WishlistItem item,
+  ) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final result = await useCase.execute(item);
+    // Both lists reload, just like after an import.
+    wishlistImportNotifier.value++;
+    collectionImportNotifier.value++;
+    messenger.showSnackBar(
+      SnackBar(content: Text(moveToCollectionMessage(result))),
+    );
+  }
 
   void _onTabSelected(int index) {
     final reselected = index == navigationShell.currentIndex;
@@ -110,6 +152,7 @@ class HomeShellScreen extends StatelessWidget {
     final isWide = MediaQuery.sizeOf(context).width >= _kWideBreakpoint;
 
     if (isWide) {
+      final moveUseCase = _moveUseCase(context);
       return Scaffold(
         // No static title bar (US-83): the freed ~56dp goes to tab content.
         // With the AppBar gone the top inset is no longer handled for us, so
@@ -119,6 +162,10 @@ class HomeShellScreen extends StatelessWidget {
             AppNavRail(
               selectedIndex: navigationShell.currentIndex,
               onDestinationSelected: _onTabSelected,
+              onWishlistItemDropped: moveUseCase == null
+                  ? null
+                  : (item) =>
+                        _onWishlistItemDropped(context, moveUseCase, item),
             ),
             const VerticalDivider(width: 1, thickness: 1),
             Expanded(child: SafeArea(child: navigationShell)),
