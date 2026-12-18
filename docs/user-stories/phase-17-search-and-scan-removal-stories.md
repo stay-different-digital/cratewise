@@ -521,7 +521,7 @@ Afgesplitst uit US-144. De import-use-cases bestaan en weten al dat een lokaal v
 
 ### US-182: Zoekterm gaat mee tussen Zoeken, Collectie en Verlanglijst
 
-**Status: In Progress**
+**Status: ✅ Resolved (2026-12-18)**
 
 **Priority: Medium · 3 SP**
 
@@ -552,8 +552,9 @@ wisselt, ziet daar een leeg zoekveld.
    dus ook op Collectie en Verlanglijst.
 6. Filters en sortering (US-161 e.v.) blijven per scherm; alleen de tekst
    gaat mee.
-7. ⌘F (US-122) zet de cursor in het zoekveld van het actieve tabblad met de
-   gedeelde term erin.
+7. ⌘F (US-122) gaat zoals voorheen naar Zoeken en zet de cursor in het
+   zoekveld, met de gedeelde term erin. (Bijgesteld tijdens bouwen: ⌘F
+   springt sinds US-122 altijd naar Zoeken; dat blijft zo.)
 8. Na het herstarten van de app is het veld leeg (de term wordt niet
    bewaard).
 
@@ -569,5 +570,5 @@ wisselt, ziet daar een leeg zoekveld.
 **Buiten scope:** de term bewaren tussen app-sessies; zoekgeschiedenis;
 detailschermen.
 
-**Open vraag voor Fred:** moet Zoeken bij wisselen tóch automatisch op
-Discogs zoeken (scenario 2)? Voorstel: nee.
+**Keuze scenario 2:** Zoeken zoekt bij wisselen niet automatisch op Discogs
+(voorstel aangehouden; terug te draaien als Fred het anders wil).
