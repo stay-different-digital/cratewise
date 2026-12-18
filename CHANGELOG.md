@@ -10,6 +10,13 @@ The detailed pre-1.0 development history (134 incremental entries) lives in
 
 ---
 
+## [1.6.1] — 2026-12-18
+
+### Removed
+- Wishlist priority (US-183): no badge on cards, no priority on the detail
+  screen, no Priority filter and no Priority column in the CSV export. Old CSV
+  files with a Priority column still import; the column is ignored.
+
 ## [1.6.0] — 2026-12-08
 
 ### Added
