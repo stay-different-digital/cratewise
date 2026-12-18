@@ -10,6 +10,14 @@ The detailed pre-1.0 development history (134 incremental entries) lives in
 
 ---
 
+## [1.6.2] — 2026-12-18
+
+### Changed
+- One search term for Search, Collection and Wishlist (US-182): what you type
+  on one tab is in the search box of the others. Collection and Wishlist
+  filter on it straight away; Search waits for Enter before asking Discogs.
+  Clearing it on one tab clears it everywhere.
+
 ## [1.6.1] — 2026-12-18
 
 ### Removed
