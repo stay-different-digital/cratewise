@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
+import '../../app/localization_delegates.dart';
 
 /// Scrollable image gallery for release detail screens.
 ///
@@ -85,7 +86,7 @@ class _ReleaseImageGalleryState extends State<ReleaseImageGallery> {
             itemCount: widget.imageUrls.length,
             onPageChanged: (i) => setState(() => _currentPage = i),
             itemBuilder: (_, i) => Semantics(
-              label: 'Image ${i + 1} of ${widget.imageUrls.length}',
+              label: context.l10n.imageXofY(i + 1, widget.imageUrls.length),
               child: _networkImage(theme, widget.imageUrls[i]),
             ),
           ),

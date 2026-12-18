@@ -936,7 +936,7 @@ abstract class AppLocalizations {
   /// No description provided for @syncStatusLocalOnly.
   ///
   /// In en, this message translates to:
-  /// **'Only on this device'**
+  /// **'Saved on this device'**
   String get syncStatusLocalOnly;
 
   /// No description provided for @syncStatusSynced.
@@ -960,7 +960,7 @@ abstract class AppLocalizations {
   /// No description provided for @syncStatusConflict.
   ///
   /// In en, this message translates to:
-  /// **'Conflict'**
+  /// **'Needs review'**
   String get syncStatusConflict;
 
   /// No description provided for @syncStatusOffline.
@@ -968,6 +968,534 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Offline'**
   String get syncStatusOffline;
+
+  /// No description provided for @actionRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get actionRemove;
+
+  /// No description provided for @untitled.
+  ///
+  /// In en, this message translates to:
+  /// **'(Untitled)'**
+  String get untitled;
+
+  /// No description provided for @detailStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get detailStatus;
+
+  /// No description provided for @detailCountry.
+  ///
+  /// In en, this message translates to:
+  /// **'Country'**
+  String get detailCountry;
+
+  /// No description provided for @detailReleased.
+  ///
+  /// In en, this message translates to:
+  /// **'Released'**
+  String get detailReleased;
+
+  /// No description provided for @detailDiscogsId.
+  ///
+  /// In en, this message translates to:
+  /// **'Discogs ID'**
+  String get detailDiscogsId;
+
+  /// No description provided for @detailNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get detailNotes;
+
+  /// No description provided for @detailAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get detailAdded;
+
+  /// No description provided for @detailUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated'**
+  String get detailUpdated;
+
+  /// No description provided for @detailRefreshFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not refresh. Please try again.'**
+  String get detailRefreshFailed;
+
+  /// No description provided for @detailNoInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection.'**
+  String get detailNoInternet;
+
+  /// No description provided for @detailNotesSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes saved.'**
+  String get detailNotesSaved;
+
+  /// No description provided for @detailRemoveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not remove item. Please try again.'**
+  String get detailRemoveFailed;
+
+  /// No description provided for @detailEditNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit notes'**
+  String get detailEditNotes;
+
+  /// No description provided for @detailNotesSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save notes. Please try again.'**
+  String get detailNotesSaveFailed;
+
+  /// No description provided for @detailNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Item not found.'**
+  String get detailNotFound;
+
+  /// No description provided for @detailNotFoundBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This item may have been removed from your device storage.'**
+  String get detailNotFoundBody;
+
+  /// No description provided for @detailLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load this item from device storage.'**
+  String get detailLoadFailed;
+
+  /// No description provided for @detailAlsoRemoveWantlist.
+  ///
+  /// In en, this message translates to:
+  /// **'Also remove from my Discogs wantlist'**
+  String get detailAlsoRemoveWantlist;
+
+  /// No description provided for @detailDiscogsNotAffected.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Discogs account is not affected.'**
+  String get detailDiscogsNotAffected;
+
+  /// No description provided for @detailRemoveWishlistBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This removes the item from your Cratewise wishlist.'**
+  String get detailRemoveWishlistBody;
+
+  /// No description provided for @detailTagsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags saved.'**
+  String get detailTagsSaved;
+
+  /// No description provided for @detailRemoveCollectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from Cratewise?'**
+  String get detailRemoveCollectionTitle;
+
+  /// No description provided for @detailRemoveCollectionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This removes the item from your Cratewise collection.'**
+  String get detailRemoveCollectionBody;
+
+  /// No description provided for @detailAlsoRemoveDiscogsCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'Also remove from my Discogs collection'**
+  String get detailAlsoRemoveDiscogsCollection;
+
+  /// No description provided for @detailDiscogsCollectionNotAffected.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Discogs collection is not affected.'**
+  String get detailDiscogsCollectionNotAffected;
+
+  /// No description provided for @detailStorageSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage location saved.'**
+  String get detailStorageSaved;
+
+  /// No description provided for @detailConditionsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Conditions saved.'**
+  String get detailConditionsSaved;
+
+  /// No description provided for @detailCollectionItemTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection Item'**
+  String get detailCollectionItemTitle;
+
+  /// No description provided for @detailEditConditions.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit conditions'**
+  String get detailEditConditions;
+
+  /// No description provided for @detailEditTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit tags'**
+  String get detailEditTags;
+
+  /// No description provided for @detailEditStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit storage location'**
+  String get detailEditStorage;
+
+  /// No description provided for @detailRemoveFromCratewise.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from Cratewise'**
+  String get detailRemoveFromCratewise;
+
+  /// No description provided for @detailConditionsSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save conditions. Please try again.'**
+  String get detailConditionsSaveFailed;
+
+  /// No description provided for @detailStorageSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save storage location. Please try again.'**
+  String get detailStorageSaveFailed;
+
+  /// No description provided for @detailAddTagHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a tag'**
+  String get detailAddTagHint;
+
+  /// No description provided for @detailAddTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Add tag'**
+  String get detailAddTag;
+
+  /// No description provided for @detailTagsSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save tags. Please try again.'**
+  String get detailTagsSaveFailed;
+
+  /// No description provided for @detailPersonalNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal notes'**
+  String get detailPersonalNotes;
+
+  /// No description provided for @detailMedia.
+  ///
+  /// In en, this message translates to:
+  /// **'Media'**
+  String get detailMedia;
+
+  /// No description provided for @detailSleeve.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleeve'**
+  String get detailSleeve;
+
+  /// No description provided for @detailLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get detailLocation;
+
+  /// No description provided for @detailTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get detailTags;
+
+  /// No description provided for @detailTargetPriceSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Target price saved.'**
+  String get detailTargetPriceSaved;
+
+  /// No description provided for @detailRemoveWishlistTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from wishlist?'**
+  String get detailRemoveWishlistTitle;
+
+  /// No description provided for @detailWishlistItemTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wishlist Item'**
+  String get detailWishlistItemTitle;
+
+  /// No description provided for @detailAddToCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to collection'**
+  String get detailAddToCollection;
+
+  /// No description provided for @detailEditTargetPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit target price'**
+  String get detailEditTargetPrice;
+
+  /// No description provided for @detailRemoveFromWishlist.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from wishlist'**
+  String get detailRemoveFromWishlist;
+
+  /// No description provided for @detailInvalidPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid price, or leave empty to clear.'**
+  String get detailInvalidPrice;
+
+  /// No description provided for @detailLeaveEmptyToClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty to clear'**
+  String get detailLeaveEmptyToClear;
+
+  /// No description provided for @detailTargetPriceSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save target price. Please try again.'**
+  String get detailTargetPriceSaveFailed;
+
+  /// No description provided for @detailNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get detailNotSet;
+
+  /// No description provided for @detailAddedToCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to your collection'**
+  String get detailAddedToCollection;
+
+  /// No description provided for @detailAlreadyInCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'Already in your collection'**
+  String get detailAlreadyInCollection;
+
+  /// No description provided for @detailCollectionQueued.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save to collection — queued for retry.'**
+  String get detailCollectionQueued;
+
+  /// No description provided for @detailAddedToWishlist.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to your wishlist'**
+  String get detailAddedToWishlist;
+
+  /// No description provided for @detailAlreadyInWishlist.
+  ///
+  /// In en, this message translates to:
+  /// **'Already in your wishlist'**
+  String get detailAlreadyInWishlist;
+
+  /// No description provided for @detailWishlistQueued.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save to wishlist — queued for retry.'**
+  String get detailWishlistQueued;
+
+  /// No description provided for @detailRemoveCollectionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not remove from collection. Please try again.'**
+  String get detailRemoveCollectionFailed;
+
+  /// No description provided for @detailRemoveFromCollectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from Collection?'**
+  String get detailRemoveFromCollectionTitle;
+
+  /// No description provided for @detailRemovedFromCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from your collection'**
+  String get detailRemovedFromCollection;
+
+  /// No description provided for @detailRemoveWishlistFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not remove from wishlist. Please try again.'**
+  String get detailRemoveWishlistFailed;
+
+  /// No description provided for @detailRemovedFromWishlist.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from your wishlist'**
+  String get detailRemovedFromWishlist;
+
+  /// No description provided for @detailReleaseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Release Detail'**
+  String get detailReleaseTitle;
+
+  /// No description provided for @detailRemoveFromCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from Collection'**
+  String get detailRemoveFromCollection;
+
+  /// No description provided for @detailAdding.
+  ///
+  /// In en, this message translates to:
+  /// **'Adding…'**
+  String get detailAdding;
+
+  /// No description provided for @detailInCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'In Collection'**
+  String get detailInCollection;
+
+  /// No description provided for @detailAddToWishlist.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to Wishlist'**
+  String get detailAddToWishlist;
+
+  /// No description provided for @detailInWishlist.
+  ///
+  /// In en, this message translates to:
+  /// **'In Wishlist'**
+  String get detailInWishlist;
+
+  /// No description provided for @detailTracklist.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracklist'**
+  String get detailTracklist;
+
+  /// No description provided for @detailIdentifiers.
+  ///
+  /// In en, this message translates to:
+  /// **'Identifiers'**
+  String get detailIdentifiers;
+
+  /// No description provided for @detailReleaseNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Release Notes'**
+  String get detailReleaseNotes;
+
+  /// No description provided for @detailErrorNoToken.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect a Discogs token in Settings to view release details.'**
+  String get detailErrorNoToken;
+
+  /// No description provided for @detailErrorNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection. Visit this release while online to save data for offline viewing.'**
+  String get detailErrorNetwork;
+
+  /// No description provided for @detailCachedBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing saved data · last updated {date}'**
+  String detailCachedBanner(String date);
+
+  /// No description provided for @detailShowReleasesOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Show releases of {label}'**
+  String detailShowReleasesOf(String label);
+
+  /// No description provided for @imageXofY.
+  ///
+  /// In en, this message translates to:
+  /// **'Image {index} of {count}'**
+  String imageXofY(int index, int count);
+
+  /// No description provided for @statsLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load statistics.'**
+  String get statsLoadFailed;
+
+  /// No description provided for @statsByDecade.
+  ///
+  /// In en, this message translates to:
+  /// **'By decade'**
+  String get statsByDecade;
+
+  /// No description provided for @statsByFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'By format'**
+  String get statsByFormat;
+
+  /// No description provided for @statsByGenre.
+  ///
+  /// In en, this message translates to:
+  /// **'By genre'**
+  String get statsByGenre;
+
+  /// No description provided for @statsByStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'By style'**
+  String get statsByStyle;
+
+  /// No description provided for @statsOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get statsOverview;
+
+  /// No description provided for @statsRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Records'**
+  String get statsRecords;
+
+  /// No description provided for @statsArtists.
+  ///
+  /// In en, this message translates to:
+  /// **'Artists'**
+  String get statsArtists;
+
+  /// No description provided for @statsLabels.
+  ///
+  /// In en, this message translates to:
+  /// **'Labels'**
+  String get statsLabels;
+
+  /// No description provided for @statsNoYear.
+  ///
+  /// In en, this message translates to:
+  /// **'No year'**
+  String get statsNoYear;
 }
 
 class _AppLocalizationsDelegate

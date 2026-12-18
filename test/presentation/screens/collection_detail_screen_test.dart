@@ -612,7 +612,7 @@ void main() {
       await tester.tap(find.byKey(const Key('edit-conditions-button')));
       await tester.pumpAndSettle();
 
-      expect(find.text('Edit Conditions'), findsOneWidget);
+      expect(find.text('Edit conditions'), findsOneWidget);
     });
 
     testWidgets('sheet shows Save button', (tester) async {
@@ -794,7 +794,7 @@ void main() {
       await tester.tap(find.byKey(const Key('edit-tags-button')));
       await tester.pumpAndSettle();
 
-      expect(find.text('Edit Tags'), findsOneWidget);
+      expect(find.text('Edit tags'), findsOneWidget);
     });
 
     testWidgets('sheet shows existing tags as chips', (tester) async {
@@ -1051,7 +1051,7 @@ void main() {
       await tester.tap(find.byKey(const Key('edit-notes-button')));
       await tester.pumpAndSettle();
 
-      expect(find.text('Edit Notes'), findsOneWidget);
+      expect(find.text('Edit notes'), findsOneWidget);
     });
 
     testWidgets('sheet shows Save button', (tester) async {
@@ -1294,7 +1294,7 @@ void main() {
       await tester.tap(find.byKey(const Key('edit-storage-location-button')));
       await tester.pumpAndSettle();
 
-      expect(find.text('Edit Storage Location'), findsOneWidget);
+      expect(find.text('Edit storage location'), findsOneWidget);
     });
 
     testWidgets('sheet shows Save button', (tester) async {

@@ -314,6 +314,22 @@ Future<void> _pumpPushedDetail(
 // ---------------------------------------------------------------------------
 
 void main() {
+  testWidgets('renders in Dutch (US-181)', (tester) async {
+    final repo = _FakeWishlistRepository(item: _makeItem());
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: appLocalizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: const Locale('nl'),
+        home: WishlistDetailScreen(itemId: 'w-1', repository: repo),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Toegevoegd'), findsOneWidget);
+    expect(find.text('Richtprijs'), findsOneWidget);
+    expect(find.text('Target price'), findsNothing);
+  });
+
   group('WishlistDetailScreen — loading state', () {
     testWidgets('shows loading indicator while fetching', (tester) async {
       final repo = _FakeWishlistRepository(item: _makeItem());
@@ -605,7 +621,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('edit-target-price-button')));
       await tester.pumpAndSettle();
-      expect(find.text('Edit Target Price'), findsOneWidget);
+      expect(find.text('Edit target price'), findsOneWidget);
     });
 
     testWidgets('saving valid price calls repository.update', (tester) async {
@@ -693,7 +709,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('edit-notes-button')));
       await tester.pumpAndSettle();
-      expect(find.text('Edit Notes'), findsOneWidget);
+      expect(find.text('Edit notes'), findsOneWidget);
     });
 
     testWidgets('saving notes calls repository.update', (tester) async {

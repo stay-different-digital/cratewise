@@ -17,11 +17,13 @@ import '../../domain/repositories/cached_release_metadata_repository.dart';
 import '../../domain/repositories/pending_discogs_deletion_repository.dart';
 import '../../domain/repositories/thumbnail_repository.dart';
 import '../../domain/repositories/wishlist_repository.dart';
+import '../widgets/filter_sheet_parts.dart';
 import '../../app/app_repositories.dart';
 import '../../infrastructure/local_database/local_thumbnail_repository.dart';
 import '../../shared/utils/date_format_utils.dart';
 import '../widgets/release_details_sections.dart';
 import '../widgets/release_image_gallery.dart';
+import '../../app/localization_delegates.dart';
 
 // ---------------------------------------------------------------------------
 // State machine
@@ -156,7 +158,7 @@ class _WishlistDetailScreenState extends State<WishlistDetailScreen> {
       if (!mounted) return;
       if (_state is _Loaded) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Could not refresh. Please try again.')),
+          SnackBar(content: Text(context.l10n.detailRefreshFailed)),
         );
       } else {
         setState(() => _state = const _DetailError());
@@ -180,9 +182,9 @@ class _WishlistDetailScreenState extends State<WishlistDetailScreen> {
     );
     if (updated != null && mounted) {
       setState(() => _state = _Loaded(updated));
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Target price saved.')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(context.l10n.detailTargetPriceSaved)),
+      );
     }
   }
 
@@ -197,7 +199,7 @@ class _WishlistDetailScreenState extends State<WishlistDetailScreen> {
       setState(() => _state = _Loaded(updated));
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('Notes saved.')));
+      ).showSnackBar(SnackBar(content: Text(context.l10n.detailNotesSaved)));
     }
   }
 
@@ -212,12 +214,12 @@ class _WishlistDetailScreenState extends State<WishlistDetailScreen> {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setLocalState) => AlertDialog(
-          title: const Text('Remove from wishlist?'),
+          title: Text(context.l10n.detailRemoveWishlistTitle),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('This removes the item from your Cratewise wishlist.'),
+              Text(context.l10n.detailRemoveWishlistBody),
               if (canRemoveFromDiscogs)
                 CheckboxListTile(
                   key: const Key('also-remove-from-discogs-checkbox'),
@@ -226,12 +228,12 @@ class _WishlistDetailScreenState extends State<WishlistDetailScreen> {
                   value: alsoFromDiscogs,
                   onChanged: (v) =>
                       setLocalState(() => alsoFromDiscogs = v ?? false),
-                  title: const Text('Also remove from my Discogs wantlist'),
+                  title: Text(context.l10n.detailAlsoRemoveWantlist),
                 )
               else
-                const Padding(
+                Padding(
                   padding: EdgeInsets.only(top: 8),
-                  child: Text('Your Discogs account is not affected.'),
+                  child: Text(context.l10n.detailDiscogsNotAffected),
                 ),
             ],
           ),
@@ -239,7 +241,7 @@ class _WishlistDetailScreenState extends State<WishlistDetailScreen> {
             TextButton(
               key: const Key('cancel-remove-button'),
               onPressed: () => Navigator.of(ctx).pop(false),
-              child: const Text('Cancel'),
+              child: Text(context.l10n.actionCancel),
             ),
             TextButton(
               key: const Key('confirm-remove-button'),
@@ -247,7 +249,7 @@ class _WishlistDetailScreenState extends State<WishlistDetailScreen> {
               style: TextButton.styleFrom(
                 foregroundColor: Theme.of(ctx).colorScheme.error,
               ),
-              child: const Text('Remove'),
+              child: Text(context.l10n.actionRemove),
             ),
           ],
         ),
@@ -280,11 +282,9 @@ class _WishlistDetailScreenState extends State<WishlistDetailScreen> {
       Navigator.of(context).pop();
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Could not remove item. Please try again.'),
-        ),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(context.l10n.detailRemoveFailed)));
     }
   }
 
@@ -315,25 +315,29 @@ class _WishlistDetailScreenState extends State<WishlistDetailScreen> {
     final state = _state;
     return Scaffold(
       appBar: AppBar(
-        title: Text(state is _Loaded ? state.item.title : 'Wishlist Item'),
+        title: Text(
+          state is _Loaded
+              ? state.item.title
+              : context.l10n.detailWishlistItemTitle,
+        ),
         actions: state is _Loaded
             ? [
                 IconButton(
                   key: const Key('add-to-collection-button'),
                   icon: const Icon(Icons.library_add_outlined),
-                  tooltip: 'Add to collection',
+                  tooltip: context.l10n.detailAddToCollection,
                   onPressed: () => _moveToCollection(state.item),
                 ),
                 IconButton(
                   key: const Key('edit-target-price-button'),
                   icon: const Icon(Icons.sell_outlined),
-                  tooltip: 'Edit target price',
+                  tooltip: context.l10n.detailEditTargetPrice,
                   onPressed: () => _showEditTargetPriceSheet(state.item),
                 ),
                 IconButton(
                   key: const Key('edit-notes-button'),
                   icon: const Icon(Icons.edit_note),
-                  tooltip: 'Edit notes',
+                  tooltip: context.l10n.detailEditNotes,
                   onPressed: () => _showEditNotesSheet(state.item),
                 ),
                 PopupMenuButton<_OverflowAction>(
@@ -344,9 +348,9 @@ class _WishlistDetailScreenState extends State<WishlistDetailScreen> {
                     }
                   },
                   itemBuilder: (_) => [
-                    const PopupMenuItem(
+                    PopupMenuItem(
                       value: _OverflowAction.remove,
-                      child: Text('Remove from wishlist'),
+                      child: Text(context.l10n.detailRemoveFromWishlist),
                     ),
                   ],
                 ),
@@ -413,10 +417,7 @@ class _EditTargetPriceSheetState extends State<_EditTargetPriceSheet> {
     if (text.isNotEmpty) {
       parsed = double.tryParse(text);
       if (parsed == null) {
-        setState(
-          () => _validationError =
-              'Enter a valid price, or leave empty to clear.',
-        );
+        setState(() => _validationError = context.l10n.detailInvalidPrice);
         return;
       }
     }
@@ -458,7 +459,10 @@ class _EditTargetPriceSheetState extends State<_EditTargetPriceSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('Edit Target Price', style: theme.textTheme.titleLarge),
+          Text(
+            context.l10n.detailEditTargetPrice,
+            style: theme.textTheme.titleLarge,
+          ),
           const SizedBox(height: 24),
           TextFormField(
             key: const Key('target-price-text-field'),
@@ -466,8 +470,8 @@ class _EditTargetPriceSheetState extends State<_EditTargetPriceSheet> {
             enabled: !_saving,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             decoration: InputDecoration(
-              labelText: 'Target price',
-              hintText: 'Leave empty to clear',
+              labelText: context.l10n.filterTargetPrice,
+              hintText: context.l10n.detailLeaveEmptyToClear,
               errorText: _validationError,
             ),
             onFieldSubmitted: (_) => _save(),
@@ -475,7 +479,7 @@ class _EditTargetPriceSheetState extends State<_EditTargetPriceSheet> {
           if (_hasError) ...[
             const SizedBox(height: 12),
             Text(
-              'Could not save target price. Please try again.',
+              context.l10n.detailTargetPriceSaveFailed,
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.error,
               ),
@@ -490,7 +494,7 @@ class _EditTargetPriceSheetState extends State<_EditTargetPriceSheet> {
                     dimension: 20,
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
-                : const Text('Save'),
+                : Text(context.l10n.actionSave),
           ),
         ],
       ),
@@ -563,7 +567,7 @@ class _EditNotesSheetState extends State<_EditNotesSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('Edit Notes', style: theme.textTheme.titleLarge),
+          Text(context.l10n.detailEditNotes, style: theme.textTheme.titleLarge),
           const SizedBox(height: 24),
           TextFormField(
             key: const Key('notes-text-field'),
@@ -572,15 +576,15 @@ class _EditNotesSheetState extends State<_EditNotesSheet> {
             minLines: 3,
             maxLines: 8,
             textCapitalization: TextCapitalization.sentences,
-            decoration: const InputDecoration(
-              labelText: 'Notes',
+            decoration: InputDecoration(
+              labelText: context.l10n.detailNotes,
               alignLabelWithHint: true,
             ),
           ),
           if (_hasError) ...[
             const SizedBox(height: 12),
             Text(
-              'Could not save notes. Please try again.',
+              context.l10n.detailNotesSaveFailed,
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.error,
               ),
@@ -595,7 +599,7 @@ class _EditNotesSheetState extends State<_EditNotesSheet> {
                     dimension: 20,
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
-                : const Text('Save'),
+                : Text(context.l10n.actionSave),
           ),
         ],
       ),
@@ -726,8 +730,8 @@ class _WishlistDetailBody extends StatelessWidget {
   }
 }
 
-Widget _coverPlaceholder(ThemeData theme) => Semantics(
-  label: 'No cover image',
+Widget _coverPlaceholder(BuildContext context, ThemeData theme) => Semantics(
+  label: context.l10n.noCoverImage,
   child: ColoredBox(
     color: theme.colorScheme.surfaceContainerHighest,
     child: Center(
@@ -737,7 +741,7 @@ Widget _coverPlaceholder(ThemeData theme) => Semantics(
           Icon(Icons.album, size: 72, color: theme.colorScheme.outlineVariant),
           const SizedBox(height: 8),
           Text(
-            'No cover',
+            context.l10n.filterNoCover,
             style: theme.textTheme.bodySmall?.copyWith(
               color: theme.colorScheme.outlineVariant,
             ),
@@ -812,10 +816,10 @@ class _CachedCoverImageState extends State<_CachedCoverImage> {
               return Image.file(
                 File(path),
                 fit: BoxFit.cover,
-                errorBuilder: (_, _, _) => _coverPlaceholder(theme),
+                errorBuilder: (_, _, _) => _coverPlaceholder(context, theme),
               );
             }
-            return _coverPlaceholder(theme);
+            return _coverPlaceholder(context, theme);
           },
         ),
       ),
@@ -835,7 +839,7 @@ class _TitleArtist extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          item.title.isEmpty ? '(Untitled)' : item.title,
+          item.title.isEmpty ? context.l10n.untitled : item.title,
           style: theme.textTheme.headlineSmall,
         ),
         if (item.artist.isNotEmpty) ...[
@@ -886,20 +890,25 @@ class _InfoRows extends StatelessWidget {
 
     final targetPriceText = item.targetPrice != null
         ? item.targetPrice!.toStringAsFixed(2)
-        : 'Not set';
+        : context.l10n.detailNotSet;
 
     return Column(
       children: [
-        if (labelCatno != null) _InfoRow('Label', labelCatno),
-        if (format != null) _InfoRow('Format', format),
-        if (country != null) _InfoRow('Country', country),
-        if (year != null) _InfoRow('Released', '$year'),
-        if (genres.isNotEmpty) _InfoRow('Genre', genres.join(', ')),
-        if (styles.isNotEmpty) _InfoRow('Style', styles.join(', ')),
+        if (labelCatno != null) _InfoRow(context.l10n.filterLabel, labelCatno),
+        if (format != null) _InfoRow(context.l10n.filterFormat, format),
+        if (country != null) _InfoRow(context.l10n.detailCountry, country),
+        if (year != null) _InfoRow(context.l10n.detailReleased, '$year'),
+        if (genres.isNotEmpty)
+          _InfoRow(context.l10n.filterGenre, genres.join(', ')),
+        if (styles.isNotEmpty)
+          _InfoRow(context.l10n.filterStyle, styles.join(', ')),
         if (item.discogsReleaseId > 0)
-          _InfoRow('Discogs ID', '${item.discogsReleaseId}'),
-        _InfoRow('Target price', targetPriceText),
-        _InfoRow('Status', _syncStatusLabel(item.syncStatus)),
+          _InfoRow(context.l10n.detailDiscogsId, '${item.discogsReleaseId}'),
+        _InfoRow(context.l10n.filterTargetPrice, targetPriceText),
+        _InfoRow(
+          context.l10n.detailStatus,
+          syncStatusLabel(context.l10n, item.syncStatus),
+        ),
       ],
     );
   }
@@ -916,7 +925,7 @@ class _NotesSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const Divider(height: 1),
-        const _SectionHeader('Notes'),
+        _SectionHeader(context.l10n.detailNotes),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
           child: Text(notes, style: Theme.of(context).textTheme.bodyMedium),
@@ -942,8 +951,14 @@ class _HistorySection extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           child: Column(
             children: [
-              _InfoRow('Added', formatDate(item.createdAt, locale)),
-              _InfoRow('Updated', formatDate(item.updatedAt, locale)),
+              _InfoRow(
+                context.l10n.detailAdded,
+                formatDate(item.createdAt, locale),
+              ),
+              _InfoRow(
+                context.l10n.detailUpdated,
+                formatDate(item.updatedAt, locale),
+              ),
             ],
           ),
         ),
@@ -974,10 +989,13 @@ class _NotFoundBody extends StatelessWidget {
               color: theme.colorScheme.outlineVariant,
             ),
             const SizedBox(height: 16),
-            Text('Item not found.', style: theme.textTheme.titleMedium),
+            Text(
+              context.l10n.detailNotFound,
+              style: theme.textTheme.titleMedium,
+            ),
             const SizedBox(height: 8),
             Text(
-              'This item may have been removed from your device storage.',
+              context.l10n.detailNotFoundBody,
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
@@ -1007,7 +1025,7 @@ class _ErrorBody extends StatelessWidget {
             Icon(Icons.error_outline, size: 56, color: theme.colorScheme.error),
             const SizedBox(height: 16),
             Text(
-              'Could not load this item from device storage.',
+              context.l10n.detailLoadFailed,
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
@@ -1017,7 +1035,7 @@ class _ErrorBody extends StatelessWidget {
             FilledButton.tonal(
               key: const Key('wishlist-detail-retry-button'),
               onPressed: onRetry,
-              child: const Text('Retry'),
+              child: Text(context.l10n.actionRetry),
             ),
           ],
         ),
@@ -1083,12 +1101,3 @@ class _InfoRow extends StatelessWidget {
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
-
-String _syncStatusLabel(SyncStatus status) => switch (status) {
-  SyncStatus.localOnly => 'Saved on this device',
-  SyncStatus.synced => 'Synced',
-  SyncStatus.pending => 'Waiting to sync',
-  SyncStatus.failed => 'Sync failed',
-  SyncStatus.conflict => 'Needs review',
-  SyncStatus.offline => 'Offline',
-};

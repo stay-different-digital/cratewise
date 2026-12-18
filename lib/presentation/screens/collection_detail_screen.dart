@@ -9,17 +9,18 @@ import '../../application/services/thumbnail_cache_service.dart';
 import '../../domain/models/collection_item.dart';
 import '../../domain/models/pending_discogs_deletion.dart';
 import '../../domain/models/release_detail.dart';
-import '../../domain/models/sync_status.dart';
 import '../../domain/repositories/cached_release_metadata_repository.dart';
 import '../../domain/repositories/collection_repository.dart';
 import '../../domain/repositories/pending_discogs_deletion_repository.dart';
 import '../../domain/repositories/thumbnail_repository.dart';
+import '../widgets/filter_sheet_parts.dart';
 import '../../app/app_repositories.dart';
 import '../../infrastructure/local_database/local_thumbnail_repository.dart';
 import '../../shared/route_observer.dart';
 import '../../shared/utils/date_format_utils.dart';
 import '../widgets/release_details_sections.dart';
 import '../widgets/release_image_gallery.dart';
+import '../../app/localization_delegates.dart';
 
 // ---------------------------------------------------------------------------
 // State machine
@@ -161,7 +162,7 @@ class _CollectionDetailScreenState extends State<CollectionDetailScreen>
       if (!mounted) return;
       if (_state is _Loaded) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Could not refresh. Please try again.')),
+          SnackBar(content: Text(context.l10n.detailRefreshFailed)),
         );
       } else {
         setState(() => _state = const _DetailError());
@@ -187,7 +188,7 @@ class _CollectionDetailScreenState extends State<CollectionDetailScreen>
       setState(() => _state = _Loaded(updated));
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('Tags saved.')));
+      ).showSnackBar(SnackBar(content: Text(context.l10n.detailTagsSaved)));
     }
   }
 
@@ -202,7 +203,7 @@ class _CollectionDetailScreenState extends State<CollectionDetailScreen>
       setState(() => _state = _Loaded(updated));
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('Notes saved.')));
+      ).showSnackBar(SnackBar(content: Text(context.l10n.detailNotesSaved)));
     }
   }
 
@@ -217,14 +218,12 @@ class _CollectionDetailScreenState extends State<CollectionDetailScreen>
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setLocalState) => AlertDialog(
-          title: const Text('Remove from Cratewise?'),
+          title: Text(context.l10n.detailRemoveCollectionTitle),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                'This removes the item from your Cratewise collection.',
-              ),
+              Text(context.l10n.detailRemoveCollectionBody),
               if (canRemoveFromDiscogs)
                 CheckboxListTile(
                   key: const Key('also-remove-from-discogs-checkbox'),
@@ -233,12 +232,12 @@ class _CollectionDetailScreenState extends State<CollectionDetailScreen>
                   value: alsoFromDiscogs,
                   onChanged: (v) =>
                       setLocalState(() => alsoFromDiscogs = v ?? false),
-                  title: const Text('Also remove from my Discogs collection'),
+                  title: Text(context.l10n.detailAlsoRemoveDiscogsCollection),
                 )
               else
-                const Padding(
+                Padding(
                   padding: EdgeInsets.only(top: 8),
-                  child: Text('Your Discogs collection is not affected.'),
+                  child: Text(context.l10n.detailDiscogsCollectionNotAffected),
                 ),
             ],
           ),
@@ -246,7 +245,7 @@ class _CollectionDetailScreenState extends State<CollectionDetailScreen>
             TextButton(
               key: const Key('cancel-remove-button'),
               onPressed: () => Navigator.of(ctx).pop(false),
-              child: const Text('Cancel'),
+              child: Text(context.l10n.actionCancel),
             ),
             TextButton(
               key: const Key('confirm-remove-button'),
@@ -254,7 +253,7 @@ class _CollectionDetailScreenState extends State<CollectionDetailScreen>
               style: TextButton.styleFrom(
                 foregroundColor: Theme.of(ctx).colorScheme.error,
               ),
-              child: const Text('Remove'),
+              child: Text(context.l10n.actionRemove),
             ),
           ],
         ),
@@ -288,11 +287,9 @@ class _CollectionDetailScreenState extends State<CollectionDetailScreen>
       Navigator.of(context).pop();
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Could not remove item. Please try again.'),
-        ),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(context.l10n.detailRemoveFailed)));
     }
   }
 
@@ -308,7 +305,7 @@ class _CollectionDetailScreenState extends State<CollectionDetailScreen>
       setState(() => _state = _Loaded(updated));
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('Storage location saved.')));
+      ).showSnackBar(SnackBar(content: Text(context.l10n.detailStorageSaved)));
     }
   }
 
@@ -321,9 +318,9 @@ class _CollectionDetailScreenState extends State<CollectionDetailScreen>
     );
     if (updated != null && mounted) {
       setState(() => _state = _Loaded(updated));
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Conditions saved.')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(context.l10n.detailConditionsSaved)),
+      );
     }
   }
 
@@ -332,31 +329,35 @@ class _CollectionDetailScreenState extends State<CollectionDetailScreen>
     final state = _state;
     return Scaffold(
       appBar: AppBar(
-        title: Text(state is _Loaded ? state.item.title : 'Collection Item'),
+        title: Text(
+          state is _Loaded
+              ? state.item.title
+              : context.l10n.detailCollectionItemTitle,
+        ),
         actions: state is _Loaded
             ? [
                 IconButton(
                   key: const Key('edit-conditions-button'),
                   icon: const Icon(Icons.edit_outlined),
-                  tooltip: 'Edit conditions',
+                  tooltip: context.l10n.detailEditConditions,
                   onPressed: () => _showEditConditionsSheet(state.item),
                 ),
                 IconButton(
                   key: const Key('edit-notes-button'),
                   icon: const Icon(Icons.edit_note),
-                  tooltip: 'Edit notes',
+                  tooltip: context.l10n.detailEditNotes,
                   onPressed: () => _showEditNotesSheet(state.item),
                 ),
                 IconButton(
                   key: const Key('edit-tags-button'),
                   icon: const Icon(Icons.label_outlined),
-                  tooltip: 'Edit tags',
+                  tooltip: context.l10n.detailEditTags,
                   onPressed: () => _showEditTagsSheet(state.item),
                 ),
                 IconButton(
                   key: const Key('edit-storage-location-button'),
                   icon: const Icon(Icons.inventory_2_outlined),
-                  tooltip: 'Edit storage location',
+                  tooltip: context.l10n.detailEditStorage,
                   onPressed: () => _showEditStorageLocationSheet(state.item),
                 ),
                 PopupMenuButton<_OverflowAction>(
@@ -367,10 +368,10 @@ class _CollectionDetailScreenState extends State<CollectionDetailScreen>
                         _confirmRemove(state.item);
                     }
                   },
-                  itemBuilder: (_) => const [
+                  itemBuilder: (_) => [
                     PopupMenuItem(
                       value: _OverflowAction.remove,
-                      child: Text('Remove from Cratewise'),
+                      child: Text(context.l10n.detailRemoveFromCratewise),
                     ),
                   ],
                 ),
@@ -458,12 +459,17 @@ class _EditConditionsSheetState extends State<_EditConditionsSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('Edit Conditions', style: theme.textTheme.titleLarge),
+          Text(
+            context.l10n.detailEditConditions,
+            style: theme.textTheme.titleLarge,
+          ),
           const SizedBox(height: 24),
           DropdownButtonFormField<RecordCondition>(
             key: const Key('media-condition-dropdown'),
             initialValue: _media,
-            decoration: const InputDecoration(labelText: 'Media condition'),
+            decoration: InputDecoration(
+              labelText: context.l10n.filterMediaCondition,
+            ),
             items: RecordCondition.values
                 .map((c) => DropdownMenuItem(value: c, child: Text(c.label)))
                 .toList(),
@@ -477,7 +483,9 @@ class _EditConditionsSheetState extends State<_EditConditionsSheet> {
           DropdownButtonFormField<RecordCondition>(
             key: const Key('sleeve-condition-dropdown'),
             initialValue: _sleeve,
-            decoration: const InputDecoration(labelText: 'Sleeve condition'),
+            decoration: InputDecoration(
+              labelText: context.l10n.filterSleeveCondition,
+            ),
             items: RecordCondition.values
                 .map((c) => DropdownMenuItem(value: c, child: Text(c.label)))
                 .toList(),
@@ -490,7 +498,7 @@ class _EditConditionsSheetState extends State<_EditConditionsSheet> {
           if (_hasError) ...[
             const SizedBox(height: 12),
             Text(
-              'Could not save conditions. Please try again.',
+              context.l10n.detailConditionsSaveFailed,
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.error,
               ),
@@ -505,7 +513,7 @@ class _EditConditionsSheetState extends State<_EditConditionsSheet> {
                     dimension: 20,
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
-                : const Text('Save'),
+                : Text(context.l10n.actionSave),
           ),
         ],
       ),
@@ -584,20 +592,25 @@ class _EditStorageLocationSheetState extends State<_EditStorageLocationSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('Edit Storage Location', style: theme.textTheme.titleLarge),
+          Text(
+            context.l10n.detailEditStorage,
+            style: theme.textTheme.titleLarge,
+          ),
           const SizedBox(height: 24),
           TextFormField(
             key: const Key('storage-location-text-field'),
             controller: _controller,
             enabled: !_saving,
             textCapitalization: TextCapitalization.words,
-            decoration: const InputDecoration(labelText: 'Storage location'),
+            decoration: InputDecoration(
+              labelText: context.l10n.filterStorageLocation,
+            ),
             onFieldSubmitted: (_) => _save(),
           ),
           if (_hasError) ...[
             const SizedBox(height: 12),
             Text(
-              'Could not save storage location. Please try again.',
+              context.l10n.detailStorageSaveFailed,
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.error,
               ),
@@ -612,7 +625,7 @@ class _EditStorageLocationSheetState extends State<_EditStorageLocationSheet> {
                     dimension: 20,
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
-                : const Text('Save'),
+                : Text(context.l10n.actionSave),
           ),
         ],
       ),
@@ -700,7 +713,7 @@ class _EditTagsSheetState extends State<_EditTagsSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('Edit Tags', style: theme.textTheme.titleLarge),
+          Text(context.l10n.detailEditTags, style: theme.textTheme.titleLarge),
           const SizedBox(height: 24),
           if (_tags.isNotEmpty) ...[
             Wrap(
@@ -727,7 +740,9 @@ class _EditTagsSheetState extends State<_EditTagsSheet> {
                   controller: _tagController,
                   enabled: !_saving,
                   textCapitalization: TextCapitalization.none,
-                  decoration: const InputDecoration(labelText: 'Add a tag'),
+                  decoration: InputDecoration(
+                    labelText: context.l10n.detailAddTagHint,
+                  ),
                   onFieldSubmitted: (_) => _addTag(),
                 ),
               ),
@@ -735,7 +750,7 @@ class _EditTagsSheetState extends State<_EditTagsSheet> {
               IconButton(
                 key: const Key('add-tag-button'),
                 icon: const Icon(Icons.add),
-                tooltip: 'Add tag',
+                tooltip: context.l10n.detailAddTag,
                 onPressed: _saving ? null : _addTag,
               ),
             ],
@@ -743,7 +758,7 @@ class _EditTagsSheetState extends State<_EditTagsSheet> {
           if (_hasError) ...[
             const SizedBox(height: 12),
             Text(
-              'Could not save tags. Please try again.',
+              context.l10n.detailTagsSaveFailed,
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.error,
               ),
@@ -758,7 +773,7 @@ class _EditTagsSheetState extends State<_EditTagsSheet> {
                     dimension: 20,
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
-                : const Text('Save'),
+                : Text(context.l10n.actionSave),
           ),
         ],
       ),
@@ -831,7 +846,7 @@ class _EditNotesSheetState extends State<_EditNotesSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('Edit Notes', style: theme.textTheme.titleLarge),
+          Text(context.l10n.detailEditNotes, style: theme.textTheme.titleLarge),
           const SizedBox(height: 24),
           TextFormField(
             key: const Key('notes-text-field'),
@@ -840,15 +855,15 @@ class _EditNotesSheetState extends State<_EditNotesSheet> {
             minLines: 3,
             maxLines: 8,
             textCapitalization: TextCapitalization.sentences,
-            decoration: const InputDecoration(
-              labelText: 'Personal notes',
+            decoration: InputDecoration(
+              labelText: context.l10n.detailPersonalNotes,
               alignLabelWithHint: true,
             ),
           ),
           if (_hasError) ...[
             const SizedBox(height: 12),
             Text(
-              'Could not save notes. Please try again.',
+              context.l10n.detailNotesSaveFailed,
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.error,
               ),
@@ -863,7 +878,7 @@ class _EditNotesSheetState extends State<_EditNotesSheet> {
                     dimension: 20,
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
-                : const Text('Save'),
+                : Text(context.l10n.actionSave),
           ),
         ],
       ),
@@ -996,8 +1011,8 @@ class _CollectionDetailBody extends StatelessWidget {
   }
 }
 
-Widget _coverPlaceholder(ThemeData theme) => Semantics(
-  label: 'No cover image',
+Widget _coverPlaceholder(BuildContext context, ThemeData theme) => Semantics(
+  label: context.l10n.noCoverImage,
   child: ColoredBox(
     color: theme.colorScheme.surfaceContainerHighest,
     child: Center(
@@ -1007,7 +1022,7 @@ Widget _coverPlaceholder(ThemeData theme) => Semantics(
           Icon(Icons.album, size: 72, color: theme.colorScheme.outlineVariant),
           const SizedBox(height: 8),
           Text(
-            'No cover',
+            context.l10n.filterNoCover,
             style: theme.textTheme.bodySmall?.copyWith(
               color: theme.colorScheme.outlineVariant,
             ),
@@ -1084,10 +1099,10 @@ class _CachedCoverImageState extends State<_CachedCoverImage> {
               return Image.file(
                 File(path),
                 fit: BoxFit.cover,
-                errorBuilder: (_, _, _) => _coverPlaceholder(theme),
+                errorBuilder: (_, _, _) => _coverPlaceholder(context, theme),
               );
             }
-            return _coverPlaceholder(theme);
+            return _coverPlaceholder(context, theme);
           },
         ),
       ),
@@ -1107,7 +1122,7 @@ class _TitleArtist extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          item.title.isEmpty ? '(Untitled)' : item.title,
+          item.title.isEmpty ? context.l10n.untitled : item.title,
           style: theme.textTheme.headlineSmall,
         ),
         if (item.artist.isNotEmpty) ...[
@@ -1158,19 +1173,24 @@ class _InfoRows extends StatelessWidget {
 
     return Column(
       children: [
-        if (labelCatno != null) _InfoRow('Label', labelCatno),
-        if (format != null) _InfoRow('Format', format),
-        if (country != null) _InfoRow('Country', country),
-        if (year != null) _InfoRow('Released', '$year'),
-        if (genres.isNotEmpty) _InfoRow('Genre', genres.join(', ')),
-        if (styles.isNotEmpty) _InfoRow('Style', styles.join(', ')),
+        if (labelCatno != null) _InfoRow(context.l10n.filterLabel, labelCatno),
+        if (format != null) _InfoRow(context.l10n.filterFormat, format),
+        if (country != null) _InfoRow(context.l10n.detailCountry, country),
+        if (year != null) _InfoRow(context.l10n.detailReleased, '$year'),
+        if (genres.isNotEmpty)
+          _InfoRow(context.l10n.filterGenre, genres.join(', ')),
+        if (styles.isNotEmpty)
+          _InfoRow(context.l10n.filterStyle, styles.join(', ')),
         if (item.discogsReleaseId > 0)
-          _InfoRow('Discogs ID', '${item.discogsReleaseId}'),
-        _InfoRow('Media', item.mediaCondition.label),
-        _InfoRow('Sleeve', item.sleeveCondition.label),
+          _InfoRow(context.l10n.detailDiscogsId, '${item.discogsReleaseId}'),
+        _InfoRow(context.l10n.detailMedia, item.mediaCondition.label),
+        _InfoRow(context.l10n.detailSleeve, item.sleeveCondition.label),
         if (item.storageLocation != null && item.storageLocation!.isNotEmpty)
-          _InfoRow('Location', item.storageLocation!),
-        _InfoRow('Status', _syncStatusLabel(item.syncStatus)),
+          _InfoRow(context.l10n.detailLocation, item.storageLocation!),
+        _InfoRow(
+          context.l10n.detailStatus,
+          syncStatusLabel(context.l10n, item.syncStatus),
+        ),
       ],
     );
   }
@@ -1187,7 +1207,7 @@ class _NotesSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const Divider(height: 1),
-        const _SectionHeader('Notes'),
+        _SectionHeader(context.l10n.detailNotes),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
           child: Text(notes, style: Theme.of(context).textTheme.bodyMedium),
@@ -1208,7 +1228,7 @@ class _TagsSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const Divider(height: 1),
-        const _SectionHeader('Tags'),
+        _SectionHeader(context.l10n.detailTags),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
           child: Wrap(
@@ -1238,8 +1258,14 @@ class _HistorySection extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           child: Column(
             children: [
-              _InfoRow('Added', formatDate(item.createdAt, locale)),
-              _InfoRow('Updated', formatDate(item.updatedAt, locale)),
+              _InfoRow(
+                context.l10n.detailAdded,
+                formatDate(item.createdAt, locale),
+              ),
+              _InfoRow(
+                context.l10n.detailUpdated,
+                formatDate(item.updatedAt, locale),
+              ),
             ],
           ),
         ),
@@ -1270,10 +1296,13 @@ class _NotFoundBody extends StatelessWidget {
               color: theme.colorScheme.outlineVariant,
             ),
             const SizedBox(height: 16),
-            Text('Item not found.', style: theme.textTheme.titleMedium),
+            Text(
+              context.l10n.detailNotFound,
+              style: theme.textTheme.titleMedium,
+            ),
             const SizedBox(height: 8),
             Text(
-              'This item may have been removed from your device storage.',
+              context.l10n.detailNotFoundBody,
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
@@ -1303,14 +1332,17 @@ class _ErrorBody extends StatelessWidget {
             Icon(Icons.error_outline, size: 56, color: theme.colorScheme.error),
             const SizedBox(height: 16),
             Text(
-              'Could not load this item from device storage.',
+              context.l10n.detailLoadFailed,
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
             const SizedBox(height: 16),
-            FilledButton.tonal(onPressed: onRetry, child: const Text('Retry')),
+            FilledButton.tonal(
+              onPressed: onRetry,
+              child: Text(context.l10n.actionRetry),
+            ),
           ],
         ),
       ),
@@ -1375,12 +1407,3 @@ class _InfoRow extends StatelessWidget {
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
-
-String _syncStatusLabel(SyncStatus status) => switch (status) {
-  SyncStatus.localOnly => 'Saved on this device',
-  SyncStatus.synced => 'Synced',
-  SyncStatus.pending => 'Waiting to sync',
-  SyncStatus.failed => 'Sync failed',
-  SyncStatus.conflict => 'Needs review',
-  SyncStatus.offline => 'Offline',
-};

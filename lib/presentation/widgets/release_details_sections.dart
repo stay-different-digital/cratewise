@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../domain/models/release_detail.dart';
+import '../../app/localization_delegates.dart';
 
 /// Shared sections for showing Discogs release details on the collection
 /// and wishlist detail screens (US-74/US-76). Obtain the [ReleaseDetail]
@@ -19,7 +20,7 @@ class ReleaseTracklistSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const Divider(height: 1),
-        const ReleaseSectionHeader('Tracklist'),
+        ReleaseSectionHeader(context.l10n.detailTracklist),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
           child: Column(
@@ -77,7 +78,7 @@ class ReleaseNotesSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const Divider(height: 1),
-        const ReleaseSectionHeader('Release Notes'),
+        ReleaseSectionHeader(context.l10n.detailReleaseNotes),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
           child: Text(notes, style: Theme.of(context).textTheme.bodyMedium),

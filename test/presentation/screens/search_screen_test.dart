@@ -2022,7 +2022,7 @@ void main() {
       // Open the release from the label results, add it, go back.
       await tester.tap(find.byType(ReleaseSearchResultCard).first);
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Add to Collection'));
+      await tester.tap(find.text('Add to collection'));
       await tester.pumpAndSettle();
       router.pop();
       await tester.pumpAndSettle();

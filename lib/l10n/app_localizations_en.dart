@@ -509,7 +509,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get filterNoTargetPrice => 'No target price';
 
   @override
-  String get syncStatusLocalOnly => 'Only on this device';
+  String get syncStatusLocalOnly => 'Saved on this device';
 
   @override
   String get syncStatusSynced => 'Synced';
@@ -521,8 +521,295 @@ class AppLocalizationsEn extends AppLocalizations {
   String get syncStatusFailed => 'Sync failed';
 
   @override
-  String get syncStatusConflict => 'Conflict';
+  String get syncStatusConflict => 'Needs review';
 
   @override
   String get syncStatusOffline => 'Offline';
+
+  @override
+  String get actionRemove => 'Remove';
+
+  @override
+  String get untitled => '(Untitled)';
+
+  @override
+  String get detailStatus => 'Status';
+
+  @override
+  String get detailCountry => 'Country';
+
+  @override
+  String get detailReleased => 'Released';
+
+  @override
+  String get detailDiscogsId => 'Discogs ID';
+
+  @override
+  String get detailNotes => 'Notes';
+
+  @override
+  String get detailAdded => 'Added';
+
+  @override
+  String get detailUpdated => 'Updated';
+
+  @override
+  String get detailRefreshFailed => 'Could not refresh. Please try again.';
+
+  @override
+  String get detailNoInternet => 'No internet connection.';
+
+  @override
+  String get detailNotesSaved => 'Notes saved.';
+
+  @override
+  String get detailRemoveFailed => 'Could not remove item. Please try again.';
+
+  @override
+  String get detailEditNotes => 'Edit notes';
+
+  @override
+  String get detailNotesSaveFailed => 'Could not save notes. Please try again.';
+
+  @override
+  String get detailNotFound => 'Item not found.';
+
+  @override
+  String get detailNotFoundBody =>
+      'This item may have been removed from your device storage.';
+
+  @override
+  String get detailLoadFailed =>
+      'Could not load this item from device storage.';
+
+  @override
+  String get detailAlsoRemoveWantlist => 'Also remove from my Discogs wantlist';
+
+  @override
+  String get detailDiscogsNotAffected =>
+      'Your Discogs account is not affected.';
+
+  @override
+  String get detailRemoveWishlistBody =>
+      'This removes the item from your Cratewise wishlist.';
+
+  @override
+  String get detailTagsSaved => 'Tags saved.';
+
+  @override
+  String get detailRemoveCollectionTitle => 'Remove from Cratewise?';
+
+  @override
+  String get detailRemoveCollectionBody =>
+      'This removes the item from your Cratewise collection.';
+
+  @override
+  String get detailAlsoRemoveDiscogsCollection =>
+      'Also remove from my Discogs collection';
+
+  @override
+  String get detailDiscogsCollectionNotAffected =>
+      'Your Discogs collection is not affected.';
+
+  @override
+  String get detailStorageSaved => 'Storage location saved.';
+
+  @override
+  String get detailConditionsSaved => 'Conditions saved.';
+
+  @override
+  String get detailCollectionItemTitle => 'Collection Item';
+
+  @override
+  String get detailEditConditions => 'Edit conditions';
+
+  @override
+  String get detailEditTags => 'Edit tags';
+
+  @override
+  String get detailEditStorage => 'Edit storage location';
+
+  @override
+  String get detailRemoveFromCratewise => 'Remove from Cratewise';
+
+  @override
+  String get detailConditionsSaveFailed =>
+      'Could not save conditions. Please try again.';
+
+  @override
+  String get detailStorageSaveFailed =>
+      'Could not save storage location. Please try again.';
+
+  @override
+  String get detailAddTagHint => 'Add a tag';
+
+  @override
+  String get detailAddTag => 'Add tag';
+
+  @override
+  String get detailTagsSaveFailed => 'Could not save tags. Please try again.';
+
+  @override
+  String get detailPersonalNotes => 'Personal notes';
+
+  @override
+  String get detailMedia => 'Media';
+
+  @override
+  String get detailSleeve => 'Sleeve';
+
+  @override
+  String get detailLocation => 'Location';
+
+  @override
+  String get detailTags => 'Tags';
+
+  @override
+  String get detailTargetPriceSaved => 'Target price saved.';
+
+  @override
+  String get detailRemoveWishlistTitle => 'Remove from wishlist?';
+
+  @override
+  String get detailWishlistItemTitle => 'Wishlist Item';
+
+  @override
+  String get detailAddToCollection => 'Add to collection';
+
+  @override
+  String get detailEditTargetPrice => 'Edit target price';
+
+  @override
+  String get detailRemoveFromWishlist => 'Remove from wishlist';
+
+  @override
+  String get detailInvalidPrice =>
+      'Enter a valid price, or leave empty to clear.';
+
+  @override
+  String get detailLeaveEmptyToClear => 'Leave empty to clear';
+
+  @override
+  String get detailTargetPriceSaveFailed =>
+      'Could not save target price. Please try again.';
+
+  @override
+  String get detailNotSet => 'Not set';
+
+  @override
+  String get detailAddedToCollection => 'Added to your collection';
+
+  @override
+  String get detailAlreadyInCollection => 'Already in your collection';
+
+  @override
+  String get detailCollectionQueued =>
+      'Could not save to collection — queued for retry.';
+
+  @override
+  String get detailAddedToWishlist => 'Added to your wishlist';
+
+  @override
+  String get detailAlreadyInWishlist => 'Already in your wishlist';
+
+  @override
+  String get detailWishlistQueued =>
+      'Could not save to wishlist — queued for retry.';
+
+  @override
+  String get detailRemoveCollectionFailed =>
+      'Could not remove from collection. Please try again.';
+
+  @override
+  String get detailRemoveFromCollectionTitle => 'Remove from Collection?';
+
+  @override
+  String get detailRemovedFromCollection => 'Removed from your collection';
+
+  @override
+  String get detailRemoveWishlistFailed =>
+      'Could not remove from wishlist. Please try again.';
+
+  @override
+  String get detailRemovedFromWishlist => 'Removed from your wishlist';
+
+  @override
+  String get detailReleaseTitle => 'Release Detail';
+
+  @override
+  String get detailRemoveFromCollection => 'Remove from Collection';
+
+  @override
+  String get detailAdding => 'Adding…';
+
+  @override
+  String get detailInCollection => 'In Collection';
+
+  @override
+  String get detailAddToWishlist => 'Add to Wishlist';
+
+  @override
+  String get detailInWishlist => 'In Wishlist';
+
+  @override
+  String get detailTracklist => 'Tracklist';
+
+  @override
+  String get detailIdentifiers => 'Identifiers';
+
+  @override
+  String get detailReleaseNotes => 'Release Notes';
+
+  @override
+  String get detailErrorNoToken =>
+      'Connect a Discogs token in Settings to view release details.';
+
+  @override
+  String get detailErrorNetwork =>
+      'No internet connection. Visit this release while online to save data for offline viewing.';
+
+  @override
+  String detailCachedBanner(String date) {
+    return 'Showing saved data · last updated $date';
+  }
+
+  @override
+  String detailShowReleasesOf(String label) {
+    return 'Show releases of $label';
+  }
+
+  @override
+  String imageXofY(int index, int count) {
+    return 'Image $index of $count';
+  }
+
+  @override
+  String get statsLoadFailed => 'Could not load statistics.';
+
+  @override
+  String get statsByDecade => 'By decade';
+
+  @override
+  String get statsByFormat => 'By format';
+
+  @override
+  String get statsByGenre => 'By genre';
+
+  @override
+  String get statsByStyle => 'By style';
+
+  @override
+  String get statsOverview => 'Overview';
+
+  @override
+  String get statsRecords => 'Records';
+
+  @override
+  String get statsArtists => 'Artists';
+
+  @override
+  String get statsLabels => 'Labels';
+
+  @override
+  String get statsNoYear => 'No year';
 }

@@ -916,7 +916,7 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        expect(find.text('Add to Collection'), findsOneWidget);
+        expect(find.text('Add to collection'), findsOneWidget);
       });
 
       testWidgets('does not show Add to Collection button while loading', (
@@ -932,7 +932,7 @@ void main() {
             ),
           ),
         );
-        expect(find.text('Add to Collection'), findsNothing);
+        expect(find.text('Add to collection'), findsNothing);
       });
 
       testWidgets('does not show Add to Collection button in error state', (
@@ -949,7 +949,7 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        expect(find.text('Add to Collection'), findsNothing);
+        expect(find.text('Add to collection'), findsNothing);
       });
 
       testWidgets('tapping button shows added snackbar', (tester) async {
@@ -967,7 +967,7 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        await tester.tap(find.text('Add to Collection'));
+        await tester.tap(find.text('Add to collection'));
         await tester.pumpAndSettle();
 
         expect(find.text('Added to your collection'), findsOneWidget);
@@ -988,7 +988,7 @@ void main() {
           );
           await tester.pumpAndSettle();
 
-          await tester.tap(find.text('Add to Collection'));
+          await tester.tap(find.text('Add to collection'));
           await tester.pumpAndSettle();
 
           expect(find.text('Already in your collection'), findsOneWidget);
@@ -1010,11 +1010,11 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        await tester.tap(find.text('Add to Collection'));
+        await tester.tap(find.text('Add to collection'));
         await tester.pumpAndSettle();
 
         expect(find.text('In Collection'), findsOneWidget);
-        expect(find.text('Add to Collection'), findsNothing);
+        expect(find.text('Add to collection'), findsNothing);
       });
 
       testWidgets('button changes to In Collection when release is duplicate', (
@@ -1032,7 +1032,7 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        await tester.tap(find.text('Add to Collection'));
+        await tester.tap(find.text('Add to collection'));
         await tester.pumpAndSettle();
 
         expect(find.text('In Collection'), findsOneWidget);
@@ -1051,7 +1051,7 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        await tester.tap(find.text('Add to Collection'));
+        await tester.tap(find.text('Add to collection'));
         await tester.pumpAndSettle();
 
         final button = tester.widget<FilledButton>(
@@ -1375,7 +1375,7 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        expect(find.text('Add to Collection'), findsOneWidget);
+        expect(find.text('Add to collection'), findsOneWidget);
       });
 
       testWidgets('shows Add to Wishlist button when showing cached data', (
@@ -2034,7 +2034,7 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(find.text('In Collection'), findsOneWidget);
-        expect(find.text('Add to Collection'), findsNothing);
+        expect(find.text('Add to collection'), findsNothing);
       },
     );
 
@@ -2077,7 +2077,7 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        expect(find.text('Add to Collection'), findsOneWidget);
+        expect(find.text('Add to collection'), findsOneWidget);
         expect(find.text('In Collection'), findsNothing);
       },
     );
@@ -2102,7 +2102,7 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(find.text('In Collection'), findsOneWidget);
-        expect(find.text('Add to Collection'), findsNothing);
+        expect(find.text('Add to collection'), findsNothing);
       },
     );
   });
@@ -2315,7 +2315,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Add to Collection'));
+      await tester.tap(find.text('Add to collection'));
       await tester.pumpAndSettle();
 
       expect(find.byType(BottomSheet), findsNothing);
@@ -2331,7 +2331,7 @@ void main() {
       await tester.pumpWidget(buildScreen(repo: repo));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Add to Collection'));
+      await tester.tap(find.text('Add to collection'));
       await tester.pumpAndSettle();
 
       expect(repo.added, hasLength(1));
@@ -2395,7 +2395,7 @@ void main() {
       await tester.pumpAndSettle();
       await openMenu(tester);
       expect(find.text('Remove from Collection'), findsOneWidget);
-      expect(find.text('Remove from Wishlist'), findsNothing);
+      expect(find.text('Remove from wishlist'), findsNothing);
     });
 
     testWidgets(
@@ -2412,7 +2412,7 @@ void main() {
         await tester.pumpAndSettle();
         await openMenu(tester);
         expect(find.text('Remove from Collection'), findsOneWidget);
-        expect(find.text('Remove from Wishlist'), findsOneWidget);
+        expect(find.text('Remove from wishlist'), findsOneWidget);
       },
     );
 
@@ -2442,7 +2442,7 @@ void main() {
 
         expect(repo.removed, ['c-1']);
         expect(find.text('Removed from your collection'), findsOneWidget);
-        expect(find.text('Add to Collection'), findsOneWidget);
+        expect(find.text('Add to collection'), findsOneWidget);
         expect(find.text('In Collection'), findsNothing);
       },
     );
@@ -2539,7 +2539,7 @@ void main() {
       expect(find.text('In Wishlist'), findsOneWidget);
 
       await openMenu(tester);
-      await tester.tap(find.text('Remove from Wishlist'));
+      await tester.tap(find.text('Remove from wishlist'));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('confirm-remove-button')));
       await tester.pumpAndSettle();
@@ -2566,7 +2566,7 @@ void main() {
         );
         await tester.pumpAndSettle();
         await openMenu(tester);
-        await tester.tap(find.text('Remove from Wishlist'));
+        await tester.tap(find.text('Remove from wishlist'));
         await tester.pumpAndSettle();
 
         await tester.tap(
@@ -2599,7 +2599,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       await openMenu(tester);
-      await tester.tap(find.text('Remove from Wishlist'));
+      await tester.tap(find.text('Remove from wishlist'));
       await tester.pumpAndSettle();
       expect(
         find.byKey(const Key('also-remove-from-discogs-checkbox')),
@@ -2635,7 +2635,7 @@ void main() {
           findsOneWidget,
         );
         expect(find.text('In Collection'), findsOneWidget);
-        expect(find.text('Add to Collection'), findsNothing);
+        expect(find.text('Add to collection'), findsNothing);
       },
     );
 
@@ -2685,7 +2685,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(repo.removed, ['c-1']);
-      expect(find.text('Add to Collection'), findsOneWidget);
+      expect(find.text('Add to collection'), findsOneWidget);
     });
   });
 }

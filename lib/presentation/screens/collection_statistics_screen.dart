@@ -4,6 +4,7 @@ import '../../app/app_repositories.dart';
 import '../../domain/models/collection_stats.dart';
 import '../../domain/repositories/cached_release_metadata_repository.dart';
 import '../../domain/repositories/collection_repository.dart';
+import '../../app/localization_delegates.dart';
 
 class CollectionStatisticsScreen extends StatefulWidget {
   const CollectionStatisticsScreen({
@@ -56,10 +57,10 @@ class _CollectionStatisticsScreenState
       future: _statsFuture,
       builder: (context, snapshot) {
         if (snapshot.hasError) {
-          return const Center(
+          return Center(
             child: Padding(
               padding: EdgeInsets.all(32),
-              child: Text('Could not load statistics.'),
+              child: Text(context.l10n.statsLoadFailed),
             ),
           );
         }
@@ -101,13 +102,25 @@ class _StatsBody extends StatelessWidget {
       children: [
         _OverviewSection(stats: stats),
         const SizedBox(height: 12),
-        _DistributionSection(title: 'By decade', data: stats.byDecade),
+        _DistributionSection(
+          title: context.l10n.statsByDecade,
+          data: stats.byDecade,
+        ),
         const SizedBox(height: 12),
-        _DistributionSection(title: 'By format', data: stats.byFormat),
+        _DistributionSection(
+          title: context.l10n.statsByFormat,
+          data: stats.byFormat,
+        ),
         const SizedBox(height: 12),
-        _DistributionSection(title: 'By genre', data: stats.byGenre),
+        _DistributionSection(
+          title: context.l10n.statsByGenre,
+          data: stats.byGenre,
+        ),
         const SizedBox(height: 12),
-        _DistributionSection(title: 'By style', data: stats.byStyle),
+        _DistributionSection(
+          title: context.l10n.statsByStyle,
+          data: stats.byStyle,
+        ),
       ],
     );
   }
@@ -124,14 +137,14 @@ class _StatsBody extends StatelessWidget {
             children: [
               Expanded(
                 child: _DistributionSection(
-                  title: 'By decade',
+                  title: context.l10n.statsByDecade,
                   data: stats.byDecade,
                 ),
               ),
               const SizedBox(width: 12),
               Expanded(
                 child: _DistributionSection(
-                  title: 'By format',
+                  title: context.l10n.statsByFormat,
                   data: stats.byFormat,
                 ),
               ),
@@ -143,14 +156,14 @@ class _StatsBody extends StatelessWidget {
             children: [
               Expanded(
                 child: _DistributionSection(
-                  title: 'By genre',
+                  title: context.l10n.statsByGenre,
                   data: stats.byGenre,
                 ),
               ),
               const SizedBox(width: 12),
               Expanded(
                 child: _DistributionSection(
-                  title: 'By style',
+                  title: context.l10n.statsByStyle,
                   data: stats.byStyle,
                 ),
               ),
@@ -179,7 +192,10 @@ class _OverviewSection extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Overview', style: Theme.of(context).textTheme.titleMedium),
+            Text(
+              context.l10n.statsOverview,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
             const SizedBox(height: 12),
             Wrap(
               spacing: 12,
@@ -187,27 +203,27 @@ class _OverviewSection extends StatelessWidget {
               children: [
                 _StatChip(
                   key: const Key('stat-total'),
-                  label: 'Records',
+                  label: context.l10n.statsRecords,
                   value: '${stats.totalItems}',
                 ),
                 _StatChip(
                   key: const Key('stat-artists'),
-                  label: 'Artists',
+                  label: context.l10n.statsArtists,
                   value: '${stats.uniqueArtists}',
                 ),
                 _StatChip(
                   key: const Key('stat-labels'),
-                  label: 'Labels',
+                  label: context.l10n.statsLabels,
                   value: '${stats.uniqueLabels}',
                 ),
                 _StatChip(
                   key: const Key('stat-missing-cover'),
-                  label: 'No cover',
+                  label: context.l10n.filterNoCover,
                   value: '${stats.missingCover}',
                 ),
                 _StatChip(
                   key: const Key('stat-missing-year'),
-                  label: 'No year',
+                  label: context.l10n.statsNoYear,
                   value: '${stats.missingYear}',
                 ),
               ],

@@ -29,6 +29,8 @@ import '../../shared/utils/date_format_utils.dart';
 import '../widgets/rate_limit_retry_button.dart';
 import '../widgets/release_image_gallery.dart';
 import 'search_screen.dart';
+import '../../app/localization_delegates.dart';
+import '../../l10n/app_localizations.dart';
 
 // ---------------------------------------------------------------------------
 // State machine
@@ -244,10 +246,10 @@ class _ReleaseDetailScreenState extends State<ReleaseDetailScreen> {
     }
   }
 
-  static String _refreshErrorMessage(AppError e) => switch (e) {
-    RateLimitedError() => 'Too many requests — wait a moment and try again.',
-    NetworkError() => 'No internet connection.',
-    _ => 'Could not refresh. Try again.',
+  String _refreshErrorMessage(AppError e) => switch (e) {
+    RateLimitedError() => context.l10n.searchErrorRateLimited,
+    NetworkError() => context.l10n.detailNoInternet,
+    _ => context.l10n.detailRefreshFailed,
   };
 
   ReleaseDetail? _currentDetail() {
@@ -269,19 +271,17 @@ class _ReleaseDetailScreenState extends State<ReleaseDetailScreen> {
       case AddToCollectionSuccess():
         setState(() => _addState = _AddState.added);
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Added to your collection')),
+          SnackBar(content: Text(context.l10n.detailAddedToCollection)),
         );
       case AddToCollectionDuplicate():
         setState(() => _addState = _AddState.duplicate);
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Already in your collection')),
+          SnackBar(content: Text(context.l10n.detailAlreadyInCollection)),
         );
       case AddToCollectionStorageError():
         setState(() => _addState = _AddState.idle);
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Could not save to collection — queued for retry.'),
-          ),
+          SnackBar(content: Text(context.l10n.detailCollectionQueued)),
         );
     }
   }
@@ -295,20 +295,18 @@ class _ReleaseDetailScreenState extends State<ReleaseDetailScreen> {
     switch (result) {
       case AddToWishlistSuccess():
         setState(() => _addWishlistState = _AddState.added);
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Added to your wishlist')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(context.l10n.detailAddedToWishlist)),
+        );
       case AddToWishlistDuplicate():
         setState(() => _addWishlistState = _AddState.duplicate);
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Already in your wishlist')),
+          SnackBar(content: Text(context.l10n.detailAlreadyInWishlist)),
         );
       case AddToWishlistStorageError():
         setState(() => _addWishlistState = _AddState.idle);
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Could not save to wishlist — queued for retry.'),
-          ),
+          SnackBar(content: Text(context.l10n.detailWishlistQueued)),
         );
     }
   }
@@ -343,9 +341,7 @@ class _ReleaseDetailScreenState extends State<ReleaseDetailScreen> {
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Could not remove from collection. Please try again.'),
-        ),
+        SnackBar(content: Text(context.l10n.detailRemoveCollectionFailed)),
       );
       return;
     }
@@ -369,14 +365,12 @@ class _ReleaseDetailScreenState extends State<ReleaseDetailScreen> {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setLocalState) => AlertDialog(
-          title: const Text('Remove from Collection?'),
+          title: Text(context.l10n.detailRemoveFromCollectionTitle),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                'This removes the item from your Cratewise collection.',
-              ),
+              Text(context.l10n.detailRemoveCollectionBody),
               if (canRemoveFromDiscogs)
                 CheckboxListTile(
                   key: const Key('also-remove-from-discogs-checkbox'),
@@ -385,12 +379,12 @@ class _ReleaseDetailScreenState extends State<ReleaseDetailScreen> {
                   value: alsoFromDiscogs,
                   onChanged: (v) =>
                       setLocalState(() => alsoFromDiscogs = v ?? false),
-                  title: const Text('Also remove from my Discogs collection'),
+                  title: Text(context.l10n.detailAlsoRemoveDiscogsCollection),
                 )
               else
-                const Padding(
+                Padding(
                   padding: EdgeInsets.only(top: 8),
-                  child: Text('Your Discogs collection is not affected.'),
+                  child: Text(context.l10n.detailDiscogsCollectionNotAffected),
                 ),
             ],
           ),
@@ -398,7 +392,7 @@ class _ReleaseDetailScreenState extends State<ReleaseDetailScreen> {
             TextButton(
               key: const Key('cancel-remove-button'),
               onPressed: () => Navigator.of(ctx).pop(false),
-              child: const Text('Cancel'),
+              child: Text(context.l10n.actionCancel),
             ),
             TextButton(
               key: const Key('confirm-remove-button'),
@@ -406,7 +400,7 @@ class _ReleaseDetailScreenState extends State<ReleaseDetailScreen> {
               style: TextButton.styleFrom(
                 foregroundColor: Theme.of(ctx).colorScheme.error,
               ),
-              child: const Text('Remove'),
+              child: Text(context.l10n.actionRemove),
             ),
           ],
         ),
@@ -439,14 +433,12 @@ class _ReleaseDetailScreenState extends State<ReleaseDetailScreen> {
       if (!mounted) return;
       setState(() => _addState = _AddState.idle);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Removed from your collection')),
+        SnackBar(content: Text(context.l10n.detailRemovedFromCollection)),
       );
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Could not remove from collection. Please try again.'),
-        ),
+        SnackBar(content: Text(context.l10n.detailRemoveCollectionFailed)),
       );
     }
   }
@@ -466,9 +458,7 @@ class _ReleaseDetailScreenState extends State<ReleaseDetailScreen> {
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Could not remove from wishlist. Please try again.'),
-        ),
+        SnackBar(content: Text(context.l10n.detailRemoveWishlistFailed)),
       );
       return;
     }
@@ -491,12 +481,12 @@ class _ReleaseDetailScreenState extends State<ReleaseDetailScreen> {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setLocalState) => AlertDialog(
-          title: const Text('Remove from Wishlist?'),
+          title: Text(context.l10n.detailRemoveWishlistTitle),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('This removes the item from your Cratewise wishlist.'),
+              Text(context.l10n.detailRemoveWishlistBody),
               if (canRemoveFromDiscogs)
                 CheckboxListTile(
                   key: const Key('also-remove-from-discogs-checkbox'),
@@ -505,12 +495,12 @@ class _ReleaseDetailScreenState extends State<ReleaseDetailScreen> {
                   value: alsoFromDiscogs,
                   onChanged: (v) =>
                       setLocalState(() => alsoFromDiscogs = v ?? false),
-                  title: const Text('Also remove from my Discogs wantlist'),
+                  title: Text(context.l10n.detailAlsoRemoveWantlist),
                 )
               else
-                const Padding(
+                Padding(
                   padding: EdgeInsets.only(top: 8),
-                  child: Text('Your Discogs account is not affected.'),
+                  child: Text(context.l10n.detailDiscogsNotAffected),
                 ),
             ],
           ),
@@ -518,7 +508,7 @@ class _ReleaseDetailScreenState extends State<ReleaseDetailScreen> {
             TextButton(
               key: const Key('cancel-remove-button'),
               onPressed: () => Navigator.of(ctx).pop(false),
-              child: const Text('Cancel'),
+              child: Text(context.l10n.actionCancel),
             ),
             TextButton(
               key: const Key('confirm-remove-button'),
@@ -526,7 +516,7 @@ class _ReleaseDetailScreenState extends State<ReleaseDetailScreen> {
               style: TextButton.styleFrom(
                 foregroundColor: Theme.of(ctx).colorScheme.error,
               ),
-              child: const Text('Remove'),
+              child: Text(context.l10n.actionRemove),
             ),
           ],
         ),
@@ -558,14 +548,12 @@ class _ReleaseDetailScreenState extends State<ReleaseDetailScreen> {
       if (!mounted) return;
       setState(() => _addWishlistState = _AddState.idle);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Removed from your wishlist')),
+        SnackBar(content: Text(context.l10n.detailRemovedFromWishlist)),
       );
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Could not remove from wishlist. Please try again.'),
-        ),
+        SnackBar(content: Text(context.l10n.detailRemoveWishlistFailed)),
       );
     }
   }
@@ -581,7 +569,7 @@ class _ReleaseDetailScreenState extends State<ReleaseDetailScreen> {
         final a = widget.initialArtist;
         return (a != null && a.isNotEmpty) ? '$a — $t' : t;
       }
-      return 'Release Detail';
+      return context.l10n.detailReleaseTitle;
     }
     if (state is _Loaded && state.detail.title.isNotEmpty) {
       final d = state.detail;
@@ -592,7 +580,7 @@ class _ReleaseDetailScreenState extends State<ReleaseDetailScreen> {
       final m = state.metadata;
       return m.artist.isNotEmpty ? '${m.artist} — ${m.title}' : m.title;
     }
-    return 'Release Detail';
+    return context.l10n.detailReleaseTitle;
   }
 
   @override
@@ -618,16 +606,16 @@ class _ReleaseDetailScreenState extends State<ReleaseDetailScreen> {
                   },
                   itemBuilder: (_) => [
                     if (_inCollection)
-                      const PopupMenuItem(
+                      PopupMenuItem(
                         key: Key('remove-from-collection-item'),
                         value: _RemoveAction.collection,
-                        child: Text('Remove from Collection'),
+                        child: Text(context.l10n.detailRemoveFromCollection),
                       ),
                     if (_onWishlist)
-                      const PopupMenuItem(
+                      PopupMenuItem(
                         key: Key('remove-from-wishlist-item'),
                         value: _RemoveAction.wishlist,
-                        child: Text('Remove from Wishlist'),
+                        child: Text(context.l10n.detailRemoveFromWishlist),
                       ),
                   ],
                 ),
@@ -692,16 +680,22 @@ class _AddActionsBar extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            SizedBox(width: double.infinity, child: _buildCollectionButton()),
+            SizedBox(
+              width: double.infinity,
+              child: _buildCollectionButton(context),
+            ),
             const SizedBox(height: 8),
-            SizedBox(width: double.infinity, child: _buildWishlistButton()),
+            SizedBox(
+              width: double.infinity,
+              child: _buildWishlistButton(context),
+            ),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildCollectionButton() {
+  Widget _buildCollectionButton(BuildContext context) {
     final Widget icon;
     final String label;
     final VoidCallback? onPressed;
@@ -709,15 +703,15 @@ class _AddActionsBar extends StatelessWidget {
     switch (collectionState) {
       case _AddState.idle:
         icon = const Icon(Icons.add);
-        label = 'Add to Collection';
+        label = context.l10n.detailAddToCollection;
         onPressed = onAddCollection;
       case _AddState.adding:
         icon = const Icon(Icons.add);
-        label = 'Adding…';
+        label = context.l10n.detailAdding;
         onPressed = null;
       case _AddState.added || _AddState.duplicate:
         icon = const Icon(Icons.check);
-        label = 'In Collection';
+        label = context.l10n.detailInCollection;
         onPressed = null;
     }
 
@@ -729,7 +723,7 @@ class _AddActionsBar extends StatelessWidget {
     );
   }
 
-  Widget _buildWishlistButton() {
+  Widget _buildWishlistButton(BuildContext context) {
     final Widget icon;
     final String label;
     final VoidCallback? onPressed;
@@ -737,15 +731,15 @@ class _AddActionsBar extends StatelessWidget {
     switch (wishlistState) {
       case _AddState.idle:
         icon = const Icon(Icons.bookmark_border);
-        label = 'Add to Wishlist';
+        label = context.l10n.detailAddToWishlist;
         onPressed = onAddToWishlist;
       case _AddState.adding:
         icon = const Icon(Icons.bookmark_border);
-        label = 'Adding…';
+        label = context.l10n.detailAdding;
         onPressed = null;
       case _AddState.added || _AddState.duplicate:
         icon = const Icon(Icons.bookmark);
-        label = 'In Wishlist';
+        label = context.l10n.detailInWishlist;
         onPressed = null;
     }
 
@@ -872,17 +866,14 @@ class _ErrorBody extends StatelessWidget {
   final AppError error;
   final VoidCallback? onRetry;
 
-  String get _message => switch (error) {
-    NoTokenError() =>
-      'Connect a Discogs token in Settings to view release details.',
-    InvalidTokenError() =>
-      'Your Discogs token is not valid. Go to Settings to reconnect.',
-    RateLimitedError() => 'Too many requests. Wait a moment and try again.',
-    NetworkError() =>
-      'No internet connection. Visit this release while online to save data for offline viewing.',
-    StorageError() => 'Could not load your saved token. Try again.',
-    DiscogsUnavailableError() => 'Could not reach Discogs. Try again.',
-    UnexpectedApiError() => 'Could not reach Discogs. Try again.',
+  String _message(AppLocalizations l10n) => switch (error) {
+    NoTokenError() => l10n.detailErrorNoToken,
+    InvalidTokenError() => l10n.searchErrorInvalidToken,
+    RateLimitedError() => l10n.searchErrorRateLimited,
+    NetworkError() => l10n.detailErrorNetwork,
+    StorageError() => l10n.searchErrorStorage,
+    DiscogsUnavailableError() => l10n.searchErrorDiscogs,
+    UnexpectedApiError() => l10n.searchErrorDiscogs,
   };
 
   @override
@@ -897,7 +888,7 @@ class _ErrorBody extends StatelessWidget {
             Icon(Icons.error_outline, size: 56, color: theme.colorScheme.error),
             const SizedBox(height: 16),
             Text(
-              _message,
+              _message(context.l10n),
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
@@ -1123,7 +1114,9 @@ class _CachedBanner extends StatelessWidget {
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                'Showing saved data · last updated ${formatDate(fetchedAt, Localizations.localeOf(context))}',
+                context.l10n.detailCachedBanner(
+                  formatDate(fetchedAt, Localizations.localeOf(context)),
+                ),
                 style: theme.textTheme.labelSmall?.copyWith(color: fgColor),
               ),
             ),
@@ -1150,7 +1143,7 @@ class _TitleArtist extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          detail.title.isEmpty ? '(Untitled)' : detail.title,
+          detail.title.isEmpty ? context.l10n.untitled : detail.title,
           style: theme.textTheme.headlineSmall,
         ),
         if ((detail.displayArtist ?? detail.artist).isNotEmpty) ...[
@@ -1178,14 +1171,17 @@ class _InfoRows extends StatelessWidget {
       children: [
         if (detail.label.isNotEmpty)
           _LabelInfoRow(label: detail.label, catno: detail.catno),
-        if (detail.format.isNotEmpty) _InfoRow('Format', detail.format),
-        if (detail.country.isNotEmpty) _InfoRow('Country', detail.country),
-        if (detail.year != null) _InfoRow('Released', '${detail.year}'),
+        if (detail.format.isNotEmpty)
+          _InfoRow(context.l10n.filterFormat, detail.format),
+        if (detail.country.isNotEmpty)
+          _InfoRow(context.l10n.detailCountry, detail.country),
+        if (detail.year != null)
+          _InfoRow(context.l10n.detailReleased, '${detail.year}'),
         if (detail.genres.isNotEmpty)
-          _InfoRow('Genre', detail.genres.join(', ')),
+          _InfoRow(context.l10n.filterGenre, detail.genres.join(', ')),
         if (detail.styles.isNotEmpty)
-          _InfoRow('Style', detail.styles.join(', ')),
-        _InfoRow('Discogs ID', '#${detail.id}'),
+          _InfoRow(context.l10n.filterStyle, detail.styles.join(', ')),
+        _InfoRow(context.l10n.detailDiscogsId, '#${detail.id}'),
       ],
     );
   }
@@ -1202,7 +1198,7 @@ class _TracklistSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const Divider(height: 1),
-        const _SectionHeader('Tracklist'),
+        _SectionHeader(context.l10n.detailTracklist),
         ...tracks.map((t) => _TrackRow(track: t)),
         const SizedBox(height: 8),
       ],
@@ -1221,7 +1217,7 @@ class _NotesSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const Divider(height: 1),
-        const _SectionHeader('Notes'),
+        _SectionHeader(context.l10n.detailNotes),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
           child: Text(notes, style: Theme.of(context).textTheme.bodyMedium),
@@ -1242,7 +1238,7 @@ class _IdentifiersSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const Divider(height: 1),
-        const _SectionHeader('Identifiers'),
+        _SectionHeader(context.l10n.detailIdentifiers),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
           child: Column(
@@ -1346,7 +1342,7 @@ class _LabelInfoRow extends StatelessWidget {
         SizedBox(
           width: 88,
           child: Text(
-            'Label',
+            context.l10n.filterLabel,
             style: theme.textTheme.bodySmall?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
             ),
@@ -1355,7 +1351,7 @@ class _LabelInfoRow extends StatelessWidget {
         Expanded(
           child: Semantics(
             button: true,
-            label: 'Show releases of $label',
+            label: context.l10n.detailShowReleasesOf(label),
             excludeSemantics: true,
             child: InkWell(
               key: const Key('release-label-link'),

@@ -510,7 +510,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get filterNoTargetPrice => 'Zonder richtprijs';
 
   @override
-  String get syncStatusLocalOnly => 'Alleen op dit apparaat';
+  String get syncStatusLocalOnly => 'Opgeslagen op dit apparaat';
 
   @override
   String get syncStatusSynced => 'Gesynchroniseerd';
@@ -522,8 +522,298 @@ class AppLocalizationsNl extends AppLocalizations {
   String get syncStatusFailed => 'Synchronisatie mislukt';
 
   @override
-  String get syncStatusConflict => 'Conflict';
+  String get syncStatusConflict => 'Controle nodig';
 
   @override
   String get syncStatusOffline => 'Offline';
+
+  @override
+  String get actionRemove => 'Verwijderen';
+
+  @override
+  String get untitled => '(Zonder titel)';
+
+  @override
+  String get detailStatus => 'Status';
+
+  @override
+  String get detailCountry => 'Land';
+
+  @override
+  String get detailReleased => 'Uitgebracht';
+
+  @override
+  String get detailDiscogsId => 'Discogs-ID';
+
+  @override
+  String get detailNotes => 'Notities';
+
+  @override
+  String get detailAdded => 'Toegevoegd';
+
+  @override
+  String get detailUpdated => 'Bijgewerkt';
+
+  @override
+  String get detailRefreshFailed => 'Verversen mislukt. Probeer het opnieuw.';
+
+  @override
+  String get detailNoInternet => 'Geen internetverbinding.';
+
+  @override
+  String get detailNotesSaved => 'Notities opgeslagen.';
+
+  @override
+  String get detailRemoveFailed =>
+      'Kon het item niet verwijderen. Probeer het opnieuw.';
+
+  @override
+  String get detailEditNotes => 'Notities bewerken';
+
+  @override
+  String get detailNotesSaveFailed =>
+      'Kon de notities niet opslaan. Probeer het opnieuw.';
+
+  @override
+  String get detailNotFound => 'Item niet gevonden.';
+
+  @override
+  String get detailNotFoundBody =>
+      'Dit item is mogelijk van je apparaat verwijderd.';
+
+  @override
+  String get detailLoadFailed => 'Kon dit item niet van je apparaat laden.';
+
+  @override
+  String get detailAlsoRemoveWantlist =>
+      'Ook van mijn Discogs-wantlist verwijderen';
+
+  @override
+  String get detailDiscogsNotAffected =>
+      'Je Discogs-account blijft ongewijzigd.';
+
+  @override
+  String get detailRemoveWishlistBody =>
+      'Dit verwijdert het item van je Cratewise-verlanglijst.';
+
+  @override
+  String get detailTagsSaved => 'Tags opgeslagen.';
+
+  @override
+  String get detailRemoveCollectionTitle => 'Uit Cratewise verwijderen?';
+
+  @override
+  String get detailRemoveCollectionBody =>
+      'Dit verwijdert het item uit je Cratewise-collectie.';
+
+  @override
+  String get detailAlsoRemoveDiscogsCollection =>
+      'Ook uit mijn Discogs-collectie verwijderen';
+
+  @override
+  String get detailDiscogsCollectionNotAffected =>
+      'Je Discogs-collectie blijft ongewijzigd.';
+
+  @override
+  String get detailStorageSaved => 'Opslaglocatie opgeslagen.';
+
+  @override
+  String get detailConditionsSaved => 'Staat opgeslagen.';
+
+  @override
+  String get detailCollectionItemTitle => 'Collectie-item';
+
+  @override
+  String get detailEditConditions => 'Staat bewerken';
+
+  @override
+  String get detailEditTags => 'Tags bewerken';
+
+  @override
+  String get detailEditStorage => 'Opslaglocatie bewerken';
+
+  @override
+  String get detailRemoveFromCratewise => 'Uit Cratewise verwijderen';
+
+  @override
+  String get detailConditionsSaveFailed =>
+      'Kon de staat niet opslaan. Probeer het opnieuw.';
+
+  @override
+  String get detailStorageSaveFailed =>
+      'Kon de opslaglocatie niet opslaan. Probeer het opnieuw.';
+
+  @override
+  String get detailAddTagHint => 'Voeg een tag toe';
+
+  @override
+  String get detailAddTag => 'Tag toevoegen';
+
+  @override
+  String get detailTagsSaveFailed =>
+      'Kon de tags niet opslaan. Probeer het opnieuw.';
+
+  @override
+  String get detailPersonalNotes => 'Persoonlijke notities';
+
+  @override
+  String get detailMedia => 'Plaat';
+
+  @override
+  String get detailSleeve => 'Hoes';
+
+  @override
+  String get detailLocation => 'Locatie';
+
+  @override
+  String get detailTags => 'Tags';
+
+  @override
+  String get detailTargetPriceSaved => 'Richtprijs opgeslagen.';
+
+  @override
+  String get detailRemoveWishlistTitle => 'Van verlanglijst verwijderen?';
+
+  @override
+  String get detailWishlistItemTitle => 'Verlanglijst-item';
+
+  @override
+  String get detailAddToCollection => 'Aan collectie toevoegen';
+
+  @override
+  String get detailEditTargetPrice => 'Richtprijs bewerken';
+
+  @override
+  String get detailRemoveFromWishlist => 'Van verlanglijst verwijderen';
+
+  @override
+  String get detailInvalidPrice =>
+      'Vul een geldige prijs in, of laat leeg om te wissen.';
+
+  @override
+  String get detailLeaveEmptyToClear => 'Laat leeg om te wissen';
+
+  @override
+  String get detailTargetPriceSaveFailed =>
+      'Kon de richtprijs niet opslaan. Probeer het opnieuw.';
+
+  @override
+  String get detailNotSet => 'Niet ingesteld';
+
+  @override
+  String get detailAddedToCollection => 'Toegevoegd aan je collectie';
+
+  @override
+  String get detailAlreadyInCollection => 'Staat al in je collectie';
+
+  @override
+  String get detailCollectionQueued =>
+      'Kon niet in collectie opslaan — staat in de wachtrij om opnieuw te proberen.';
+
+  @override
+  String get detailAddedToWishlist => 'Toegevoegd aan je verlanglijst';
+
+  @override
+  String get detailAlreadyInWishlist => 'Staat al op je verlanglijst';
+
+  @override
+  String get detailWishlistQueued =>
+      'Kon niet op verlanglijst opslaan — staat in de wachtrij om opnieuw te proberen.';
+
+  @override
+  String get detailRemoveCollectionFailed =>
+      'Kon niet uit collectie verwijderen. Probeer het opnieuw.';
+
+  @override
+  String get detailRemoveFromCollectionTitle => 'Uit collectie verwijderen?';
+
+  @override
+  String get detailRemovedFromCollection => 'Uit je collectie verwijderd';
+
+  @override
+  String get detailRemoveWishlistFailed =>
+      'Kon niet van verlanglijst verwijderen. Probeer het opnieuw.';
+
+  @override
+  String get detailRemovedFromWishlist => 'Van je verlanglijst verwijderd';
+
+  @override
+  String get detailReleaseTitle => 'Release-details';
+
+  @override
+  String get detailRemoveFromCollection => 'Uit collectie verwijderen';
+
+  @override
+  String get detailAdding => 'Toevoegen…';
+
+  @override
+  String get detailInCollection => 'In collectie';
+
+  @override
+  String get detailAddToWishlist => 'Op verlanglijst zetten';
+
+  @override
+  String get detailInWishlist => 'Op verlanglijst';
+
+  @override
+  String get detailTracklist => 'Tracklijst';
+
+  @override
+  String get detailIdentifiers => 'Identificatiecodes';
+
+  @override
+  String get detailReleaseNotes => 'Release-notities';
+
+  @override
+  String get detailErrorNoToken =>
+      'Koppel een Discogs-token in Instellingen om release-details te bekijken.';
+
+  @override
+  String get detailErrorNetwork =>
+      'Geen internetverbinding. Open deze release als je online bent om hem offline te kunnen bekijken.';
+
+  @override
+  String detailCachedBanner(String date) {
+    return 'Opgeslagen gegevens · laatst bijgewerkt $date';
+  }
+
+  @override
+  String detailShowReleasesOf(String label) {
+    return 'Toon releases van $label';
+  }
+
+  @override
+  String imageXofY(int index, int count) {
+    return 'Afbeelding $index van $count';
+  }
+
+  @override
+  String get statsLoadFailed => 'Kon de statistieken niet laden.';
+
+  @override
+  String get statsByDecade => 'Per decennium';
+
+  @override
+  String get statsByFormat => 'Per formaat';
+
+  @override
+  String get statsByGenre => 'Per genre';
+
+  @override
+  String get statsByStyle => 'Per stijl';
+
+  @override
+  String get statsOverview => 'Overzicht';
+
+  @override
+  String get statsRecords => 'Platen';
+
+  @override
+  String get statsArtists => 'Artiesten';
+
+  @override
+  String get statsLabels => 'Labels';
+
+  @override
+  String get statsNoYear => 'Geen jaar';
 }

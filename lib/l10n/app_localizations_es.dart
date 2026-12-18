@@ -511,7 +511,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get filterNoTargetPrice => 'Sin precio objetivo';
 
   @override
-  String get syncStatusLocalOnly => 'Solo en este dispositivo';
+  String get syncStatusLocalOnly => 'Guardado en este dispositivo';
 
   @override
   String get syncStatusSynced => 'Sincronizado';
@@ -523,8 +523,300 @@ class AppLocalizationsEs extends AppLocalizations {
   String get syncStatusFailed => 'Error de sincronización';
 
   @override
-  String get syncStatusConflict => 'Conflicto';
+  String get syncStatusConflict => 'Requiere revisión';
 
   @override
   String get syncStatusOffline => 'Sin conexión';
+
+  @override
+  String get actionRemove => 'Eliminar';
+
+  @override
+  String get untitled => '(Sin título)';
+
+  @override
+  String get detailStatus => 'Estado';
+
+  @override
+  String get detailCountry => 'País';
+
+  @override
+  String get detailReleased => 'Publicado';
+
+  @override
+  String get detailDiscogsId => 'ID de Discogs';
+
+  @override
+  String get detailNotes => 'Notas';
+
+  @override
+  String get detailAdded => 'Añadido';
+
+  @override
+  String get detailUpdated => 'Actualizado';
+
+  @override
+  String get detailRefreshFailed =>
+      'No se pudo actualizar. Inténtalo de nuevo.';
+
+  @override
+  String get detailNoInternet => 'Sin conexión a internet.';
+
+  @override
+  String get detailNotesSaved => 'Notas guardadas.';
+
+  @override
+  String get detailRemoveFailed =>
+      'No se pudo eliminar el elemento. Inténtalo de nuevo.';
+
+  @override
+  String get detailEditNotes => 'Editar notas';
+
+  @override
+  String get detailNotesSaveFailed =>
+      'No se pudieron guardar las notas. Inténtalo de nuevo.';
+
+  @override
+  String get detailNotFound => 'Elemento no encontrado.';
+
+  @override
+  String get detailNotFoundBody =>
+      'Es posible que este elemento se haya eliminado del dispositivo.';
+
+  @override
+  String get detailLoadFailed =>
+      'No se pudo cargar este elemento desde el dispositivo.';
+
+  @override
+  String get detailAlsoRemoveWantlist =>
+      'Eliminar también de mi wantlist de Discogs';
+
+  @override
+  String get detailDiscogsNotAffected =>
+      'Tu cuenta de Discogs no se ve afectada.';
+
+  @override
+  String get detailRemoveWishlistBody =>
+      'Esto elimina el elemento de tu lista de deseos de Cratewise.';
+
+  @override
+  String get detailTagsSaved => 'Etiquetas guardadas.';
+
+  @override
+  String get detailRemoveCollectionTitle => '¿Eliminar de Cratewise?';
+
+  @override
+  String get detailRemoveCollectionBody =>
+      'Esto elimina el elemento de tu colección de Cratewise.';
+
+  @override
+  String get detailAlsoRemoveDiscogsCollection =>
+      'Eliminar también de mi colección de Discogs';
+
+  @override
+  String get detailDiscogsCollectionNotAffected =>
+      'Tu colección de Discogs no se ve afectada.';
+
+  @override
+  String get detailStorageSaved => 'Ubicación guardada.';
+
+  @override
+  String get detailConditionsSaved => 'Estado guardado.';
+
+  @override
+  String get detailCollectionItemTitle => 'Elemento de la colección';
+
+  @override
+  String get detailEditConditions => 'Editar estado';
+
+  @override
+  String get detailEditTags => 'Editar etiquetas';
+
+  @override
+  String get detailEditStorage => 'Editar ubicación';
+
+  @override
+  String get detailRemoveFromCratewise => 'Eliminar de Cratewise';
+
+  @override
+  String get detailConditionsSaveFailed =>
+      'No se pudo guardar el estado. Inténtalo de nuevo.';
+
+  @override
+  String get detailStorageSaveFailed =>
+      'No se pudo guardar la ubicación. Inténtalo de nuevo.';
+
+  @override
+  String get detailAddTagHint => 'Añade una etiqueta';
+
+  @override
+  String get detailAddTag => 'Añadir etiqueta';
+
+  @override
+  String get detailTagsSaveFailed =>
+      'No se pudieron guardar las etiquetas. Inténtalo de nuevo.';
+
+  @override
+  String get detailPersonalNotes => 'Notas personales';
+
+  @override
+  String get detailMedia => 'Disco';
+
+  @override
+  String get detailSleeve => 'Funda';
+
+  @override
+  String get detailLocation => 'Ubicación';
+
+  @override
+  String get detailTags => 'Etiquetas';
+
+  @override
+  String get detailTargetPriceSaved => 'Precio objetivo guardado.';
+
+  @override
+  String get detailRemoveWishlistTitle => '¿Quitar de la lista de deseos?';
+
+  @override
+  String get detailWishlistItemTitle => 'Elemento de la lista de deseos';
+
+  @override
+  String get detailAddToCollection => 'Añadir a la colección';
+
+  @override
+  String get detailEditTargetPrice => 'Editar precio objetivo';
+
+  @override
+  String get detailRemoveFromWishlist => 'Quitar de la lista de deseos';
+
+  @override
+  String get detailInvalidPrice =>
+      'Introduce un precio válido o déjalo vacío para borrarlo.';
+
+  @override
+  String get detailLeaveEmptyToClear => 'Déjalo vacío para borrarlo';
+
+  @override
+  String get detailTargetPriceSaveFailed =>
+      'No se pudo guardar el precio objetivo. Inténtalo de nuevo.';
+
+  @override
+  String get detailNotSet => 'Sin definir';
+
+  @override
+  String get detailAddedToCollection => 'Añadido a tu colección';
+
+  @override
+  String get detailAlreadyInCollection => 'Ya está en tu colección';
+
+  @override
+  String get detailCollectionQueued =>
+      'No se pudo guardar en la colección: se reintentará.';
+
+  @override
+  String get detailAddedToWishlist => 'Añadido a tu lista de deseos';
+
+  @override
+  String get detailAlreadyInWishlist => 'Ya está en tu lista de deseos';
+
+  @override
+  String get detailWishlistQueued =>
+      'No se pudo guardar en la lista de deseos: se reintentará.';
+
+  @override
+  String get detailRemoveCollectionFailed =>
+      'No se pudo quitar de la colección. Inténtalo de nuevo.';
+
+  @override
+  String get detailRemoveFromCollectionTitle => '¿Quitar de la colección?';
+
+  @override
+  String get detailRemovedFromCollection => 'Quitado de tu colección';
+
+  @override
+  String get detailRemoveWishlistFailed =>
+      'No se pudo quitar de la lista de deseos. Inténtalo de nuevo.';
+
+  @override
+  String get detailRemovedFromWishlist => 'Quitado de tu lista de deseos';
+
+  @override
+  String get detailReleaseTitle => 'Detalles del lanzamiento';
+
+  @override
+  String get detailRemoveFromCollection => 'Quitar de la colección';
+
+  @override
+  String get detailAdding => 'Añadiendo…';
+
+  @override
+  String get detailInCollection => 'En la colección';
+
+  @override
+  String get detailAddToWishlist => 'Añadir a la lista de deseos';
+
+  @override
+  String get detailInWishlist => 'En la lista de deseos';
+
+  @override
+  String get detailTracklist => 'Lista de canciones';
+
+  @override
+  String get detailIdentifiers => 'Identificadores';
+
+  @override
+  String get detailReleaseNotes => 'Notas del lanzamiento';
+
+  @override
+  String get detailErrorNoToken =>
+      'Conecta un token de Discogs en Ajustes para ver los detalles.';
+
+  @override
+  String get detailErrorNetwork =>
+      'Sin conexión a internet. Abre este lanzamiento con conexión para poder verlo sin conexión.';
+
+  @override
+  String detailCachedBanner(String date) {
+    return 'Datos guardados · actualizados el $date';
+  }
+
+  @override
+  String detailShowReleasesOf(String label) {
+    return 'Mostrar lanzamientos de $label';
+  }
+
+  @override
+  String imageXofY(int index, int count) {
+    return 'Imagen $index de $count';
+  }
+
+  @override
+  String get statsLoadFailed => 'No se pudieron cargar las estadísticas.';
+
+  @override
+  String get statsByDecade => 'Por década';
+
+  @override
+  String get statsByFormat => 'Por formato';
+
+  @override
+  String get statsByGenre => 'Por género';
+
+  @override
+  String get statsByStyle => 'Por estilo';
+
+  @override
+  String get statsOverview => 'Resumen';
+
+  @override
+  String get statsRecords => 'Discos';
+
+  @override
+  String get statsArtists => 'Artistas';
+
+  @override
+  String get statsLabels => 'Sellos';
+
+  @override
+  String get statsNoYear => 'Sin año';
 }

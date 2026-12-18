@@ -514,7 +514,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get filterNoTargetPrice => 'Ohne Zielpreis';
 
   @override
-  String get syncStatusLocalOnly => 'Nur auf diesem Gerät';
+  String get syncStatusLocalOnly => 'Auf diesem Gerät gespeichert';
 
   @override
   String get syncStatusSynced => 'Synchronisiert';
@@ -526,8 +526,300 @@ class AppLocalizationsDe extends AppLocalizations {
   String get syncStatusFailed => 'Sync fehlgeschlagen';
 
   @override
-  String get syncStatusConflict => 'Konflikt';
+  String get syncStatusConflict => 'Prüfung nötig';
 
   @override
   String get syncStatusOffline => 'Offline';
+
+  @override
+  String get actionRemove => 'Entfernen';
+
+  @override
+  String get untitled => '(Ohne Titel)';
+
+  @override
+  String get detailStatus => 'Status';
+
+  @override
+  String get detailCountry => 'Land';
+
+  @override
+  String get detailReleased => 'Erschienen';
+
+  @override
+  String get detailDiscogsId => 'Discogs-ID';
+
+  @override
+  String get detailNotes => 'Notizen';
+
+  @override
+  String get detailAdded => 'Hinzugefügt';
+
+  @override
+  String get detailUpdated => 'Aktualisiert';
+
+  @override
+  String get detailRefreshFailed =>
+      'Aktualisieren fehlgeschlagen. Bitte erneut versuchen.';
+
+  @override
+  String get detailNoInternet => 'Keine Internetverbindung.';
+
+  @override
+  String get detailNotesSaved => 'Notizen gespeichert.';
+
+  @override
+  String get detailRemoveFailed =>
+      'Eintrag konnte nicht entfernt werden. Bitte erneut versuchen.';
+
+  @override
+  String get detailEditNotes => 'Notizen bearbeiten';
+
+  @override
+  String get detailNotesSaveFailed =>
+      'Notizen konnten nicht gespeichert werden. Bitte erneut versuchen.';
+
+  @override
+  String get detailNotFound => 'Eintrag nicht gefunden.';
+
+  @override
+  String get detailNotFoundBody =>
+      'Dieser Eintrag wurde möglicherweise vom Gerät entfernt.';
+
+  @override
+  String get detailLoadFailed =>
+      'Eintrag konnte nicht vom Gerät geladen werden.';
+
+  @override
+  String get detailAlsoRemoveWantlist =>
+      'Auch aus meiner Discogs-Wantlist entfernen';
+
+  @override
+  String get detailDiscogsNotAffected =>
+      'Dein Discogs-Konto bleibt unverändert.';
+
+  @override
+  String get detailRemoveWishlistBody =>
+      'Dadurch wird der Eintrag aus deiner Cratewise-Wunschliste entfernt.';
+
+  @override
+  String get detailTagsSaved => 'Tags gespeichert.';
+
+  @override
+  String get detailRemoveCollectionTitle => 'Aus Cratewise entfernen?';
+
+  @override
+  String get detailRemoveCollectionBody =>
+      'Dadurch wird der Eintrag aus deiner Cratewise-Sammlung entfernt.';
+
+  @override
+  String get detailAlsoRemoveDiscogsCollection =>
+      'Auch aus meiner Discogs-Sammlung entfernen';
+
+  @override
+  String get detailDiscogsCollectionNotAffected =>
+      'Deine Discogs-Sammlung bleibt unverändert.';
+
+  @override
+  String get detailStorageSaved => 'Aufbewahrungsort gespeichert.';
+
+  @override
+  String get detailConditionsSaved => 'Zustand gespeichert.';
+
+  @override
+  String get detailCollectionItemTitle => 'Sammlungseintrag';
+
+  @override
+  String get detailEditConditions => 'Zustand bearbeiten';
+
+  @override
+  String get detailEditTags => 'Tags bearbeiten';
+
+  @override
+  String get detailEditStorage => 'Aufbewahrungsort bearbeiten';
+
+  @override
+  String get detailRemoveFromCratewise => 'Aus Cratewise entfernen';
+
+  @override
+  String get detailConditionsSaveFailed =>
+      'Zustand konnte nicht gespeichert werden. Bitte erneut versuchen.';
+
+  @override
+  String get detailStorageSaveFailed =>
+      'Aufbewahrungsort konnte nicht gespeichert werden. Bitte erneut versuchen.';
+
+  @override
+  String get detailAddTagHint => 'Tag hinzufügen';
+
+  @override
+  String get detailAddTag => 'Tag hinzufügen';
+
+  @override
+  String get detailTagsSaveFailed =>
+      'Tags konnten nicht gespeichert werden. Bitte erneut versuchen.';
+
+  @override
+  String get detailPersonalNotes => 'Persönliche Notizen';
+
+  @override
+  String get detailMedia => 'Tonträger';
+
+  @override
+  String get detailSleeve => 'Hülle';
+
+  @override
+  String get detailLocation => 'Ort';
+
+  @override
+  String get detailTags => 'Tags';
+
+  @override
+  String get detailTargetPriceSaved => 'Zielpreis gespeichert.';
+
+  @override
+  String get detailRemoveWishlistTitle => 'Von der Wunschliste entfernen?';
+
+  @override
+  String get detailWishlistItemTitle => 'Wunschlisteneintrag';
+
+  @override
+  String get detailAddToCollection => 'Zur Sammlung hinzufügen';
+
+  @override
+  String get detailEditTargetPrice => 'Zielpreis bearbeiten';
+
+  @override
+  String get detailRemoveFromWishlist => 'Von der Wunschliste entfernen';
+
+  @override
+  String get detailInvalidPrice =>
+      'Gib einen gültigen Preis ein oder lass das Feld leer zum Löschen.';
+
+  @override
+  String get detailLeaveEmptyToClear => 'Leer lassen zum Löschen';
+
+  @override
+  String get detailTargetPriceSaveFailed =>
+      'Zielpreis konnte nicht gespeichert werden. Bitte erneut versuchen.';
+
+  @override
+  String get detailNotSet => 'Nicht festgelegt';
+
+  @override
+  String get detailAddedToCollection => 'Zu deiner Sammlung hinzugefügt';
+
+  @override
+  String get detailAlreadyInCollection => 'Bereits in deiner Sammlung';
+
+  @override
+  String get detailCollectionQueued =>
+      'Speichern in der Sammlung fehlgeschlagen – wird erneut versucht.';
+
+  @override
+  String get detailAddedToWishlist => 'Zu deiner Wunschliste hinzugefügt';
+
+  @override
+  String get detailAlreadyInWishlist => 'Bereits auf deiner Wunschliste';
+
+  @override
+  String get detailWishlistQueued =>
+      'Speichern auf der Wunschliste fehlgeschlagen – wird erneut versucht.';
+
+  @override
+  String get detailRemoveCollectionFailed =>
+      'Entfernen aus der Sammlung fehlgeschlagen. Bitte erneut versuchen.';
+
+  @override
+  String get detailRemoveFromCollectionTitle => 'Aus der Sammlung entfernen?';
+
+  @override
+  String get detailRemovedFromCollection => 'Aus deiner Sammlung entfernt';
+
+  @override
+  String get detailRemoveWishlistFailed =>
+      'Entfernen von der Wunschliste fehlgeschlagen. Bitte erneut versuchen.';
+
+  @override
+  String get detailRemovedFromWishlist => 'Von deiner Wunschliste entfernt';
+
+  @override
+  String get detailReleaseTitle => 'Release-Details';
+
+  @override
+  String get detailRemoveFromCollection => 'Aus der Sammlung entfernen';
+
+  @override
+  String get detailAdding => 'Wird hinzugefügt…';
+
+  @override
+  String get detailInCollection => 'In der Sammlung';
+
+  @override
+  String get detailAddToWishlist => 'Auf die Wunschliste';
+
+  @override
+  String get detailInWishlist => 'Auf der Wunschliste';
+
+  @override
+  String get detailTracklist => 'Titelliste';
+
+  @override
+  String get detailIdentifiers => 'Kennungen';
+
+  @override
+  String get detailReleaseNotes => 'Release-Notizen';
+
+  @override
+  String get detailErrorNoToken =>
+      'Verbinde in den Einstellungen ein Discogs-Token, um Release-Details zu sehen.';
+
+  @override
+  String get detailErrorNetwork =>
+      'Keine Internetverbindung. Öffne dieses Release online, um es offline ansehen zu können.';
+
+  @override
+  String detailCachedBanner(String date) {
+    return 'Gespeicherte Daten · zuletzt aktualisiert $date';
+  }
+
+  @override
+  String detailShowReleasesOf(String label) {
+    return 'Releases von $label anzeigen';
+  }
+
+  @override
+  String imageXofY(int index, int count) {
+    return 'Bild $index von $count';
+  }
+
+  @override
+  String get statsLoadFailed => 'Statistiken konnten nicht geladen werden.';
+
+  @override
+  String get statsByDecade => 'Nach Jahrzehnt';
+
+  @override
+  String get statsByFormat => 'Nach Format';
+
+  @override
+  String get statsByGenre => 'Nach Genre';
+
+  @override
+  String get statsByStyle => 'Nach Stil';
+
+  @override
+  String get statsOverview => 'Übersicht';
+
+  @override
+  String get statsRecords => 'Platten';
+
+  @override
+  String get statsArtists => 'Künstler';
+
+  @override
+  String get statsLabels => 'Labels';
+
+  @override
+  String get statsNoYear => 'Kein Jahr';
 }
