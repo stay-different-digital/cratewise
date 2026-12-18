@@ -12,6 +12,7 @@ import '../../domain/models/discogs_export_preview.dart';
 import '../../domain/models/wishlist_export_preview.dart';
 import '../../infrastructure/discogs/discogs_api_client.dart';
 import '../../infrastructure/secure_storage/discogs_token_storage.dart';
+import '../../app/localization_delegates.dart';
 
 const _kWideBreakpoint = 700.0;
 
@@ -52,9 +53,9 @@ class CollectionExportPreviewScreen extends StatelessWidget {
       );
     }
     return _DiscogsExportPreviewScreen<CollectionExportPreview>(
-      title: 'Export Collection to Discogs',
-      noun: 'collection',
-      alreadySyncedPhrase: 'already linked to your Discogs collection',
+      title: context.l10n.ieExportCollectionDiscogs,
+      noun: context.l10n.nounCollection,
+      alreadySyncedMessage: context.l10n.exportAlreadyLinked,
       loadPreview: () async => switch (await preview!.execute()) {
         CollectionExportPreviewReady(:final preview) => _Ready(preview),
         CollectionExportPreviewNotSupported(:final reason) => _NotSupported(
@@ -110,9 +111,9 @@ class WishlistExportPreviewScreen extends StatelessWidget {
       );
     }
     return _DiscogsExportPreviewScreen<WishlistExportPreview>(
-      title: 'Export Wishlist to Discogs',
-      noun: 'wishlist',
-      alreadySyncedPhrase: 'already in your Discogs wantlist',
+      title: context.l10n.ieExportWishlistDiscogs,
+      noun: context.l10n.nounWishlist,
+      alreadySyncedMessage: context.l10n.exportAlreadyInWantlist,
       loadPreview: () async => switch (await preview!.execute()) {
         WishlistExportPreviewReady(:final preview) => _Ready(preview),
         WishlistExportPreviewNotSupported(:final reason) => _NotSupported(
@@ -199,14 +200,14 @@ class _DiscogsExportPreviewScreen<P extends DiscogsExportPreview>
     super.key,
     required this.title,
     required this.noun,
-    required this.alreadySyncedPhrase,
+    required this.alreadySyncedMessage,
     required this.loadPreview,
     this.export,
   });
 
   final String title;
   final String noun;
-  final String alreadySyncedPhrase;
+  final String Function(int count) alreadySyncedMessage;
 
   /// Resolves to [_Ready], [_NotSupported] or [_Error].
   final Future<_PreviewState> Function() loadPreview;
@@ -272,14 +273,14 @@ class _DiscogsExportPreviewScreenState<P extends DiscogsExportPreview>
         _Failed() => const Center(child: CircularProgressIndicator()),
         _Ready(:final preview) => _PreviewBody(
           preview: preview,
-          alreadySyncedPhrase: widget.alreadySyncedPhrase,
+          alreadySyncedMessage: widget.alreadySyncedMessage,
           onConfirm: widget.export != null
               ? () => _executeExport(preview as P)
               : null,
         ),
         _NotSupported(:final reason) => _NotSupportedState(reason: reason),
         _Error() => _RetriableErrorState(
-          message: 'Something went wrong. Check your connection and try again.',
+          message: context.l10n.somethingWentWrongConnection,
           onRetry: _load,
         ),
         _NoToken() => _NoTokenState(noun: widget.noun),
@@ -306,12 +307,12 @@ class _DiscogsExportPreviewScreenState<P extends DiscogsExportPreview>
 class _PreviewBody extends StatelessWidget {
   const _PreviewBody({
     required this.preview,
-    required this.alreadySyncedPhrase,
+    required this.alreadySyncedMessage,
     this.onConfirm,
   });
 
   final DiscogsExportPreview preview;
-  final String alreadySyncedPhrase;
+  final String Function(int count) alreadySyncedMessage;
   final VoidCallback? onConfirm;
 
   @override
@@ -337,7 +338,7 @@ class _PreviewBody extends StatelessWidget {
                             Expanded(
                               child: _NotesCard(
                                 preview: preview,
-                                alreadySyncedPhrase: alreadySyncedPhrase,
+                                alreadySyncedMessage: alreadySyncedMessage,
                               ),
                             ),
                           ],
@@ -350,7 +351,7 @@ class _PreviewBody extends StatelessWidget {
                             const SizedBox(height: 12),
                             _NotesCard(
                               preview: preview,
-                              alreadySyncedPhrase: alreadySyncedPhrase,
+                              alreadySyncedMessage: alreadySyncedMessage,
                             ),
                           ],
                         ],
@@ -387,15 +388,18 @@ class _SummaryCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Export preview', style: theme.textTheme.titleMedium),
+            Text(
+              context.l10n.exportPreview,
+              style: theme.textTheme.titleMedium,
+            ),
             const SizedBox(height: 16),
             _CountRow(
-              label: 'Total local items',
+              label: context.l10n.exportTotalLocal,
               value: '${preview.totalCount}',
             ),
             const SizedBox(height: 10),
             _CountRow(
-              label: 'Ready to export',
+              label: context.l10n.readyToExport,
               value: '${preview.eligibleCount}',
               color: preview.eligibleCount > 0
                   ? theme.colorScheme.primary
@@ -403,12 +407,12 @@ class _SummaryCard extends StatelessWidget {
             ),
             const SizedBox(height: 10),
             _CountRow(
-              label: 'Already linked to Discogs',
+              label: context.l10n.exportAlreadyLinkedLabel,
               value: '${preview.alreadySyncedCount}',
             ),
             const SizedBox(height: 10),
             _CountRow(
-              label: 'Cannot export',
+              label: context.l10n.exportCannotExport,
               value: '${preview.invalidCount}',
               color: preview.invalidCount > 0 ? theme.colorScheme.error : null,
             ),
@@ -450,12 +454,12 @@ class _CountRow extends StatelessWidget {
 // ---------------------------------------------------------------------------
 
 class _NotesCard extends StatelessWidget {
-  const _NotesCard({required this.preview, required this.alreadySyncedPhrase});
+  const _NotesCard({required this.preview, required this.alreadySyncedMessage});
 
   final DiscogsExportPreview preview;
 
   /// e.g. "already linked to your Discogs collection".
-  final String alreadySyncedPhrase;
+  final String Function(int count) alreadySyncedMessage;
 
   @override
   Widget build(BuildContext context) {
@@ -463,15 +467,11 @@ class _NotesCard extends StatelessWidget {
     final messages = <String>[];
     if (preview.alreadySyncedCount > 0) {
       final n = preview.alreadySyncedCount;
-      messages.add(
-        '$n ${n == 1 ? 'item is' : 'items are'} $alreadySyncedPhrase and will be skipped.',
-      );
+      messages.add(alreadySyncedMessage(n));
     }
     if (preview.invalidCount > 0) {
       final n = preview.invalidCount;
-      messages.add(
-        '$n ${n == 1 ? 'item' : 'items'} cannot be exported due to a missing Discogs release ID.',
-      );
+      messages.add(context.l10n.exportInvalid(n));
     }
     return Card(
       margin: EdgeInsets.zero,
@@ -489,7 +489,10 @@ class _NotesCard extends StatelessWidget {
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
                 const SizedBox(width: 8),
-                Text('Notes', style: theme.textTheme.labelMedium),
+                Text(
+                  context.l10n.detailNotes,
+                  style: theme.textTheme.labelMedium,
+                ),
               ],
             ),
             const SizedBox(height: 8),
@@ -517,8 +520,8 @@ class _ConfirmBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final label = eligibleCount == 0
-        ? 'Nothing to export'
-        : 'Export $eligibleCount ${eligibleCount == 1 ? 'record' : 'records'}';
+        ? context.l10n.nothingToExport
+        : context.l10n.exportRecords(eligibleCount);
     return SafeArea(
       top: false,
       child: Padding(
@@ -566,8 +569,8 @@ class _ExportingBody extends StatelessWidget {
             const SizedBox(height: 16),
             Text(
               hasProgress
-                  ? 'Exporting item $current of $total…'
-                  : 'Exporting your $noun…',
+                  ? context.l10n.exportingItem(current, total)
+                  : context.l10n.exportingYour(noun),
               style: theme.textTheme.bodyMedium,
             ),
             if (hasProgress && currentItem.isNotEmpty) ...[
@@ -618,7 +621,7 @@ class _ExportSummaryBody extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'Export complete',
+                  context.l10n.exportComplete,
                   style: theme.textTheme.titleLarge,
                   textAlign: TextAlign.center,
                 ),
@@ -631,7 +634,7 @@ class _ExportSummaryBody extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         _CountRow(
-                          label: 'Added to Discogs',
+                          label: context.l10n.exportAddedToDiscogs,
                           value: '${result.exported}',
                           color: result.exported > 0
                               ? theme.colorScheme.primary
@@ -640,14 +643,14 @@ class _ExportSummaryBody extends StatelessWidget {
                         if (result.skipped > 0) ...[
                           const SizedBox(height: 10),
                           _CountRow(
-                            label: 'Skipped',
+                            label: context.l10n.countSkipped,
                             value: '${result.skipped}',
                           ),
                         ],
                         if (result.failed > 0) ...[
                           const SizedBox(height: 10),
                           _CountRow(
-                            label: 'Failed',
+                            label: context.l10n.countFailed,
                             value: '${result.failed}',
                             color: theme.colorScheme.error,
                           ),
@@ -664,7 +667,10 @@ class _ExportSummaryBody extends StatelessWidget {
           top: false,
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
-            child: FilledButton(onPressed: onDone, child: const Text('Done')),
+            child: FilledButton(
+              onPressed: onDone,
+              child: Text(context.l10n.actionDone),
+            ),
           ),
         ),
       ],
@@ -699,7 +705,7 @@ class _NotSupportedState extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               Text(
-                'Export not available',
+                context.l10n.exportNotAvailable,
                 style: theme.textTheme.titleMedium,
                 textAlign: TextAlign.center,
               ),
@@ -746,13 +752,13 @@ class _NoTokenState extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               Text(
-                'No Discogs account connected',
+                context.l10n.noDiscogsAccount,
                 style: theme.textTheme.titleMedium,
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 8),
               Text(
-                'Connect your Discogs account in Settings to export your $noun.',
+                context.l10n.connectToExport(noun),
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
@@ -803,7 +809,7 @@ class _RetriableErrorState extends StatelessWidget {
               const SizedBox(height: 24),
               OutlinedButton(
                 onPressed: onRetry,
-                child: const Text('Try again'),
+                child: Text(context.l10n.actionTryAgain),
               ),
             ],
           ),

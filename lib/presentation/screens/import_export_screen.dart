@@ -9,6 +9,8 @@ import '../../application/use_cases/build_wishlist_export_preview_use_case.dart'
 import '../../application/use_cases/fetch_collection_import_preview_use_case.dart';
 import '../../application/use_cases/fetch_wishlist_import_preview_use_case.dart';
 import '../../domain/repositories/import_export_job_repository.dart';
+import '../../app/localization_delegates.dart';
+import '../../l10n/app_localizations.dart';
 
 const _kWideBreakpoint = 700.0;
 const _kCardExtent = 96.0;
@@ -50,7 +52,7 @@ class ImportExportScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Import & Export')),
+      appBar: AppBar(title: Text(context.l10n.settingsImportExport)),
       body: SafeArea(
         top: false,
         child: LayoutBuilder(
@@ -87,14 +89,12 @@ class _ActionConfig {
   const _ActionConfig({
     required this.icon,
     required this.title,
-    this.badge = 'Coming soon',
-    this.onTap,
+    required this.onTap,
   });
 
   final IconData icon;
   final String title;
-  final String? badge;
-  final void Function(BuildContext)? onTap;
+  final void Function(BuildContext) onTap;
 }
 
 // ---------------------------------------------------------------------------
@@ -130,62 +130,53 @@ class _ActionBody extends StatelessWidget {
   final VoidCallback onViewHistory;
   final VoidCallback onViewPendingDeletions;
 
-  List<_ActionConfig> get _discogsActions => [
+  List<_ActionConfig> _discogsActions(AppLocalizations l10n) => [
     _ActionConfig(
       icon: Icons.sync_alt,
-      title: 'Review sync changes',
-      badge: null,
+      title: l10n.syncReviewTitle,
       onTap: (ctx) => onReviewSync(),
     ),
     _ActionConfig(
       icon: Icons.cloud_download_outlined,
-      title: 'Import Collection from Discogs',
-      badge: null,
+      title: l10n.ieImportCollectionDiscogs,
       onTap: (ctx) => onImportCollection(),
     ),
     _ActionConfig(
       icon: Icons.cloud_download_outlined,
-      title: 'Import Wishlist from Discogs',
-      badge: null,
+      title: l10n.ieImportWishlistDiscogs,
       onTap: (ctx) => onImportWishlist(),
     ),
     _ActionConfig(
       icon: Icons.cloud_upload_outlined,
-      title: 'Export Collection to Discogs',
-      badge: null,
+      title: l10n.ieExportCollectionDiscogs,
       onTap: (ctx) => onExportCollection(),
     ),
     _ActionConfig(
       icon: Icons.cloud_upload_outlined,
-      title: 'Export Wishlist to Discogs',
-      badge: null,
+      title: l10n.ieExportWishlistDiscogs,
       onTap: (ctx) => onExportWishlist(),
     ),
   ];
 
-  List<_ActionConfig> get _csvActions => [
+  List<_ActionConfig> _csvActions(AppLocalizations l10n) => [
     _ActionConfig(
       icon: Icons.download_outlined,
-      title: 'Export Collection to CSV',
-      badge: null,
+      title: l10n.ieExportCollectionCsv,
       onTap: (ctx) => onExportCollectionCsv(),
     ),
     _ActionConfig(
       icon: Icons.download_outlined,
-      title: 'Export Wishlist to CSV',
-      badge: null,
+      title: l10n.ieExportWishlistCsv,
       onTap: (ctx) => onExportWishlistCsv(),
     ),
     _ActionConfig(
       icon: Icons.upload_file_outlined,
-      title: 'Import Collection from CSV',
-      badge: null,
+      title: l10n.ieImportCollectionCsv,
       onTap: (ctx) => onImportCollectionCsv(),
     ),
     _ActionConfig(
       icon: Icons.upload_file_outlined,
-      title: 'Import Wishlist from CSV',
-      badge: null,
+      title: l10n.ieImportWishlistCsv,
       onTap: (ctx) => onImportWishlistCsv(),
     ),
   ];
@@ -196,23 +187,25 @@ class _ActionBody extends StatelessWidget {
       slivers: [
         const SliverToBoxAdapter(child: SizedBox(height: 8)),
         const SliverToBoxAdapter(child: _SectionHeader(title: 'Discogs')),
-        _buildSection(context, _discogsActions),
+        _buildSection(context, _discogsActions(context.l10n)),
         const SliverToBoxAdapter(child: SizedBox(height: 8)),
-        const SliverToBoxAdapter(child: _SectionHeader(title: 'CSV files')),
-        _buildSection(context, _csvActions),
+        SliverToBoxAdapter(
+          child: _SectionHeader(title: context.l10n.ieCsvFiles),
+        ),
+        _buildSection(context, _csvActions(context.l10n)),
         const SliverToBoxAdapter(child: SizedBox(height: 8)),
-        const SliverToBoxAdapter(child: _SectionHeader(title: 'History')),
+        SliverToBoxAdapter(
+          child: _SectionHeader(title: context.l10n.ieHistory),
+        ),
         _buildSection(context, [
           _ActionConfig(
             icon: Icons.history_outlined,
-            title: 'View import & export history',
-            badge: null,
+            title: context.l10n.ieViewHistory,
             onTap: (_) => onViewHistory(),
           ),
           _ActionConfig(
             icon: Icons.cloud_off_outlined,
-            title: 'Removals to sync to Discogs',
-            badge: null,
+            title: context.l10n.ieRemovalsToSync,
             onTap: (_) => onViewPendingDeletions(),
           ),
         ]),
@@ -288,14 +281,7 @@ class _ActionCard extends StatelessWidget {
       margin: EdgeInsets.zero,
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: action.onTap != null
-            ? () => action.onTap!(context)
-            : () => ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Coming soon'),
-                  duration: Duration(seconds: 2),
-                ),
-              ),
+        onTap: () => action.onTap(context),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           child: Row(
@@ -314,25 +300,6 @@ class _ActionCard extends StatelessWidget {
                       ),
                       maxLines: 2,
                     ),
-                    if (action.badge != null) ...[
-                      const SizedBox(height: 2),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 6,
-                          vertical: 2,
-                        ),
-                        decoration: BoxDecoration(
-                          color: theme.colorScheme.surfaceContainerHighest,
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                        child: Text(
-                          action.badge!,
-                          style: theme.textTheme.labelSmall?.copyWith(
-                            color: theme.colorScheme.onSurfaceVariant,
-                          ),
-                        ),
-                      ),
-                    ],
                   ],
                 ),
               ),

@@ -1496,6 +1496,480 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No year'**
   String get statsNoYear;
+
+  /// No description provided for @ieImportCollectionDiscogs.
+  ///
+  /// In en, this message translates to:
+  /// **'Import Collection from Discogs'**
+  String get ieImportCollectionDiscogs;
+
+  /// No description provided for @ieImportWishlistDiscogs.
+  ///
+  /// In en, this message translates to:
+  /// **'Import Wishlist from Discogs'**
+  String get ieImportWishlistDiscogs;
+
+  /// No description provided for @ieExportCollectionDiscogs.
+  ///
+  /// In en, this message translates to:
+  /// **'Export Collection to Discogs'**
+  String get ieExportCollectionDiscogs;
+
+  /// No description provided for @ieExportWishlistDiscogs.
+  ///
+  /// In en, this message translates to:
+  /// **'Export Wishlist to Discogs'**
+  String get ieExportWishlistDiscogs;
+
+  /// No description provided for @ieExportCollectionCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Export Collection to CSV'**
+  String get ieExportCollectionCsv;
+
+  /// No description provided for @ieExportWishlistCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Export Wishlist to CSV'**
+  String get ieExportWishlistCsv;
+
+  /// No description provided for @ieImportCollectionCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Import Collection from CSV'**
+  String get ieImportCollectionCsv;
+
+  /// No description provided for @ieImportWishlistCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Import Wishlist from CSV'**
+  String get ieImportWishlistCsv;
+
+  /// No description provided for @ieViewHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'View import & export history'**
+  String get ieViewHistory;
+
+  /// No description provided for @ieRemovalsToSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Removals to sync to Discogs'**
+  String get ieRemovalsToSync;
+
+  /// No description provided for @ieCsvFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'CSV files'**
+  String get ieCsvFiles;
+
+  /// No description provided for @ieHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get ieHistory;
+
+  /// No description provided for @syncReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review sync changes'**
+  String get syncReviewTitle;
+
+  /// No description provided for @nounCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'collection'**
+  String get nounCollection;
+
+  /// No description provided for @nounWishlist.
+  ///
+  /// In en, this message translates to:
+  /// **'wishlist'**
+  String get nounWishlist;
+
+  /// No description provided for @csvChooseFileBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a CSV file exported from Cratewise or Discogs to preview your {noun} import.'**
+  String csvChooseFileBody(String noun);
+
+  /// No description provided for @csvRowError.
+  ///
+  /// In en, this message translates to:
+  /// **'Row {row}: {message}'**
+  String csvRowError(int row, String message);
+
+  /// No description provided for @andMore.
+  ///
+  /// In en, this message translates to:
+  /// **'…and {count} more'**
+  String andMore(int count);
+
+  /// No description provided for @nothingToImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to import'**
+  String get nothingToImport;
+
+  /// No description provided for @importRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Import 1 record} other{Import {count} records}}'**
+  String importRecords(int count);
+
+  /// No description provided for @savingYour.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving your {noun}…'**
+  String savingYour(String noun);
+
+  /// No description provided for @addedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to {noun}'**
+  String addedTo(String noun);
+
+  /// No description provided for @importFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Import failed'**
+  String get importFailed;
+
+  /// No description provided for @csvSelectFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a CSV file'**
+  String get csvSelectFile;
+
+  /// No description provided for @csvChooseFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose file'**
+  String get csvChooseFile;
+
+  /// No description provided for @importPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Import preview'**
+  String get importPreview;
+
+  /// No description provided for @csvFile.
+  ///
+  /// In en, this message translates to:
+  /// **'File'**
+  String get csvFile;
+
+  /// No description provided for @csvTotalRows.
+  ///
+  /// In en, this message translates to:
+  /// **'Total rows'**
+  String get csvTotalRows;
+
+  /// No description provided for @readyToImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to import'**
+  String get readyToImport;
+
+  /// No description provided for @csvSkippedDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped (duplicate)'**
+  String get csvSkippedDuplicate;
+
+  /// No description provided for @csvErrors.
+  ///
+  /// In en, this message translates to:
+  /// **'Errors'**
+  String get csvErrors;
+
+  /// No description provided for @csvValidationErrors.
+  ///
+  /// In en, this message translates to:
+  /// **'Validation errors'**
+  String get csvValidationErrors;
+
+  /// No description provided for @csvChooseDifferentFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose different file'**
+  String get csvChooseDifferentFile;
+
+  /// No description provided for @importComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Import complete'**
+  String get importComplete;
+
+  /// No description provided for @countSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped'**
+  String get countSkipped;
+
+  /// No description provided for @countFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get countFailed;
+
+  /// No description provided for @actionDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get actionDone;
+
+  /// No description provided for @csvCouldNotRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not read this file'**
+  String get csvCouldNotRead;
+
+  /// No description provided for @csvReadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong reading the file.'**
+  String get csvReadFailed;
+
+  /// No description provided for @actionTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get actionTryAgain;
+
+  /// No description provided for @importFromDiscogs.
+  ///
+  /// In en, this message translates to:
+  /// **'Import from Discogs'**
+  String get importFromDiscogs;
+
+  /// No description provided for @collectionPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection preview'**
+  String get collectionPreview;
+
+  /// No description provided for @wishlistPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Wishlist preview'**
+  String get wishlistPreview;
+
+  /// No description provided for @importRateLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Discogs rate-limited requests and all retries were exhausted. Please wait a minute and try again.'**
+  String get importRateLimited;
+
+  /// No description provided for @importNoInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection. Check your connection and try again.'**
+  String get importNoInternet;
+
+  /// No description provided for @somethingWentWrongConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Check your connection and try again.'**
+  String get somethingWentWrongConnection;
+
+  /// No description provided for @discogsListEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Discogs {list} appears to be empty.'**
+  String discogsListEmpty(String list);
+
+  /// No description provided for @importWillLink.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item is already in your {noun} and will be linked to Discogs.} other{{count} items are already in your {noun} and will be linked to Discogs.}}'**
+  String importWillLink(int count, String noun);
+
+  /// No description provided for @importInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item cannot be imported due to missing information.} other{{count} items cannot be imported due to missing information.}}'**
+  String importInvalid(int count);
+
+  /// No description provided for @importPendingRemoval.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item was deleted locally and is pending removal from Discogs; it will not be re-imported.} other{{count} items were deleted locally and are pending removal from Discogs; they will not be re-imported.}}'**
+  String importPendingRemoval(int count);
+
+  /// No description provided for @importAndLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Import {records} + link {links}'**
+  String importAndLink(String records, String links);
+
+  /// No description provided for @linkExisting.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Link 1 existing item} other{Link {count} existing items}}'**
+  String linkExisting(int count);
+
+  /// No description provided for @importingItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Importing item {current} of {total}…'**
+  String importingItem(int current, int total);
+
+  /// No description provided for @connectToImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect your Discogs account in Settings to import your {noun}.'**
+  String connectToImport(String noun);
+
+  /// No description provided for @exportAlreadyLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item is already linked to your Discogs collection and will be skipped.} other{{count} items are already linked to your Discogs collection and will be skipped.}}'**
+  String exportAlreadyLinked(int count);
+
+  /// No description provided for @exportAlreadyInWantlist.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item is already in your Discogs wantlist and will be skipped.} other{{count} items are already in your Discogs wantlist and will be skipped.}}'**
+  String exportAlreadyInWantlist(int count);
+
+  /// No description provided for @exportInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item cannot be exported due to a missing Discogs release ID.} other{{count} items cannot be exported due to a missing Discogs release ID.}}'**
+  String exportInvalid(int count);
+
+  /// No description provided for @nothingToExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to export'**
+  String get nothingToExport;
+
+  /// No description provided for @exportRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Export 1 record} other{Export {count} records}}'**
+  String exportRecords(int count);
+
+  /// No description provided for @exportingItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Exporting item {current} of {total}…'**
+  String exportingItem(int current, int total);
+
+  /// No description provided for @exportingYour.
+  ///
+  /// In en, this message translates to:
+  /// **'Exporting your {noun}…'**
+  String exportingYour(String noun);
+
+  /// No description provided for @connectToExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect your Discogs account in Settings to export your {noun}.'**
+  String connectToExport(String noun);
+
+  /// No description provided for @importTotalFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Total found'**
+  String get importTotalFound;
+
+  /// No description provided for @importNewItems.
+  ///
+  /// In en, this message translates to:
+  /// **'New items'**
+  String get importNewItems;
+
+  /// No description provided for @importAlreadyLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Already linked'**
+  String get importAlreadyLinked;
+
+  /// No description provided for @importCannotImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot import'**
+  String get importCannotImport;
+
+  /// No description provided for @importPendingRemovalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending removal'**
+  String get importPendingRemovalLabel;
+
+  /// No description provided for @importLinkedToDiscogs.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked to Discogs'**
+  String get importLinkedToDiscogs;
+
+  /// No description provided for @noDiscogsAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'No Discogs account connected'**
+  String get noDiscogsAccount;
+
+  /// No description provided for @exportPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Export preview'**
+  String get exportPreview;
+
+  /// No description provided for @exportTotalLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total local items'**
+  String get exportTotalLocal;
+
+  /// No description provided for @readyToExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to export'**
+  String get readyToExport;
+
+  /// No description provided for @exportAlreadyLinkedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Already linked to Discogs'**
+  String get exportAlreadyLinkedLabel;
+
+  /// No description provided for @exportCannotExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot export'**
+  String get exportCannotExport;
+
+  /// No description provided for @exportComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Export complete'**
+  String get exportComplete;
+
+  /// No description provided for @exportAddedToDiscogs.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to Discogs'**
+  String get exportAddedToDiscogs;
+
+  /// No description provided for @exportNotAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Export not available'**
+  String get exportNotAvailable;
+
+  /// No description provided for @recordCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 record} other{{count} records}}'**
+  String recordCount(int count);
+
+  /// No description provided for @existingItemCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 existing item} other{{count} existing items}}'**
+  String existingItemCount(int count);
 }
 
 class _AppLocalizationsDelegate

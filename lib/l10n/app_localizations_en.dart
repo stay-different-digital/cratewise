@@ -812,4 +812,363 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get statsNoYear => 'No year';
+
+  @override
+  String get ieImportCollectionDiscogs => 'Import Collection from Discogs';
+
+  @override
+  String get ieImportWishlistDiscogs => 'Import Wishlist from Discogs';
+
+  @override
+  String get ieExportCollectionDiscogs => 'Export Collection to Discogs';
+
+  @override
+  String get ieExportWishlistDiscogs => 'Export Wishlist to Discogs';
+
+  @override
+  String get ieExportCollectionCsv => 'Export Collection to CSV';
+
+  @override
+  String get ieExportWishlistCsv => 'Export Wishlist to CSV';
+
+  @override
+  String get ieImportCollectionCsv => 'Import Collection from CSV';
+
+  @override
+  String get ieImportWishlistCsv => 'Import Wishlist from CSV';
+
+  @override
+  String get ieViewHistory => 'View import & export history';
+
+  @override
+  String get ieRemovalsToSync => 'Removals to sync to Discogs';
+
+  @override
+  String get ieCsvFiles => 'CSV files';
+
+  @override
+  String get ieHistory => 'History';
+
+  @override
+  String get syncReviewTitle => 'Review sync changes';
+
+  @override
+  String get nounCollection => 'collection';
+
+  @override
+  String get nounWishlist => 'wishlist';
+
+  @override
+  String csvChooseFileBody(String noun) {
+    return 'Choose a CSV file exported from Cratewise or Discogs to preview your $noun import.';
+  }
+
+  @override
+  String csvRowError(int row, String message) {
+    return 'Row $row: $message';
+  }
+
+  @override
+  String andMore(int count) {
+    return '…and $count more';
+  }
+
+  @override
+  String get nothingToImport => 'Nothing to import';
+
+  @override
+  String importRecords(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Import $count records',
+      one: 'Import 1 record',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String savingYour(String noun) {
+    return 'Saving your $noun…';
+  }
+
+  @override
+  String addedTo(String noun) {
+    return 'Added to $noun';
+  }
+
+  @override
+  String get importFailed => 'Import failed';
+
+  @override
+  String get csvSelectFile => 'Select a CSV file';
+
+  @override
+  String get csvChooseFile => 'Choose file';
+
+  @override
+  String get importPreview => 'Import preview';
+
+  @override
+  String get csvFile => 'File';
+
+  @override
+  String get csvTotalRows => 'Total rows';
+
+  @override
+  String get readyToImport => 'Ready to import';
+
+  @override
+  String get csvSkippedDuplicate => 'Skipped (duplicate)';
+
+  @override
+  String get csvErrors => 'Errors';
+
+  @override
+  String get csvValidationErrors => 'Validation errors';
+
+  @override
+  String get csvChooseDifferentFile => 'Choose different file';
+
+  @override
+  String get importComplete => 'Import complete';
+
+  @override
+  String get countSkipped => 'Skipped';
+
+  @override
+  String get countFailed => 'Failed';
+
+  @override
+  String get actionDone => 'Done';
+
+  @override
+  String get csvCouldNotRead => 'Could not read this file';
+
+  @override
+  String get csvReadFailed => 'Something went wrong reading the file.';
+
+  @override
+  String get actionTryAgain => 'Try again';
+
+  @override
+  String get importFromDiscogs => 'Import from Discogs';
+
+  @override
+  String get collectionPreview => 'Collection preview';
+
+  @override
+  String get wishlistPreview => 'Wishlist preview';
+
+  @override
+  String get importRateLimited =>
+      'Discogs rate-limited requests and all retries were exhausted. Please wait a minute and try again.';
+
+  @override
+  String get importNoInternet =>
+      'No internet connection. Check your connection and try again.';
+
+  @override
+  String get somethingWentWrongConnection =>
+      'Something went wrong. Check your connection and try again.';
+
+  @override
+  String discogsListEmpty(String list) {
+    return 'Your Discogs $list appears to be empty.';
+  }
+
+  @override
+  String importWillLink(int count, String noun) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count items are already in your $noun and will be linked to Discogs.',
+      one: '1 item is already in your $noun and will be linked to Discogs.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importInvalid(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items cannot be imported due to missing information.',
+      one: '1 item cannot be imported due to missing information.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importPendingRemoval(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count items were deleted locally and are pending removal from Discogs; they will not be re-imported.',
+      one:
+          '1 item was deleted locally and is pending removal from Discogs; it will not be re-imported.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importAndLink(String records, String links) {
+    return 'Import $records + link $links';
+  }
+
+  @override
+  String linkExisting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Link $count existing items',
+      one: 'Link 1 existing item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importingItem(int current, int total) {
+    return 'Importing item $current of $total…';
+  }
+
+  @override
+  String connectToImport(String noun) {
+    return 'Connect your Discogs account in Settings to import your $noun.';
+  }
+
+  @override
+  String exportAlreadyLinked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count items are already linked to your Discogs collection and will be skipped.',
+      one:
+          '1 item is already linked to your Discogs collection and will be skipped.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String exportAlreadyInWantlist(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count items are already in your Discogs wantlist and will be skipped.',
+      one: '1 item is already in your Discogs wantlist and will be skipped.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String exportInvalid(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count items cannot be exported due to a missing Discogs release ID.',
+      one: '1 item cannot be exported due to a missing Discogs release ID.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get nothingToExport => 'Nothing to export';
+
+  @override
+  String exportRecords(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Export $count records',
+      one: 'Export 1 record',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String exportingItem(int current, int total) {
+    return 'Exporting item $current of $total…';
+  }
+
+  @override
+  String exportingYour(String noun) {
+    return 'Exporting your $noun…';
+  }
+
+  @override
+  String connectToExport(String noun) {
+    return 'Connect your Discogs account in Settings to export your $noun.';
+  }
+
+  @override
+  String get importTotalFound => 'Total found';
+
+  @override
+  String get importNewItems => 'New items';
+
+  @override
+  String get importAlreadyLinked => 'Already linked';
+
+  @override
+  String get importCannotImport => 'Cannot import';
+
+  @override
+  String get importPendingRemovalLabel => 'Pending removal';
+
+  @override
+  String get importLinkedToDiscogs => 'Linked to Discogs';
+
+  @override
+  String get noDiscogsAccount => 'No Discogs account connected';
+
+  @override
+  String get exportPreview => 'Export preview';
+
+  @override
+  String get exportTotalLocal => 'Total local items';
+
+  @override
+  String get readyToExport => 'Ready to export';
+
+  @override
+  String get exportAlreadyLinkedLabel => 'Already linked to Discogs';
+
+  @override
+  String get exportCannotExport => 'Cannot export';
+
+  @override
+  String get exportComplete => 'Export complete';
+
+  @override
+  String get exportAddedToDiscogs => 'Added to Discogs';
+
+  @override
+  String get exportNotAvailable => 'Export not available';
+
+  @override
+  String recordCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count records',
+      one: '1 record',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String existingItemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count existing items',
+      one: '1 existing item',
+    );
+    return '$_temp0';
+  }
 }

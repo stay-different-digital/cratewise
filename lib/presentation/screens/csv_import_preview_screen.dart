@@ -11,6 +11,7 @@ import '../../domain/models/csv_wishlist_import_preview.dart';
 import '../../domain/models/import_export_row_result.dart';
 import '../../infrastructure/csv/csv_file_picker_service.dart';
 import '../../shared/import_notifier.dart';
+import '../../app/localization_delegates.dart';
 
 const _kWideBreakpoint = 700.0;
 const _kMaxVisibleErrors = 5;
@@ -52,8 +53,8 @@ class CollectionCsvImportPreviewScreen extends StatelessWidget {
       }
     }
     return CsvImportPreviewScreen<CsvCollectionImportPreview>(
-      title: 'Import Collection from CSV',
-      noun: 'collection',
+      title: context.l10n.ieImportCollectionCsv,
+      noun: context.l10n.nounCollection,
       onPickFile: onPickFile,
       buildPreview: (filename, content) =>
           switch (preview.execute(filename: filename, content: content)) {
@@ -118,8 +119,8 @@ class WishlistCsvImportPreviewScreen extends StatelessWidget {
       }
     }
     return CsvImportPreviewScreen<CsvWishlistImportPreview>(
-      title: 'Import Wishlist from CSV',
-      noun: 'wishlist',
+      title: context.l10n.ieImportWishlistCsv,
+      noun: context.l10n.nounWishlist,
       onPickFile: onPickFile,
       buildPreview: (filename, content) =>
           switch (preview.execute(filename: filename, content: content)) {
@@ -266,9 +267,9 @@ class _CsvImportPreviewScreenState<P extends CsvImportPreview>
       setState(() => _state = _Done(done));
     } else {
       setState(() => _state = _Preview(filename: '', preview: preview));
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(error ?? 'Import failed')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(error ?? context.l10n.importFailed)),
+      );
     }
   }
 
@@ -332,13 +333,13 @@ class _IdleBody extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               Text(
-                'Select a CSV file',
+                context.l10n.csvSelectFile,
                 style: theme.textTheme.titleMedium,
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 8),
               Text(
-                'Choose a CSV file exported from Cratewise or Discogs to preview your $noun import.',
+                context.l10n.csvChooseFileBody(noun),
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
@@ -348,7 +349,7 @@ class _IdleBody extends StatelessWidget {
               OutlinedButton.icon(
                 onPressed: onPickFile,
                 icon: const Icon(Icons.folder_open_outlined),
-                label: const Text('Choose file'),
+                label: Text(context.l10n.csvChooseFile),
               ),
             ],
           ),
@@ -451,28 +452,34 @@ class _SummaryCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Import preview', style: theme.textTheme.titleMedium),
+            Text(
+              context.l10n.importPreview,
+              style: theme.textTheme.titleMedium,
+            ),
             const SizedBox(height: 16),
-            _CountRow(label: 'File', value: filename),
-            const SizedBox(height: 10),
-            _CountRow(label: 'Total rows', value: '${preview.totalCount}'),
+            _CountRow(label: context.l10n.csvFile, value: filename),
             const SizedBox(height: 10),
             _CountRow(
-              label: 'Ready to import',
+              label: context.l10n.csvTotalRows,
+              value: '${preview.totalCount}',
+            ),
+            const SizedBox(height: 10),
+            _CountRow(
+              label: context.l10n.readyToImport,
               value: '${preview.validCount}',
               color: preview.validCount > 0 ? theme.colorScheme.primary : null,
             ),
             if (preview.skippedCount > 0) ...[
               const SizedBox(height: 10),
               _CountRow(
-                label: 'Skipped (duplicate)',
+                label: context.l10n.csvSkippedDuplicate,
                 value: '${preview.skippedCount}',
               ),
             ],
             if (preview.failedCount > 0) ...[
               const SizedBox(height: 10),
               _CountRow(
-                label: 'Errors',
+                label: context.l10n.csvErrors,
                 value: '${preview.failedCount}',
                 color: theme.colorScheme.error,
               ),
@@ -547,7 +554,7 @@ class _ErrorsCard extends StatelessWidget {
                 ),
                 const SizedBox(width: 8),
                 Text(
-                  'Validation errors',
+                  context.l10n.csvValidationErrors,
                   style: theme.textTheme.labelMedium?.copyWith(
                     color: theme.colorScheme.onErrorContainer,
                   ),
@@ -557,7 +564,10 @@ class _ErrorsCard extends StatelessWidget {
             const SizedBox(height: 8),
             for (final row in visible) ...[
               Text(
-                'Row ${row.rowIndex + 2}: ${row.safeErrorMessage}',
+                context.l10n.csvRowError(
+                  row.rowIndex + 2,
+                  row.safeErrorMessage,
+                ),
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: theme.colorScheme.onErrorContainer,
                 ),
@@ -566,7 +576,7 @@ class _ErrorsCard extends StatelessWidget {
             ],
             if (remaining > 0)
               Text(
-                '…and $remaining more',
+                context.l10n.andMore(remaining),
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: theme.colorScheme.onErrorContainer,
                   fontStyle: FontStyle.italic,
@@ -596,7 +606,7 @@ class _PickDifferentFileBar extends StatelessWidget {
         child: TextButton.icon(
           onPressed: onPickDifferentFile,
           icon: const Icon(Icons.folder_open_outlined, size: 18),
-          label: const Text('Choose different file'),
+          label: Text(context.l10n.csvChooseDifferentFile),
         ),
       ),
     );
@@ -616,8 +626,8 @@ class _ConfirmBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final label = validCount == 0
-        ? 'Nothing to import'
-        : 'Import $validCount ${validCount == 1 ? 'record' : 'records'}';
+        ? context.l10n.nothingToImport
+        : context.l10n.importRecords(validCount);
     return SafeArea(
       top: false,
       child: Padding(
@@ -649,7 +659,7 @@ class _ImportingBody extends StatelessWidget {
           const CircularProgressIndicator(),
           const SizedBox(height: 16),
           Text(
-            'Saving your $noun…',
+            context.l10n.savingYour(noun),
             style: Theme.of(context).textTheme.bodyMedium,
           ),
         ],
@@ -693,7 +703,7 @@ class _DoneBody extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'Import complete',
+                  context.l10n.importComplete,
                   style: theme.textTheme.titleLarge,
                   textAlign: TextAlign.center,
                 ),
@@ -706,7 +716,7 @@ class _DoneBody extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         _CountRow(
-                          label: 'Added to $noun',
+                          label: context.l10n.addedTo(noun),
                           value: '${result.imported}',
                           color: result.imported > 0
                               ? theme.colorScheme.primary
@@ -715,14 +725,14 @@ class _DoneBody extends StatelessWidget {
                         if (result.skipped > 0) ...[
                           const SizedBox(height: 10),
                           _CountRow(
-                            label: 'Skipped',
+                            label: context.l10n.countSkipped,
                             value: '${result.skipped}',
                           ),
                         ],
                         if (result.failed > 0) ...[
                           const SizedBox(height: 10),
                           _CountRow(
-                            label: 'Failed',
+                            label: context.l10n.countFailed,
                             value: '${result.failed}',
                             color: theme.colorScheme.error,
                           ),
@@ -739,7 +749,10 @@ class _DoneBody extends StatelessWidget {
           top: false,
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
-            child: FilledButton(onPressed: onDone, child: const Text('Done')),
+            child: FilledButton(
+              onPressed: onDone,
+              child: Text(context.l10n.actionDone),
+            ),
           ),
         ),
       ],
@@ -775,7 +788,7 @@ class _ParseFailedBody extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               Text(
-                'Could not read this file',
+                context.l10n.csvCouldNotRead,
                 style: theme.textTheme.titleMedium,
                 textAlign: TextAlign.center,
               ),
@@ -790,7 +803,7 @@ class _ParseFailedBody extends StatelessWidget {
               const SizedBox(height: 24),
               OutlinedButton(
                 onPressed: onTryAgain,
-                child: const Text('Choose different file'),
+                child: Text(context.l10n.csvChooseDifferentFile),
               ),
             ],
           ),
@@ -827,7 +840,7 @@ class _ErrorBody extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               Text(
-                'Something went wrong reading the file.',
+                context.l10n.csvReadFailed,
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
@@ -836,7 +849,7 @@ class _ErrorBody extends StatelessWidget {
               const SizedBox(height: 24),
               OutlinedButton(
                 onPressed: onTryAgain,
-                child: const Text('Try again'),
+                child: Text(context.l10n.actionTryAgain),
               ),
             ],
           ),

@@ -11,6 +11,8 @@ import '../../domain/models/collection_import_preview.dart';
 import '../../domain/models/discogs_import_preview.dart';
 import '../../domain/models/wishlist_import_preview.dart';
 import '../../shared/import_notifier.dart';
+import '../../app/localization_delegates.dart';
+import '../../l10n/app_localizations.dart';
 
 const _kWideBreakpoint = 700.0;
 
@@ -48,11 +50,11 @@ class CollectionImportPreviewScreen extends StatelessWidget {
       );
     }
     return _DiscogsImportPreviewScreen<CollectionImportPreview>(
-      title: 'Import from Discogs',
+      title: context.l10n.importFromDiscogs,
       copy: (
-        noun: 'collection',
-        discogsNoun: 'collection',
-        previewHeading: 'Collection preview',
+        noun: context.l10n.nounCollection,
+        discogsNoun: context.l10n.nounCollection,
+        previewHeading: context.l10n.collectionPreview,
       ),
       loadPreview: () async => switch (await fetch!.execute()) {
         FetchPreviewReady(:final preview) => _Loaded(preview),
@@ -106,11 +108,11 @@ class WishlistImportPreviewScreen extends StatelessWidget {
       );
     }
     return _DiscogsImportPreviewScreen<WishlistImportPreview>(
-      title: 'Import Wishlist from Discogs',
+      title: context.l10n.ieImportWishlistDiscogs,
       copy: (
-        noun: 'wishlist',
+        noun: context.l10n.nounWishlist,
         discogsNoun: 'wantlist',
-        previewHeading: 'Wishlist preview',
+        previewHeading: context.l10n.wishlistPreview,
       ),
       loadPreview: () async => switch (await fetch!.execute()) {
         FetchWishlistPreviewReady(:final preview) => _Loaded(preview),
@@ -279,18 +281,15 @@ class _DiscogsImportPreviewScreenState<P extends DiscogsImportPreview>
         ),
         _NoToken() => _NoTokenState(copy: copy),
         _RateLimited() => _RetriableErrorState(
-          message:
-              'Discogs rate-limited requests and all retries were exhausted. '
-              'Please wait a minute and try again.',
+          message: context.l10n.importRateLimited,
           onRetry: _load,
         ),
         _NetworkError() => _RetriableErrorState(
-          message:
-              'No internet connection. Check your connection and try again.',
+          message: context.l10n.importNoInternet,
           onRetry: _load,
         ),
         _Error() => _RetriableErrorState(
-          message: 'Something went wrong. Check your connection and try again.',
+          message: context.l10n.somethingWentWrongConnection,
           onRetry: _load,
         ),
         _Importing(:final current, :final total, :final currentItem) =>
@@ -403,28 +402,31 @@ class _SummaryCard extends StatelessWidget {
           children: [
             Text(copy.previewHeading, style: theme.textTheme.titleMedium),
             const SizedBox(height: 16),
-            _CountRow(label: 'Total found', value: '${preview.totalCount}'),
+            _CountRow(
+              label: context.l10n.importTotalFound,
+              value: '${preview.totalCount}',
+            ),
             const SizedBox(height: 10),
             _CountRow(
-              label: 'New items',
+              label: context.l10n.importNewItems,
               value: '${preview.newCount}',
               color: preview.newCount > 0 ? theme.colorScheme.primary : null,
             ),
             const SizedBox(height: 10),
             _CountRow(
-              label: 'Already linked',
+              label: context.l10n.importAlreadyLinked,
               value: '${preview.duplicateCount}',
             ),
             const SizedBox(height: 10),
             _CountRow(
-              label: 'Cannot import',
+              label: context.l10n.importCannotImport,
               value: '${preview.invalidCount}',
               color: preview.invalidCount > 0 ? theme.colorScheme.error : null,
             ),
             if (preview.conflictCount > 0) ...[
               const SizedBox(height: 10),
               _CountRow(
-                label: 'Pending removal',
+                label: context.l10n.importPendingRemovalLabel,
                 value: '${preview.conflictCount}',
                 color: theme.colorScheme.tertiary,
               ),
@@ -432,7 +434,7 @@ class _SummaryCard extends StatelessWidget {
             if (preview.totalCount == 0) ...[
               const SizedBox(height: 12),
               Text(
-                'Your Discogs ${copy.discogsNoun} appears to be empty.',
+                context.l10n.discogsListEmpty(copy.discogsNoun),
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
@@ -488,22 +490,15 @@ class _WarningCard extends StatelessWidget {
     final messages = <String>[];
     if (preview.duplicateCount > 0) {
       final n = preview.duplicateCount;
-      messages.add(
-        '$n ${n == 1 ? 'item is' : 'items are'} already in your ${copy.noun} and will be linked to Discogs.',
-      );
+      messages.add(context.l10n.importWillLink(n, copy.noun));
     }
     if (preview.invalidCount > 0) {
       final n = preview.invalidCount;
-      messages.add(
-        '$n ${n == 1 ? 'item' : 'items'} cannot be imported due to missing information.',
-      );
+      messages.add(context.l10n.importInvalid(n));
     }
     if (preview.conflictCount > 0) {
       final n = preview.conflictCount;
-      messages.add(
-        '$n ${n == 1 ? 'item was' : 'items were'} deleted locally and are '
-        'pending removal from Discogs; they will not be re-imported.',
-      );
+      messages.add(context.l10n.importPendingRemoval(n));
     }
 
     return Card(
@@ -522,7 +517,10 @@ class _WarningCard extends StatelessWidget {
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
                 const SizedBox(width: 8),
-                Text('Notes', style: theme.textTheme.labelMedium),
+                Text(
+                  context.l10n.detailNotes,
+                  style: theme.textTheme.labelMedium,
+                ),
               ],
             ),
             const SizedBox(height: 8),
@@ -552,21 +550,16 @@ class _ConfirmBar extends StatelessWidget {
   final int duplicateCount;
   final VoidCallback? onConfirm;
 
-  String get _label {
+  String _label(AppLocalizations l10n) {
     if (newCount > 0 && duplicateCount > 0) {
-      final itemPart = newCount == 1 ? '1 record' : '$newCount records';
-      final linkPart = duplicateCount == 1
-          ? '1 existing item'
-          : '$duplicateCount existing items';
-      return 'Import $itemPart + link $linkPart';
+      return l10n.importAndLink(
+        l10n.recordCount(newCount),
+        l10n.existingItemCount(duplicateCount),
+      );
     }
-    if (newCount > 0) {
-      return 'Import $newCount ${newCount == 1 ? 'record' : 'records'}';
-    }
-    if (duplicateCount > 0) {
-      return 'Link $duplicateCount ${duplicateCount == 1 ? 'existing item' : 'existing items'}';
-    }
-    return 'Nothing to import';
+    if (newCount > 0) return l10n.importRecords(newCount);
+    if (duplicateCount > 0) return l10n.linkExisting(duplicateCount);
+    return l10n.nothingToImport;
   }
 
   @override
@@ -578,7 +571,7 @@ class _ConfirmBar extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
         child: FilledButton(
           onPressed: canAct ? onConfirm : null,
-          child: Text(_label),
+          child: Text(_label(context.l10n)),
         ),
       ),
     );
@@ -619,8 +612,8 @@ class _ImportingBody extends StatelessWidget {
             const SizedBox(height: 16),
             Text(
               hasProgress
-                  ? 'Importing item $current of $total…'
-                  : 'Saving your ${copy.noun}…',
+                  ? context.l10n.importingItem(current, total)
+                  : context.l10n.savingYour(copy.noun),
               style: theme.textTheme.bodyMedium,
             ),
             if (hasProgress && currentItem.isNotEmpty) ...[
@@ -677,7 +670,7 @@ class _ImportSummaryBody extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'Import complete',
+                  context.l10n.importComplete,
                   style: theme.textTheme.titleLarge,
                   textAlign: TextAlign.center,
                 ),
@@ -690,7 +683,7 @@ class _ImportSummaryBody extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         _CountRow(
-                          label: 'Added to ${copy.noun}',
+                          label: context.l10n.addedTo(copy.noun),
                           value: '${result.imported}',
                           color: result.imported > 0
                               ? theme.colorScheme.primary
@@ -699,7 +692,7 @@ class _ImportSummaryBody extends StatelessWidget {
                         if (result.linked > 0) ...[
                           const SizedBox(height: 10),
                           _CountRow(
-                            label: 'Linked to Discogs',
+                            label: context.l10n.importLinkedToDiscogs,
                             value: '${result.linked}',
                             color: theme.colorScheme.primary,
                           ),
@@ -707,14 +700,14 @@ class _ImportSummaryBody extends StatelessWidget {
                         if (result.skipped > 0) ...[
                           const SizedBox(height: 10),
                           _CountRow(
-                            label: 'Skipped',
+                            label: context.l10n.countSkipped,
                             value: '${result.skipped}',
                           ),
                         ],
                         if (result.failed > 0) ...[
                           const SizedBox(height: 10),
                           _CountRow(
-                            label: 'Failed',
+                            label: context.l10n.countFailed,
                             value: '${result.failed}',
                             color: theme.colorScheme.error,
                           ),
@@ -731,7 +724,10 @@ class _ImportSummaryBody extends StatelessWidget {
           top: false,
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
-            child: FilledButton(onPressed: onDone, child: const Text('Done')),
+            child: FilledButton(
+              onPressed: onDone,
+              child: Text(context.l10n.actionDone),
+            ),
           ),
         ),
       ],
@@ -766,13 +762,13 @@ class _NoTokenState extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               Text(
-                'No Discogs account connected',
+                context.l10n.noDiscogsAccount,
                 style: theme.textTheme.titleMedium,
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 8),
               Text(
-                'Connect your Discogs account in Settings to import your ${copy.noun}.',
+                context.l10n.connectToImport(copy.noun),
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
@@ -819,7 +815,7 @@ class _RetriableErrorState extends StatelessWidget {
               const SizedBox(height: 24),
               OutlinedButton(
                 onPressed: onRetry,
-                child: const Text('Try again'),
+                child: Text(context.l10n.actionTryAgain),
               ),
             ],
           ),

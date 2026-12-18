@@ -358,5 +358,260 @@
   "statsRecords": "Records",
   "statsArtists": "Artists",
   "statsLabels": "Labels",
-  "statsNoYear": "No year"
+  "statsNoYear": "No year",
+  "ieImportCollectionDiscogs": "Import Collection from Discogs",
+  "ieImportWishlistDiscogs": "Import Wishlist from Discogs",
+  "ieExportCollectionDiscogs": "Export Collection to Discogs",
+  "ieExportWishlistDiscogs": "Export Wishlist to Discogs",
+  "ieExportCollectionCsv": "Export Collection to CSV",
+  "ieExportWishlistCsv": "Export Wishlist to CSV",
+  "ieImportCollectionCsv": "Import Collection from CSV",
+  "ieImportWishlistCsv": "Import Wishlist from CSV",
+  "ieViewHistory": "View import & export history",
+  "ieRemovalsToSync": "Removals to sync to Discogs",
+  "ieCsvFiles": "CSV files",
+  "ieHistory": "History",
+  "syncReviewTitle": "Review sync changes",
+  "nounCollection": "collection",
+  "nounWishlist": "wishlist",
+  "csvChooseFileBody": "Choose a CSV file exported from Cratewise or Discogs to preview your {noun} import.",
+  "@csvChooseFileBody": {
+    "placeholders": {
+      "noun": {
+        "type": "String"
+      }
+    }
+  },
+  "csvRowError": "Row {row}: {message}",
+  "@csvRowError": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "andMore": "…and {count} more",
+  "@andMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nothingToImport": "Nothing to import",
+  "importRecords": "{count, plural, =1{Import 1 record} other{Import {count} records}}",
+  "@importRecords": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "savingYour": "Saving your {noun}…",
+  "@savingYour": {
+    "placeholders": {
+      "noun": {
+        "type": "String"
+      }
+    }
+  },
+  "addedTo": "Added to {noun}",
+  "@addedTo": {
+    "placeholders": {
+      "noun": {
+        "type": "String"
+      }
+    }
+  },
+  "importFailed": "Import failed",
+  "csvSelectFile": "Select a CSV file",
+  "csvChooseFile": "Choose file",
+  "importPreview": "Import preview",
+  "csvFile": "File",
+  "csvTotalRows": "Total rows",
+  "readyToImport": "Ready to import",
+  "csvSkippedDuplicate": "Skipped (duplicate)",
+  "csvErrors": "Errors",
+  "csvValidationErrors": "Validation errors",
+  "csvChooseDifferentFile": "Choose different file",
+  "importComplete": "Import complete",
+  "countSkipped": "Skipped",
+  "countFailed": "Failed",
+  "actionDone": "Done",
+  "csvCouldNotRead": "Could not read this file",
+  "csvReadFailed": "Something went wrong reading the file.",
+  "actionTryAgain": "Try again",
+  "importFromDiscogs": "Import from Discogs",
+  "collectionPreview": "Collection preview",
+  "wishlistPreview": "Wishlist preview",
+  "importRateLimited": "Discogs rate-limited requests and all retries were exhausted. Please wait a minute and try again.",
+  "importNoInternet": "No internet connection. Check your connection and try again.",
+  "somethingWentWrongConnection": "Something went wrong. Check your connection and try again.",
+  "discogsListEmpty": "Your Discogs {list} appears to be empty.",
+  "@discogsListEmpty": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "importWillLink": "{count, plural, =1{1 item is already in your {noun} and will be linked to Discogs.} other{{count} items are already in your {noun} and will be linked to Discogs.}}",
+  "@importWillLink": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "noun": {
+        "type": "String"
+      }
+    }
+  },
+  "importInvalid": "{count, plural, =1{1 item cannot be imported due to missing information.} other{{count} items cannot be imported due to missing information.}}",
+  "@importInvalid": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importPendingRemoval": "{count, plural, =1{1 item was deleted locally and is pending removal from Discogs; it will not be re-imported.} other{{count} items were deleted locally and are pending removal from Discogs; they will not be re-imported.}}",
+  "@importPendingRemoval": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importAndLink": "Import {records} + link {links}",
+  "@importAndLink": {
+    "placeholders": {
+      "records": {
+        "type": "String"
+      },
+      "links": {
+        "type": "String"
+      }
+    }
+  },
+  "linkExisting": "{count, plural, =1{Link 1 existing item} other{Link {count} existing items}}",
+  "@linkExisting": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importingItem": "Importing item {current} of {total}…",
+  "@importingItem": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "connectToImport": "Connect your Discogs account in Settings to import your {noun}.",
+  "@connectToImport": {
+    "placeholders": {
+      "noun": {
+        "type": "String"
+      }
+    }
+  },
+  "exportAlreadyLinked": "{count, plural, =1{1 item is already linked to your Discogs collection and will be skipped.} other{{count} items are already linked to your Discogs collection and will be skipped.}}",
+  "@exportAlreadyLinked": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "exportAlreadyInWantlist": "{count, plural, =1{1 item is already in your Discogs wantlist and will be skipped.} other{{count} items are already in your Discogs wantlist and will be skipped.}}",
+  "@exportAlreadyInWantlist": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "exportInvalid": "{count, plural, =1{1 item cannot be exported due to a missing Discogs release ID.} other{{count} items cannot be exported due to a missing Discogs release ID.}}",
+  "@exportInvalid": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nothingToExport": "Nothing to export",
+  "exportRecords": "{count, plural, =1{Export 1 record} other{Export {count} records}}",
+  "@exportRecords": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "exportingItem": "Exporting item {current} of {total}…",
+  "@exportingItem": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "exportingYour": "Exporting your {noun}…",
+  "@exportingYour": {
+    "placeholders": {
+      "noun": {
+        "type": "String"
+      }
+    }
+  },
+  "connectToExport": "Connect your Discogs account in Settings to export your {noun}.",
+  "@connectToExport": {
+    "placeholders": {
+      "noun": {
+        "type": "String"
+      }
+    }
+  },
+  "importTotalFound": "Total found",
+  "importNewItems": "New items",
+  "importAlreadyLinked": "Already linked",
+  "importCannotImport": "Cannot import",
+  "importPendingRemovalLabel": "Pending removal",
+  "importLinkedToDiscogs": "Linked to Discogs",
+  "noDiscogsAccount": "No Discogs account connected",
+  "exportPreview": "Export preview",
+  "exportTotalLocal": "Total local items",
+  "readyToExport": "Ready to export",
+  "exportAlreadyLinkedLabel": "Already linked to Discogs",
+  "exportCannotExport": "Cannot export",
+  "exportComplete": "Export complete",
+  "exportAddedToDiscogs": "Added to Discogs",
+  "exportNotAvailable": "Export not available",
+  "recordCount": "{count, plural, =1{1 record} other{{count} records}}",
+  "existingItemCount": "{count, plural, =1{1 existing item} other{{count} existing items}}",
+  "@recordCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@existingItemCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }
