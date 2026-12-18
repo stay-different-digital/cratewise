@@ -521,7 +521,7 @@ Afgesplitst uit US-144. De import-use-cases bestaan en weten al dat een lokaal v
 
 ### US-182: Zoekterm gaat mee tussen Zoeken, Collectie en Verlanglijst
 
-**Status: 🆕 Open (2026-12-18)**
+**Status: In Progress**
 
 **Priority: Medium · 3 SP**
 
