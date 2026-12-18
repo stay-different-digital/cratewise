@@ -1245,15 +1245,6 @@ class $WishlistItemsTable extends WishlistItems
     type: DriftSqlType.double,
     requiredDuringInsert: false,
   );
-  @override
-  late final GeneratedColumnWithTypeConverter<WishlistPriority, String>
-  priority = GeneratedColumn<String>(
-    'priority',
-    aliasedName,
-    false,
-    type: DriftSqlType.string,
-    requiredDuringInsert: true,
-  ).withConverter<WishlistPriority>($WishlistItemsTable.$converterpriority);
   static const VerificationMeta _notesMeta = const VerificationMeta('notes');
   @override
   late final GeneratedColumn<String> notes = GeneratedColumn<String>(
@@ -1316,7 +1307,6 @@ class $WishlistItemsTable extends WishlistItems
     year,
     coverUrl,
     targetPrice,
-    priority,
     notes,
     syncStatus,
     syncBaseline,
@@ -1487,12 +1477,6 @@ class $WishlistItemsTable extends WishlistItems
         DriftSqlType.double,
         data['${effectivePrefix}target_price'],
       ),
-      priority: $WishlistItemsTable.$converterpriority.fromSql(
-        attachedDatabase.typeMapping.read(
-          DriftSqlType.string,
-          data['${effectivePrefix}priority'],
-        )!,
-      ),
       notes: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}notes'],
@@ -1525,8 +1509,6 @@ class $WishlistItemsTable extends WishlistItems
     return $WishlistItemsTable(attachedDatabase, alias);
   }
 
-  static TypeConverter<WishlistPriority, String> $converterpriority =
-      const WishlistPriorityConverter();
   static TypeConverter<SyncStatus, String> $convertersyncStatus =
       const SyncStatusConverter();
   static TypeConverter<SyncStatus?, String?> $convertersyncStatusn =
@@ -1549,7 +1531,6 @@ class WishlistRow extends DataClass implements Insertable<WishlistRow> {
   final int? year;
   final String? coverUrl;
   final double? targetPrice;
-  final WishlistPriority priority;
   final String? notes;
   final SyncStatus? syncStatus;
   final SyncFields? syncBaseline;
@@ -1567,7 +1548,6 @@ class WishlistRow extends DataClass implements Insertable<WishlistRow> {
     this.year,
     this.coverUrl,
     this.targetPrice,
-    required this.priority,
     this.notes,
     this.syncStatus,
     this.syncBaseline,
@@ -1601,11 +1581,6 @@ class WishlistRow extends DataClass implements Insertable<WishlistRow> {
     }
     if (!nullToAbsent || targetPrice != null) {
       map['target_price'] = Variable<double>(targetPrice);
-    }
-    {
-      map['priority'] = Variable<String>(
-        $WishlistItemsTable.$converterpriority.toSql(priority),
-      );
     }
     if (!nullToAbsent || notes != null) {
       map['notes'] = Variable<String>(notes);
@@ -1650,7 +1625,6 @@ class WishlistRow extends DataClass implements Insertable<WishlistRow> {
       targetPrice: targetPrice == null && nullToAbsent
           ? const Value.absent()
           : Value(targetPrice),
-      priority: Value(priority),
       notes: notes == null && nullToAbsent
           ? const Value.absent()
           : Value(notes),
@@ -1682,7 +1656,6 @@ class WishlistRow extends DataClass implements Insertable<WishlistRow> {
       year: serializer.fromJson<int?>(json['year']),
       coverUrl: serializer.fromJson<String?>(json['coverUrl']),
       targetPrice: serializer.fromJson<double?>(json['targetPrice']),
-      priority: serializer.fromJson<WishlistPriority>(json['priority']),
       notes: serializer.fromJson<String?>(json['notes']),
       syncStatus: serializer.fromJson<SyncStatus?>(json['syncStatus']),
       syncBaseline: serializer.fromJson<SyncFields?>(json['syncBaseline']),
@@ -1705,7 +1678,6 @@ class WishlistRow extends DataClass implements Insertable<WishlistRow> {
       'year': serializer.toJson<int?>(year),
       'coverUrl': serializer.toJson<String?>(coverUrl),
       'targetPrice': serializer.toJson<double?>(targetPrice),
-      'priority': serializer.toJson<WishlistPriority>(priority),
       'notes': serializer.toJson<String?>(notes),
       'syncStatus': serializer.toJson<SyncStatus?>(syncStatus),
       'syncBaseline': serializer.toJson<SyncFields?>(syncBaseline),
@@ -1726,7 +1698,6 @@ class WishlistRow extends DataClass implements Insertable<WishlistRow> {
     Value<int?> year = const Value.absent(),
     Value<String?> coverUrl = const Value.absent(),
     Value<double?> targetPrice = const Value.absent(),
-    WishlistPriority? priority,
     Value<String?> notes = const Value.absent(),
     Value<SyncStatus?> syncStatus = const Value.absent(),
     Value<SyncFields?> syncBaseline = const Value.absent(),
@@ -1744,7 +1715,6 @@ class WishlistRow extends DataClass implements Insertable<WishlistRow> {
     year: year.present ? year.value : this.year,
     coverUrl: coverUrl.present ? coverUrl.value : this.coverUrl,
     targetPrice: targetPrice.present ? targetPrice.value : this.targetPrice,
-    priority: priority ?? this.priority,
     notes: notes.present ? notes.value : this.notes,
     syncStatus: syncStatus.present ? syncStatus.value : this.syncStatus,
     syncBaseline: syncBaseline.present ? syncBaseline.value : this.syncBaseline,
@@ -1768,7 +1738,6 @@ class WishlistRow extends DataClass implements Insertable<WishlistRow> {
       targetPrice: data.targetPrice.present
           ? data.targetPrice.value
           : this.targetPrice,
-      priority: data.priority.present ? data.priority.value : this.priority,
       notes: data.notes.present ? data.notes.value : this.notes,
       syncStatus: data.syncStatus.present
           ? data.syncStatus.value
@@ -1795,7 +1764,6 @@ class WishlistRow extends DataClass implements Insertable<WishlistRow> {
           ..write('year: $year, ')
           ..write('coverUrl: $coverUrl, ')
           ..write('targetPrice: $targetPrice, ')
-          ..write('priority: $priority, ')
           ..write('notes: $notes, ')
           ..write('syncStatus: $syncStatus, ')
           ..write('syncBaseline: $syncBaseline, ')
@@ -1818,7 +1786,6 @@ class WishlistRow extends DataClass implements Insertable<WishlistRow> {
     year,
     coverUrl,
     targetPrice,
-    priority,
     notes,
     syncStatus,
     syncBaseline,
@@ -1840,7 +1807,6 @@ class WishlistRow extends DataClass implements Insertable<WishlistRow> {
           other.year == this.year &&
           other.coverUrl == this.coverUrl &&
           other.targetPrice == this.targetPrice &&
-          other.priority == this.priority &&
           other.notes == this.notes &&
           other.syncStatus == this.syncStatus &&
           other.syncBaseline == this.syncBaseline &&
@@ -1860,7 +1826,6 @@ class WishlistItemsCompanion extends UpdateCompanion<WishlistRow> {
   final Value<int?> year;
   final Value<String?> coverUrl;
   final Value<double?> targetPrice;
-  final Value<WishlistPriority> priority;
   final Value<String?> notes;
   final Value<SyncStatus?> syncStatus;
   final Value<SyncFields?> syncBaseline;
@@ -1879,7 +1844,6 @@ class WishlistItemsCompanion extends UpdateCompanion<WishlistRow> {
     this.year = const Value.absent(),
     this.coverUrl = const Value.absent(),
     this.targetPrice = const Value.absent(),
-    this.priority = const Value.absent(),
     this.notes = const Value.absent(),
     this.syncStatus = const Value.absent(),
     this.syncBaseline = const Value.absent(),
@@ -1899,7 +1863,6 @@ class WishlistItemsCompanion extends UpdateCompanion<WishlistRow> {
     this.year = const Value.absent(),
     this.coverUrl = const Value.absent(),
     this.targetPrice = const Value.absent(),
-    required WishlistPriority priority,
     this.notes = const Value.absent(),
     this.syncStatus = const Value.absent(),
     this.syncBaseline = const Value.absent(),
@@ -1910,7 +1873,6 @@ class WishlistItemsCompanion extends UpdateCompanion<WishlistRow> {
        discogsReleaseId = Value(discogsReleaseId),
        artist = Value(artist),
        title = Value(title),
-       priority = Value(priority),
        createdAt = Value(createdAt),
        updatedAt = Value(updatedAt);
   static Insertable<WishlistRow> custom({
@@ -1925,7 +1887,6 @@ class WishlistItemsCompanion extends UpdateCompanion<WishlistRow> {
     Expression<int>? year,
     Expression<String>? coverUrl,
     Expression<double>? targetPrice,
-    Expression<String>? priority,
     Expression<String>? notes,
     Expression<String>? syncStatus,
     Expression<String>? syncBaseline,
@@ -1945,7 +1906,6 @@ class WishlistItemsCompanion extends UpdateCompanion<WishlistRow> {
       if (year != null) 'year': year,
       if (coverUrl != null) 'cover_url': coverUrl,
       if (targetPrice != null) 'target_price': targetPrice,
-      if (priority != null) 'priority': priority,
       if (notes != null) 'notes': notes,
       if (syncStatus != null) 'sync_status': syncStatus,
       if (syncBaseline != null) 'sync_baseline': syncBaseline,
@@ -1967,7 +1927,6 @@ class WishlistItemsCompanion extends UpdateCompanion<WishlistRow> {
     Value<int?>? year,
     Value<String?>? coverUrl,
     Value<double?>? targetPrice,
-    Value<WishlistPriority>? priority,
     Value<String?>? notes,
     Value<SyncStatus?>? syncStatus,
     Value<SyncFields?>? syncBaseline,
@@ -1987,7 +1946,6 @@ class WishlistItemsCompanion extends UpdateCompanion<WishlistRow> {
       year: year ?? this.year,
       coverUrl: coverUrl ?? this.coverUrl,
       targetPrice: targetPrice ?? this.targetPrice,
-      priority: priority ?? this.priority,
       notes: notes ?? this.notes,
       syncStatus: syncStatus ?? this.syncStatus,
       syncBaseline: syncBaseline ?? this.syncBaseline,
@@ -2033,11 +1991,6 @@ class WishlistItemsCompanion extends UpdateCompanion<WishlistRow> {
     if (targetPrice.present) {
       map['target_price'] = Variable<double>(targetPrice.value);
     }
-    if (priority.present) {
-      map['priority'] = Variable<String>(
-        $WishlistItemsTable.$converterpriority.toSql(priority.value),
-      );
-    }
     if (notes.present) {
       map['notes'] = Variable<String>(notes.value);
     }
@@ -2077,7 +2030,6 @@ class WishlistItemsCompanion extends UpdateCompanion<WishlistRow> {
           ..write('year: $year, ')
           ..write('coverUrl: $coverUrl, ')
           ..write('targetPrice: $targetPrice, ')
-          ..write('priority: $priority, ')
           ..write('notes: $notes, ')
           ..write('syncStatus: $syncStatus, ')
           ..write('syncBaseline: $syncBaseline, ')
@@ -6404,7 +6356,6 @@ typedef $$WishlistItemsTableCreateCompanionBuilder =
       Value<int?> year,
       Value<String?> coverUrl,
       Value<double?> targetPrice,
-      required WishlistPriority priority,
       Value<String?> notes,
       Value<SyncStatus?> syncStatus,
       Value<SyncFields?> syncBaseline,
@@ -6425,7 +6376,6 @@ typedef $$WishlistItemsTableUpdateCompanionBuilder =
       Value<int?> year,
       Value<String?> coverUrl,
       Value<double?> targetPrice,
-      Value<WishlistPriority> priority,
       Value<String?> notes,
       Value<SyncStatus?> syncStatus,
       Value<SyncFields?> syncBaseline,
@@ -6496,12 +6446,6 @@ class $$WishlistItemsTableFilterComposer
   ColumnFilters<double> get targetPrice => $composableBuilder(
     column: $table.targetPrice,
     builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnWithTypeConverterFilters<WishlistPriority, WishlistPriority, String>
-  get priority => $composableBuilder(
-    column: $table.priority,
-    builder: (column) => ColumnWithTypeConverterFilters(column),
   );
 
   ColumnFilters<String> get notes => $composableBuilder(
@@ -6596,11 +6540,6 @@ class $$WishlistItemsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<String> get priority => $composableBuilder(
-    column: $table.priority,
-    builder: (column) => ColumnOrderings(column),
-  );
-
   ColumnOrderings<String> get notes => $composableBuilder(
     column: $table.notes,
     builder: (column) => ColumnOrderings(column),
@@ -6673,9 +6612,6 @@ class $$WishlistItemsTableAnnotationComposer
     builder: (column) => column,
   );
 
-  GeneratedColumnWithTypeConverter<WishlistPriority, String> get priority =>
-      $composableBuilder(column: $table.priority, builder: (column) => column);
-
   GeneratedColumn<String> get notes =>
       $composableBuilder(column: $table.notes, builder: (column) => column);
 
@@ -6740,7 +6676,6 @@ class $$WishlistItemsTableTableManager
                 Value<int?> year = const Value.absent(),
                 Value<String?> coverUrl = const Value.absent(),
                 Value<double?> targetPrice = const Value.absent(),
-                Value<WishlistPriority> priority = const Value.absent(),
                 Value<String?> notes = const Value.absent(),
                 Value<SyncStatus?> syncStatus = const Value.absent(),
                 Value<SyncFields?> syncBaseline = const Value.absent(),
@@ -6759,7 +6694,6 @@ class $$WishlistItemsTableTableManager
                 year: year,
                 coverUrl: coverUrl,
                 targetPrice: targetPrice,
-                priority: priority,
                 notes: notes,
                 syncStatus: syncStatus,
                 syncBaseline: syncBaseline,
@@ -6780,7 +6714,6 @@ class $$WishlistItemsTableTableManager
                 Value<int?> year = const Value.absent(),
                 Value<String?> coverUrl = const Value.absent(),
                 Value<double?> targetPrice = const Value.absent(),
-                required WishlistPriority priority,
                 Value<String?> notes = const Value.absent(),
                 Value<SyncStatus?> syncStatus = const Value.absent(),
                 Value<SyncFields?> syncBaseline = const Value.absent(),
@@ -6799,7 +6732,6 @@ class $$WishlistItemsTableTableManager
                 year: year,
                 coverUrl: coverUrl,
                 targetPrice: targetPrice,
-                priority: priority,
                 notes: notes,
                 syncStatus: syncStatus,
                 syncBaseline: syncBaseline,

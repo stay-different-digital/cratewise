@@ -31,7 +31,6 @@ WishlistItem _w(String id, int release, {String title = 'Blue Train'}) =>
       artist: 'John Coltrane',
       title: title,
       year: 1957,
-      priority: WishlistPriority.medium,
       createdAt: _t,
       updatedAt: _t,
     );

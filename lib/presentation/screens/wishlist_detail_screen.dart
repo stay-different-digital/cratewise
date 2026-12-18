@@ -170,21 +170,6 @@ class _WishlistDetailScreenState extends State<WishlistDetailScreen> {
     super.dispose();
   }
 
-  Future<void> _showEditPrioritySheet(WishlistItem item) async {
-    final updated = await showModalBottomSheet<WishlistItem>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      builder: (_) => _EditPrioritySheet(item: item, repository: _repository),
-    );
-    if (updated != null && mounted) {
-      setState(() => _state = _Loaded(updated));
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Priority saved.')));
-    }
-  }
-
   Future<void> _showEditTargetPriceSheet(WishlistItem item) async {
     final updated = await showModalBottomSheet<WishlistItem>(
       context: context,
@@ -340,12 +325,6 @@ class _WishlistDetailScreenState extends State<WishlistDetailScreen> {
                   onPressed: () => _moveToCollection(state.item),
                 ),
                 IconButton(
-                  key: const Key('edit-priority-button'),
-                  icon: const Icon(Icons.tune),
-                  tooltip: 'Edit priority',
-                  onPressed: () => _showEditPrioritySheet(state.item),
-                ),
-                IconButton(
                   key: const Key('edit-target-price-button'),
                   icon: const Icon(Icons.sell_outlined),
                   tooltip: 'Edit target price',
@@ -390,105 +369,6 @@ class _WishlistDetailScreenState extends State<WishlistDetailScreen> {
         _NotFound() => const _NotFoundBody(),
         _DetailError() => _ErrorBody(onRetry: _load),
       },
-    );
-  }
-}
-
-// ---------------------------------------------------------------------------
-// Edit priority sheet
-// ---------------------------------------------------------------------------
-
-class _EditPrioritySheet extends StatefulWidget {
-  const _EditPrioritySheet({required this.item, required this.repository});
-
-  final WishlistItem item;
-  final WishlistRepository repository;
-
-  @override
-  State<_EditPrioritySheet> createState() => _EditPrioritySheetState();
-}
-
-class _EditPrioritySheetState extends State<_EditPrioritySheet> {
-  late WishlistPriority _priority;
-  bool _saving = false;
-  bool _hasError = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _priority = widget.item.priority;
-  }
-
-  Future<void> _save() async {
-    setState(() {
-      _saving = true;
-      _hasError = false;
-    });
-    try {
-      final updated = widget.item.copyWith(
-        priority: _priority,
-        updatedAt: DateTime.now(),
-      );
-      await widget.repository.update(updated);
-      if (!mounted) return;
-      Navigator.of(context).pop(updated);
-    } catch (_) {
-      if (!mounted) return;
-      setState(() {
-        _saving = false;
-        _hasError = true;
-      });
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
-
-    return Padding(
-      padding: EdgeInsets.fromLTRB(16, 24, 16, 24 + bottomInset),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text('Edit Priority', style: theme.textTheme.titleLarge),
-          const SizedBox(height: 24),
-          DropdownButtonFormField<WishlistPriority>(
-            key: const Key('priority-dropdown'),
-            initialValue: _priority,
-            decoration: const InputDecoration(labelText: 'Priority'),
-            items: WishlistPriority.values
-                .map((p) => DropdownMenuItem(value: p, child: Text(p.label)))
-                .toList(),
-            onChanged: _saving
-                ? null
-                : (v) {
-                    if (v != null) setState(() => _priority = v);
-                  },
-          ),
-          if (_hasError) ...[
-            const SizedBox(height: 12),
-            Text(
-              'Could not save priority. Please try again.',
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.error,
-              ),
-            ),
-          ],
-          const SizedBox(height: 24),
-          FilledButton(
-            key: const Key('save-priority-button'),
-            onPressed: _saving ? null : _save,
-            child: _saving
-                ? const SizedBox.square(
-                    dimension: 20,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : const Text('Save'),
-          ),
-        ],
-      ),
     );
   }
 }
@@ -1018,7 +898,6 @@ class _InfoRows extends StatelessWidget {
         if (styles.isNotEmpty) _InfoRow('Style', styles.join(', ')),
         if (item.discogsReleaseId > 0)
           _InfoRow('Discogs ID', '${item.discogsReleaseId}'),
-        _InfoRow('Priority', item.priority.label),
         _InfoRow('Target price', targetPriceText),
         _InfoRow('Status', _syncStatusLabel(item.syncStatus)),
       ],

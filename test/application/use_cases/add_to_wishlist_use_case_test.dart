@@ -165,12 +165,6 @@ void main() {
         expect(result.item.coverUrl, 'https://i.discogs.com/cover.jpg');
       });
 
-      test('default priority is medium', () async {
-        final result =
-            await useCase.execute(kindOfBlue()) as AddToWishlistSuccess;
-        expect(result.item.priority, WishlistPriority.medium);
-      });
-
       test('default targetPrice is null', () async {
         final result =
             await useCase.execute(kindOfBlue()) as AddToWishlistSuccess;

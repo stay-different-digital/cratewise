@@ -66,7 +66,6 @@ WishlistItem _item(String id, {String artist = 'Artist'}) => WishlistItem(
   discogsReleaseId: 1,
   artist: artist,
   title: 'Title',
-  priority: WishlistPriority.low,
   syncStatus: SyncStatus.localOnly,
   createdAt: DateTime.utc(2024),
   updatedAt: DateTime.utc(2024),

@@ -100,7 +100,6 @@ WishlistItem _wishlistItem({SyncStatus syncStatus = SyncStatus.synced}) =>
       discogsReleaseId: 193467,
       artist: 'Test Artist',
       title: 'Test Album',
-      priority: WishlistPriority.medium,
       syncStatus: syncStatus,
       createdAt: DateTime(2026, 6, 1),
       updatedAt: DateTime(2026, 6, 1),

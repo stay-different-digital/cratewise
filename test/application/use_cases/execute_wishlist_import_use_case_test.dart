@@ -73,7 +73,6 @@ WishlistItem _makeWishlistItem(int releaseId, SyncStatus status) {
     discogsReleaseId: releaseId,
     artist: 'Artist',
     title: 'Title',
-    priority: WishlistPriority.medium,
     syncStatus: status,
     createdAt: now,
     updatedAt: now,
@@ -324,13 +323,6 @@ void main() {
           ),
         );
         expect(wishlistRepo.added.first.syncStatus, SyncStatus.synced);
-      });
-
-      test('saved item has medium priority by default', () async {
-        final (:useCase, :wishlistRepo, :jobRepo, :rowResultRepo) =
-            makeUseCase();
-        await useCase.execute(makePreview(newCount: 1));
-        expect(wishlistRepo.added.first.priority, WishlistPriority.medium);
       });
 
       test('imported count matches new rows', () async {

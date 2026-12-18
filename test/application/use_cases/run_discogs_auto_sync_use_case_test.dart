@@ -238,7 +238,6 @@ WishlistItem _w(int releaseId, SyncStatus status) => WishlistItem(
   discogsReleaseId: releaseId,
   artist: 'Artist $releaseId',
   title: 'Title',
-  priority: WishlistPriority.medium,
   syncStatus: status,
   createdAt: DateTime(2026),
   updatedAt: DateTime(2026),

@@ -92,7 +92,6 @@ WishlistItem _makeWishlistItem({
     discogsReleaseId: discogsReleaseId,
     artist: artist,
     title: title,
-    priority: WishlistPriority.medium,
     syncStatus: SyncStatus.localOnly,
     createdAt: now,
     updatedAt: now,

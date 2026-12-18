@@ -130,7 +130,6 @@ WishlistItem _item(String id) => WishlistItem(
   discogsReleaseId: 1,
   artist: 'John Coltrane',
   title: 'A Love Supreme',
-  priority: WishlistPriority.high,
   syncStatus: SyncStatus.localOnly,
   createdAt: DateTime.utc(2024),
   updatedAt: DateTime.utc(2024),

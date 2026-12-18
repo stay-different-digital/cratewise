@@ -1,13 +1,12 @@
 import '../../domain/models/csv_wishlist_import_preview.dart';
 import '../../domain/models/import_export_row_result.dart';
-import '../../domain/models/wishlist_item.dart';
 import 'csv_parser.dart';
 
 const _kMaxTextLength = 500;
 const _kMinYear = 1900;
 const _kMaxYear = 2100;
 
-const _kRequiredColumns = ['Artist', 'Title', 'Discogs Release ID', 'Priority'];
+const _kRequiredColumns = ['Artist', 'Title', 'Discogs Release ID'];
 
 sealed class _RowOutcome {}
 
@@ -127,12 +126,7 @@ class WishlistCsvValidator {
       );
     }
 
-    // --- Priority ---
-    final priorityStr = cell('Priority');
-    final priority = _parsePriority(priorityStr);
-    if (priority == null) {
-      return fail('Invalid priority: $priorityStr');
-    }
+    // A 'Priority' column from exports before US-183 is ignored.
 
     // --- Optional: year ---
     final yearStr = cell('Year');
@@ -175,7 +169,6 @@ class WishlistCsvValidator {
         artist: artist,
         title: title,
         discogsReleaseId: releaseId,
-        priority: priority,
         label: label,
         catno: catno,
         format: format,
@@ -193,13 +186,5 @@ class WishlistCsvValidator {
       map[headers[i]] = i;
     }
     return map;
-  }
-
-  WishlistPriority? _parsePriority(String value) {
-    if (value.isEmpty) return WishlistPriority.medium;
-    for (final p in WishlistPriority.values) {
-      if (p.label == value) return p;
-    }
-    return null;
   }
 }

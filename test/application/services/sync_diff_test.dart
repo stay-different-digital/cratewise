@@ -218,7 +218,6 @@ void main() {
           discogsReleaseId: release,
           artist: 'A',
           title: 'T',
-          priority: WishlistPriority.medium,
           notes: notes,
           syncBaseline: baseline,
           createdAt: _t,

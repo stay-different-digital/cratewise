@@ -70,7 +70,6 @@ WishlistItem _wishlistItem(String id) => WishlistItem(
   discogsReleaseId: id.hashCode,
   artist: 'Artist',
   title: 'Title',
-  priority: WishlistPriority.medium,
   createdAt: DateTime(2026, 1, 1),
   updatedAt: DateTime(2026, 1, 1),
 );

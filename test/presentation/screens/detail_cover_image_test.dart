@@ -116,7 +116,6 @@ WishlistItem _makeWishlistItem({String? coverUrl = _coverUrl}) => WishlistItem(
   discogsReleaseId: 193467,
   artist: 'Test Artist',
   title: 'Test Album',
-  priority: WishlistPriority.medium,
   coverUrl: coverUrl,
   createdAt: DateTime(2026, 6, 1),
   updatedAt: DateTime(2026, 6, 1),

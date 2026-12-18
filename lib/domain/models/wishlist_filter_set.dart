@@ -12,7 +12,6 @@ class WishlistFilterSet {
     this.labels = const {},
     this.genres = const {},
     this.styles = const {},
-    this.priorities = const {},
     this.syncStatuses = const {},
     this.hasTargetPrice,
     this.hasCover,
@@ -23,7 +22,6 @@ class WishlistFilterSet {
   final Set<String> labels;
   final Set<String> genres;
   final Set<String> styles;
-  final Set<WishlistPriority> priorities;
   final Set<SyncStatus> syncStatuses;
   final bool? hasTargetPrice;
   final bool? hasCover;
@@ -34,7 +32,6 @@ class WishlistFilterSet {
       labels.isEmpty &&
       genres.isEmpty &&
       styles.isEmpty &&
-      priorities.isEmpty &&
       syncStatuses.isEmpty &&
       hasTargetPrice == null &&
       hasCover == null;
@@ -45,7 +42,6 @@ class WishlistFilterSet {
       (labels.isNotEmpty ? 1 : 0) +
       (genres.isNotEmpty ? 1 : 0) +
       (styles.isNotEmpty ? 1 : 0) +
-      (priorities.isNotEmpty ? 1 : 0) +
       (syncStatuses.isNotEmpty ? 1 : 0) +
       (hasTargetPrice != null ? 1 : 0) +
       (hasCover != null ? 1 : 0);
@@ -78,9 +74,6 @@ class WishlistFilterSet {
         final meta = metaMap[item.discogsReleaseId];
         if (meta == null || !meta.styles.any(styles.contains)) return false;
       }
-      if (priorities.isNotEmpty && !priorities.contains(item.priority)) {
-        return false;
-      }
       if (syncStatuses.isNotEmpty && !syncStatuses.contains(item.syncStatus)) {
         return false;
       }
@@ -102,12 +95,12 @@ class WishlistFilterSet {
     'labels': labels.toList(),
     'genres': genres.toList(),
     'styles': styles.toList(),
-    'priorities': priorities.map((p) => p.name).toList(),
     'syncStatuses': syncStatuses.map((s) => s.name).toList(),
     'hasTargetPrice': hasTargetPrice,
     'hasCover': hasCover,
   };
 
+  // Sets saved before US-183 may hold 'priorities'; that key is ignored.
   static WishlistFilterSet fromJson(Map<String, dynamic> json) =>
       WishlistFilterSet(
         decades: (json['decades'] as List).cast<int>().toSet(),
@@ -119,10 +112,6 @@ class WishlistFilterSet {
         labels: (json['labels'] as List).cast<String>().toSet(),
         genres: (json['genres'] as List).cast<String>().toSet(),
         styles: (json['styles'] as List).cast<String>().toSet(),
-        priorities: (json['priorities'] as List)
-            .cast<String>()
-            .map((n) => WishlistPriority.values.byName(n))
-            .toSet(),
         syncStatuses: (json['syncStatuses'] as List)
             .cast<String>()
             .map((n) => SyncStatus.values.byName(n))

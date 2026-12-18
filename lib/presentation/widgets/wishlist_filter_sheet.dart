@@ -100,7 +100,6 @@ class _WishlistFilterSheetState extends State<WishlistFilterSheet> {
   late Set<String> _labels;
   late Set<String> _genres;
   late Set<String> _styles;
-  late Set<WishlistPriority> _priorities;
   late Set<SyncStatus> _syncStatuses;
   late bool? _hasTargetPrice;
   late bool? _hasCover;
@@ -120,7 +119,6 @@ class _WishlistFilterSheetState extends State<WishlistFilterSheet> {
     _labels = Set.from(f.labels);
     _genres = Set.from(f.genres);
     _styles = Set.from(f.styles);
-    _priorities = Set.from(f.priorities);
     _syncStatuses = Set.from(f.syncStatuses);
     _hasTargetPrice = f.hasTargetPrice;
     _hasCover = f.hasCover;
@@ -165,7 +163,6 @@ class _WishlistFilterSheetState extends State<WishlistFilterSheet> {
     labels: Set.unmodifiable(_labels),
     genres: Set.unmodifiable(_genres),
     styles: Set.unmodifiable(_styles),
-    priorities: Set.unmodifiable(_priorities),
     syncStatuses: Set.unmodifiable(_syncStatuses),
     hasTargetPrice: _hasTargetPrice,
     hasCover: _hasCover,
@@ -252,7 +249,6 @@ class _WishlistFilterSheetState extends State<WishlistFilterSheet> {
                     _labels.clear();
                     _genres.clear();
                     _styles.clear();
-                    _priorities.clear();
                     _syncStatuses.clear();
                     _hasTargetPrice = null;
                     _hasCover = null;
@@ -369,22 +365,6 @@ class _WishlistFilterSheetState extends State<WishlistFilterSheet> {
                         )
                         .toList(),
                   ),
-                _Section(
-                  title: 'Priority',
-                  chips: WishlistPriority.values
-                      .map(
-                        (p) => _Chip(
-                          label: p.label,
-                          selected: _priorities.contains(p),
-                          onTap: () => setState(
-                            () => _priorities.contains(p)
-                                ? _priorities.remove(p)
-                                : _priorities.add(p),
-                          ),
-                        ),
-                      )
-                      .toList(),
-                ),
                 _Section(
                   title: 'Sync status',
                   chips: SyncStatus.values

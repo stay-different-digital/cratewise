@@ -175,7 +175,6 @@ List<String> _collectionDetails(CollectionItem i) => [
 
 List<String> _wishlistDetails(WishlistItem i) => [
   'Release ${i.discogsReleaseId}${i.year != null ? ' · ${i.year}' : ''}',
-  'Priority: ${i.priority.label}',
   if (i.targetPrice != null)
     'Target price: ${i.targetPrice!.toStringAsFixed(2)}',
   if (i.notes?.isNotEmpty ?? false) 'Notes: ${i.notes}',

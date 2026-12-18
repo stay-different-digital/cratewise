@@ -8,7 +8,6 @@ WishlistItem _item(String id) => WishlistItem(
   discogsReleaseId: 1,
   artist: 'Artist',
   title: 'Title',
-  priority: WishlistPriority.low,
   syncStatus: SyncStatus.localOnly,
   createdAt: DateTime.utc(2024),
   updatedAt: DateTime.utc(2024),

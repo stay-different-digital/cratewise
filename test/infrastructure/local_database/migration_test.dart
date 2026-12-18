@@ -4,6 +4,7 @@
 import 'package:cratewise/domain/models/collection_item.dart';
 import 'package:cratewise/infrastructure/local_database/app_database.dart';
 import 'package:cratewise/infrastructure/local_database/local_collection_repository.dart';
+import 'package:cratewise/infrastructure/local_database/local_wishlist_repository.dart';
 import 'package:drift/drift.dart' hide isNull, isNotNull;
 import 'package:drift/native.dart';
 import 'package:drift_dev/api/migrations_native.dart';
@@ -17,7 +18,7 @@ void main() {
 
   setUpAll(() => verifier = SchemaVerifier(GeneratedHelper()));
 
-  const latest = 14;
+  const latest = 15;
 
   test('schemaVersion matches the newest dumped schema', () async {
     final db = AppDatabase(DatabaseConnection(NativeDatabase.memory()));
@@ -104,6 +105,47 @@ void main() {
     expect(item.tags, ['downtempo']);
     expect(item.storageLocation, 'Shelf B');
     expect(item.discogsInstanceId, 4242);
+    expect(item.createdAt, DateTime.fromMillisecondsSinceEpoch(1767225600000));
+    expect(item.updatedAt, DateTime.fromMillisecondsSinceEpoch(1767312000000));
+    await db.close();
+  });
+
+  // US-183: v15 drops wishlist priority; every other column must survive.
+  test('a v14 wishlist row keeps all other data in v15', () async {
+    final schema = await verifier.schemaAt(14);
+    schema.rawDatabase.execute(
+      "INSERT INTO wishlist_items (id, discogs_release_id, artist, title, "
+      "label, catno, format, country, year, cover_url, target_price, "
+      "priority, notes, sync_status, created_at, updated_at) VALUES ('w-1', "
+      "88, 'Kraftwerk', 'Autobahn', 'Philips', '6305 231', 'Vinyl, LP', "
+      "'DE', 1974, 'https://x/w.jpg', 35.5, 'mustHave', 'orig press', "
+      "'synced', 1767225600, 1767312000)",
+    );
+
+    final db = AppDatabase(schema.newConnection());
+    await verifier.migrateAndValidate(db, latest);
+
+    final columns = await db
+        .customSelect('PRAGMA table_info(wishlist_items)')
+        .get();
+    expect(
+      columns.map((c) => c.read<String>('name')),
+      isNot(contains('priority')),
+    );
+
+    final item = (await LocalWishlistRepository(db).getAll()).single;
+    expect(item.id, 'w-1');
+    expect(item.discogsReleaseId, 88);
+    expect(item.artist, 'Kraftwerk');
+    expect(item.title, 'Autobahn');
+    expect(item.label, 'Philips');
+    expect(item.catno, '6305 231');
+    expect(item.format, 'Vinyl, LP');
+    expect(item.country, 'DE');
+    expect(item.year, 1974);
+    expect(item.coverUrl, 'https://x/w.jpg');
+    expect(item.targetPrice, 35.5);
+    expect(item.notes, 'orig press');
     expect(item.createdAt, DateTime.fromMillisecondsSinceEpoch(1767225600000));
     expect(item.updatedAt, DateTime.fromMillisecondsSinceEpoch(1767312000000));
     await db.close();

@@ -79,7 +79,6 @@ WishlistItem _w(String id, int release) => WishlistItem(
   discogsReleaseId: release,
   artist: 'John Coltrane',
   title: 'Blue Train',
-  priority: WishlistPriority.high,
   targetPrice: 25,
   createdAt: _t,
   updatedAt: _t,
@@ -133,7 +132,7 @@ void main() {
     expect(find.text('Same Discogs release'), findsNWidgets(2));
     expect(find.textContaining('Location: Shelf A'), findsOneWidget);
     expect(find.textContaining('Condition NM/VG'), findsNWidgets(2));
-    expect(find.textContaining('Priority: High'), findsNWidgets(2));
+    expect(find.textContaining('Priority'), findsNothing);
     expect(find.textContaining('Target price: 25.00'), findsNWidgets(2));
   });
 

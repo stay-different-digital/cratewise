@@ -73,7 +73,6 @@ WishlistItem _makeItem() => WishlistItem(
   discogsReleaseId: 193467,
   artist: 'Test Artist',
   title: 'Test Album',
-  priority: WishlistPriority.medium,
   coverUrl: null,
   createdAt: DateTime(2026, 6, 1),
   updatedAt: DateTime(2026, 6, 1),
@@ -140,7 +139,7 @@ void _expectFullDetails() {
   expect(find.text('Release Notes'), findsOneWidget);
   expect(find.text('Gatefold sleeve.'), findsOneWidget);
   // Wishlist-specific rows still present.
-  expect(find.text('Priority'), findsOneWidget);
+  expect(find.text('Priority'), findsNothing);
   expect(find.text('Target price'), findsOneWidget);
 }
 
@@ -233,7 +232,7 @@ void main() {
       expect(find.text('Genre'), findsNothing);
       expect(find.text('Release Notes'), findsNothing);
       expect(find.text('Discogs ID'), findsOneWidget);
-      expect(find.text('Priority'), findsOneWidget);
+      expect(find.text('Priority'), findsNothing);
     });
   });
 }

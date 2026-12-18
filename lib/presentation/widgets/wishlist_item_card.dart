@@ -91,7 +91,6 @@ class _WishlistMetaRow extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _PriorityBadge(priority: item.priority),
         if (metaParts.isNotEmpty) ...[
           const SizedBox(height: 4),
           Text(
@@ -123,45 +122,6 @@ class _WishlistMetaRow extends StatelessWidget {
           ),
         ],
       ],
-    );
-  }
-}
-
-class _PriorityBadge extends StatelessWidget {
-  const _PriorityBadge({required this.priority});
-
-  final WishlistPriority priority;
-
-  Color _background(ColorScheme c) => switch (priority) {
-    WishlistPriority.low => c.surfaceContainerHighest,
-    WishlistPriority.medium => c.tertiaryContainer,
-    WishlistPriority.high => c.secondaryContainer,
-    WishlistPriority.mustHave => c.primaryContainer,
-  };
-
-  Color _foreground(ColorScheme c) => switch (priority) {
-    WishlistPriority.low => c.onSurfaceVariant,
-    WishlistPriority.medium => c.onTertiaryContainer,
-    WishlistPriority.high => c.onSecondaryContainer,
-    WishlistPriority.mustHave => c.onPrimaryContainer,
-  };
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: _background(colors),
-        borderRadius: BorderRadius.circular(4),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-        child: Text(
-          priority.label,
-          style: textTheme.labelSmall?.copyWith(color: _foreground(colors)),
-        ),
-      ),
     );
   }
 }

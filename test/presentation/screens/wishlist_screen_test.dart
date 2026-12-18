@@ -161,7 +161,6 @@ WishlistItem _makeItem({
   int releaseId = 1,
   String artist = 'Test Artist',
   String title = 'Test Album',
-  WishlistPriority priority = WishlistPriority.medium,
   String? label,
   int? year,
   String? format,
@@ -172,7 +171,6 @@ WishlistItem _makeItem({
   discogsReleaseId: releaseId,
   artist: artist,
   title: title,
-  priority: priority,
   label: label,
   year: year,
   format: format,
@@ -370,6 +368,13 @@ void main() {
   });
 
   group('WishlistItemCard — content', () {
+    testWidgets('shows no priority (US-183)', (tester) async {
+      await tester.pumpWidget(_wrap(WishlistItemCard(item: _makeItem())));
+      for (final word in ['Priority', 'Low', 'Medium', 'High', 'Must have']) {
+        expect(find.text(word), findsNothing);
+      }
+    });
+
     testWidgets('shows artist text', (tester) async {
       await tester.pumpWidget(
         _wrap(WishlistItemCard(item: _makeItem(artist: 'Miles Davis'))),
@@ -382,35 +387,6 @@ void main() {
         _wrap(WishlistItemCard(item: _makeItem(title: 'Kind Of Blue'))),
       );
       expect(find.text('Kind Of Blue'), findsOneWidget);
-    });
-
-    testWidgets('shows priority label', (tester) async {
-      await tester.pumpWidget(
-        _wrap(
-          WishlistItemCard(
-            item: _makeItem(priority: WishlistPriority.mustHave),
-          ),
-        ),
-      );
-      expect(find.text('Must have'), findsOneWidget);
-    });
-
-    testWidgets('shows Low priority label', (tester) async {
-      await tester.pumpWidget(
-        _wrap(
-          WishlistItemCard(item: _makeItem(priority: WishlistPriority.low)),
-        ),
-      );
-      expect(find.text('Low'), findsOneWidget);
-    });
-
-    testWidgets('shows High priority label', (tester) async {
-      await tester.pumpWidget(
-        _wrap(
-          WishlistItemCard(item: _makeItem(priority: WishlistPriority.high)),
-        ),
-      );
-      expect(find.text('High'), findsOneWidget);
     });
 
     testWidgets('shows meta row with label · year · format', (tester) async {

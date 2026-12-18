@@ -117,13 +117,11 @@ CsvWishlistImportRow _makeValidRow({
   int releaseId = 100,
   String artist = 'Test Artist',
   String title = 'Test Album',
-  WishlistPriority priority = WishlistPriority.medium,
 }) => CsvWishlistImportRow(
   rowIndex: rowIndex,
   artist: artist,
   title: title,
   discogsReleaseId: releaseId,
-  priority: priority,
 );
 
 CsvWishlistImportPreview _makePreview({
@@ -249,17 +247,6 @@ void main() {
         expect(wishlistRepo.added.first.discogsReleaseId, 77);
       });
 
-      test('saved item preserves priority', () async {
-        final (:useCase, :wishlistRepo, :jobRepo, :rowResultRepo) =
-            _makeUseCase();
-        await useCase.execute(
-          _makePreview(
-            validRows: [_makeValidRow(priority: WishlistPriority.mustHave)],
-          ),
-        );
-        expect(wishlistRepo.added.first.priority, WishlistPriority.mustHave);
-      });
-
       test('saved item preserves targetPrice', () async {
         final (:useCase, :wishlistRepo, :jobRepo, :rowResultRepo) =
             _makeUseCase();
@@ -271,7 +258,6 @@ void main() {
                 artist: 'A',
                 title: 'T',
                 discogsReleaseId: 1,
-                priority: WishlistPriority.medium,
                 targetPrice: 19.99,
               ),
             ],

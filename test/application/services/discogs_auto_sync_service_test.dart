@@ -101,7 +101,6 @@ WishlistItem _wishlistItem() => WishlistItem(
   discogsReleaseId: 249504,
   artist: 'Miles Davis',
   title: 'Kind Of Blue',
-  priority: WishlistPriority.medium,
   syncStatus: SyncStatus.localOnly,
   createdAt: DateTime(2026),
   updatedAt: DateTime(2026),

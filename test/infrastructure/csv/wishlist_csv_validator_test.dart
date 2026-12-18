@@ -1,4 +1,3 @@
-import 'package:cratewise/domain/models/wishlist_item.dart';
 import 'package:cratewise/infrastructure/csv/csv_parser.dart';
 import 'package:cratewise/infrastructure/csv/wishlist_csv_validator.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -98,15 +97,6 @@ void main() {
         expect(preview.failedCount, 1);
       });
 
-      test('missing Priority → all rows failed', () {
-        final headers = List<String>.from(_kHeaders)..remove('Priority');
-        final rows = [
-          List<String>.from(_kValidRow)..removeAt(_indexOf('Priority')),
-        ];
-        final preview = validator.validate(_successFrom(headers, rows));
-        expect(preview.failedCount, 1);
-      });
-
       test('no data rows with missing column → empty preview', () {
         final headers = List<String>.from(_kHeaders)..remove('Artist');
         final preview = validator.validate(_successFrom(headers, []));
@@ -178,41 +168,23 @@ void main() {
       });
     });
 
-    group('priority validation', () {
-      test('valid priority label → stored correctly', () {
-        final preview = validator.validate(
-          _success([_rowWith(_indexOf('Priority'), 'Must have')]),
-        );
-        expect(preview.validCount, 1);
-        expect(preview.validRows.first.priority, WishlistPriority.mustHave);
-      });
-
-      test('empty priority → defaults to medium', () {
-        final preview = validator.validate(
-          _success([_rowWith(_indexOf('Priority'), '')]),
-        );
-        expect(preview.validCount, 1);
-        expect(preview.validRows.first.priority, WishlistPriority.medium);
-      });
-
-      test('invalid priority → failed', () {
-        final preview = validator.validate(
-          _success([_rowWith(_indexOf('Priority'), 'Urgent')]),
-        );
-        expect(preview.failedCount, 1);
-      });
-
-      test('all standard priority labels are accepted', () {
-        for (final priority in WishlistPriority.values) {
+    group('old Priority column (US-183)', () {
+      test('any value is ignored, row stays valid', () {
+        for (final value in ['Must have', '', 'Urgent']) {
           final preview = validator.validate(
-            _success([_rowWith(_indexOf('Priority'), priority.label)]),
+            _success([_rowWith(_indexOf('Priority'), value)]),
           );
-          expect(
-            preview.validCount,
-            1,
-            reason: 'Expected ${priority.label} to be valid',
-          );
+          expect(preview.validCount, 1, reason: value);
         }
+      });
+
+      test('file without Priority column is valid', () {
+        final headers = List<String>.from(_kHeaders)..remove('Priority');
+        final rows = [
+          List<String>.from(_kValidRow)..removeAt(_indexOf('Priority')),
+        ];
+        final preview = validator.validate(_successFrom(headers, rows));
+        expect(preview.validCount, 1);
       });
     });
 

@@ -260,7 +260,6 @@ class ExecuteWishlistImportUseCase {
       title: row.title,
       year: row.year,
       coverUrl: row.thumbUrl,
-      priority: WishlistPriority.medium,
       syncStatus: SyncStatus.synced,
       // When the user added it on Discogs (US-166), not the import moment.
       createdAt: row.dateAdded?.toLocal() ?? now,

@@ -1,6 +1,5 @@
 import 'package:cratewise/domain/models/csv_wishlist_import_preview.dart';
 import 'package:cratewise/domain/models/import_export_row_result.dart';
-import 'package:cratewise/domain/models/wishlist_item.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 CsvWishlistImportRow _row(int rowIndex, {int discogsReleaseId = 1}) =>
@@ -9,7 +8,6 @@ CsvWishlistImportRow _row(int rowIndex, {int discogsReleaseId = 1}) =>
       artist: 'Herbie Hancock',
       title: 'Head Hunters',
       discogsReleaseId: discogsReleaseId,
-      priority: WishlistPriority.high,
     );
 
 void main() {
@@ -36,7 +34,6 @@ void main() {
         artist: 'Miles Davis',
         title: 'Bitches Brew',
         discogsReleaseId: 777,
-        priority: WishlistPriority.mustHave,
         label: 'Columbia',
         catno: 'GP 26',
         format: '2xLP',

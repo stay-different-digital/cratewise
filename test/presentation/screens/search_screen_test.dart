@@ -256,7 +256,6 @@ WishlistItem _wishlistItem(int releaseId) => WishlistItem(
   discogsReleaseId: releaseId,
   artist: 'Artist',
   title: 'Title',
-  priority: WishlistPriority.medium,
   createdAt: DateTime(2024, 1, 1),
   updatedAt: DateTime(2024, 1, 1),
 );

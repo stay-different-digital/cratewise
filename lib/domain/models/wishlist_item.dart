@@ -3,27 +3,12 @@ import 'dart:convert';
 
 import 'sync_status.dart';
 
-enum WishlistPriority {
-  low,
-  medium,
-  high,
-  mustHave;
-
-  String get label => switch (this) {
-    low => 'Low',
-    medium => 'Medium',
-    high => 'High',
-    mustHave => 'Must have',
-  };
-}
-
 class WishlistItem {
   WishlistItem({
     required this.id,
     required this.discogsReleaseId,
     required this.artist,
     required this.title,
-    required this.priority,
     required this.createdAt,
     required this.updatedAt,
     this.label,
@@ -49,7 +34,6 @@ class WishlistItem {
   final int? year;
   final String? coverUrl;
   final double? targetPrice;
-  final WishlistPriority priority;
   final String? notes;
   final SyncStatus syncStatus;
 
@@ -71,7 +55,6 @@ class WishlistItem {
     'year': year,
     'coverUrl': coverUrl,
     'targetPrice': targetPrice,
-    'priority': priority.name,
     'notes': notes,
     'syncStatus': syncStatus.name,
     if (syncBaseline != null) 'syncBaseline': syncBaseline!.toJson(),
@@ -91,7 +74,6 @@ class WishlistItem {
     year: json['year'] as int?,
     coverUrl: json['coverUrl'] as String?,
     targetPrice: (json['targetPrice'] as num?)?.toDouble(),
-    priority: WishlistPriority.values.byName(json['priority'] as String),
     notes: json['notes'] as String?,
     syncStatus: SyncStatus.values.byName(json['syncStatus'] as String),
     syncBaseline: json['syncBaseline'] == null
@@ -122,7 +104,6 @@ class WishlistItem {
     String? coverUrl,
     double? targetPrice,
     bool clearTargetPrice = false,
-    WishlistPriority? priority,
     String? notes,
     SyncStatus? syncStatus,
     SyncFields? syncBaseline,
@@ -141,7 +122,6 @@ class WishlistItem {
       year: year ?? this.year,
       coverUrl: coverUrl ?? this.coverUrl,
       targetPrice: clearTargetPrice ? null : (targetPrice ?? this.targetPrice),
-      priority: priority ?? this.priority,
       notes: notes ?? this.notes,
       syncStatus: syncStatus ?? this.syncStatus,
       syncBaseline: syncBaseline ?? this.syncBaseline,

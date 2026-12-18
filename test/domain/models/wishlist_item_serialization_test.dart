@@ -16,7 +16,6 @@ WishlistItem _makeItem({
   int? year = 1959,
   String? coverUrl = 'https://i.discogs.com/cover.jpg',
   double? targetPrice = 25.0,
-  WishlistPriority priority = WishlistPriority.high,
   String? notes,
   SyncStatus syncStatus = SyncStatus.localOnly,
 }) {
@@ -33,7 +32,6 @@ WishlistItem _makeItem({
     year: year,
     coverUrl: coverUrl,
     targetPrice: targetPrice,
-    priority: priority,
     notes: notes,
     syncStatus: syncStatus,
     createdAt: now,
@@ -57,7 +55,6 @@ void main() {
       expect(decoded.year, item.year);
       expect(decoded.coverUrl, item.coverUrl);
       expect(decoded.targetPrice, item.targetPrice);
-      expect(decoded.priority, item.priority);
       expect(decoded.notes, item.notes);
       expect(decoded.syncStatus, item.syncStatus);
       expect(decoded.createdAt, item.createdAt);
@@ -92,6 +89,13 @@ void main() {
 
     test('tryFromJson returns null for malformed JSON', () {
       expect(WishlistItem.tryFromJson('not json at all'), isNull);
+    });
+
+    test('fromJson accepts a payload saved before US-183 with priority', () {
+      final json = _makeItem().toJson()..['priority'] = 'mustHave';
+      final result = WishlistItem.tryFromJson(jsonEncode(json));
+      expect(result, isNotNull);
+      expect(result!.toJson().containsKey('priority'), isFalse);
     });
 
     test('tryFromJson returns null for JSON missing required fields', () {

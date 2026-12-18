@@ -1,6 +1,5 @@
 import 'csv_import_preview.dart';
 import 'import_export_row_result.dart';
-import 'wishlist_item.dart';
 
 /// A single data row from a wishlist CSV that passed all validation checks.
 class CsvWishlistImportRow {
@@ -9,7 +8,6 @@ class CsvWishlistImportRow {
     required this.artist,
     required this.title,
     required this.discogsReleaseId,
-    required this.priority,
     this.label,
     this.catno,
     this.format,
@@ -23,7 +21,6 @@ class CsvWishlistImportRow {
   final String artist;
   final String title;
   final int discogsReleaseId;
-  final WishlistPriority priority;
   final String? label;
   final String? catno;
   final String? format;

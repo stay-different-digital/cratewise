@@ -174,7 +174,6 @@ class ExecuteWishlistCsvImportUseCase {
       country: row.country,
       year: row.year,
       targetPrice: row.targetPrice,
-      priority: row.priority,
       notes: row.notes,
       syncStatus: SyncStatus.localOnly,
       createdAt: now,

@@ -96,7 +96,6 @@ WishlistItem makeItem({
     artist: artist,
     title: title,
     year: year,
-    priority: WishlistPriority.medium,
     createdAt: now,
     updatedAt: now,
     syncStatus: syncStatus,

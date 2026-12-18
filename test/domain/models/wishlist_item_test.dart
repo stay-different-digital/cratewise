@@ -10,7 +10,6 @@ void main() {
     discogsReleaseId: 249504,
     artist: 'Miles Davis',
     title: 'Kind Of Blue',
-    priority: WishlistPriority.high,
     createdAt: createdAt,
     updatedAt: updatedAt,
     label: 'Columbia',
@@ -30,7 +29,6 @@ void main() {
       expect(item.discogsReleaseId, 249504);
       expect(item.artist, 'Miles Davis');
       expect(item.title, 'Kind Of Blue');
-      expect(item.priority, WishlistPriority.high);
       expect(item.createdAt, createdAt);
       expect(item.updatedAt, updatedAt);
     });
@@ -53,7 +51,6 @@ void main() {
         discogsReleaseId: 1,
         artist: 'Unknown',
         title: 'Untitled',
-        priority: WishlistPriority.low,
         createdAt: createdAt,
         updatedAt: updatedAt,
       );
@@ -73,42 +70,20 @@ void main() {
         final copy = item.copyWith();
         expect(copy.id, item.id);
         expect(copy.title, item.title);
-        expect(copy.priority, item.priority);
         expect(copy.targetPrice, item.targetPrice);
       });
 
       test('overrides specified fields', () {
         final newUpdated = DateTime(2026, 6, 1);
         final copy = base().copyWith(
-          priority: WishlistPriority.mustHave,
           notes: 'Any pressing is fine.',
           targetPrice: 20.00,
           updatedAt: newUpdated,
         );
-        expect(copy.priority, WishlistPriority.mustHave);
         expect(copy.notes, 'Any pressing is fine.');
         expect(copy.targetPrice, 20.00);
         expect(copy.updatedAt, newUpdated);
       });
-
-      test('does not mutate original', () {
-        final item = base();
-        item.copyWith(priority: WishlistPriority.low);
-        expect(item.priority, WishlistPriority.high);
-      });
-    });
-  });
-
-  group('WishlistPriority', () {
-    test('four priority values are defined', () {
-      expect(WishlistPriority.values.length, 4);
-    });
-
-    test('label returns human-readable string', () {
-      expect(WishlistPriority.low.label, 'Low');
-      expect(WishlistPriority.medium.label, 'Medium');
-      expect(WishlistPriority.high.label, 'High');
-      expect(WishlistPriority.mustHave.label, 'Must have');
     });
   });
 }

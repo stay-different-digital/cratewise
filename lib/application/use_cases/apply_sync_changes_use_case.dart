@@ -371,7 +371,6 @@ class ApplySyncChangesUseCase {
             title: c.title,
             year: c.year,
             coverUrl: c.thumbUrl,
-            priority: WishlistPriority.medium,
             notes: notes.isEmpty ? null : notes,
             syncStatus: SyncStatus.synced,
             syncBaseline: SyncFields(notes: notes),

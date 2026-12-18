@@ -215,7 +215,6 @@ void main() {
       discogsReleaseId: 1758356,
       artist: 'Rick Astley',
       title: 'Never Gonna Give You Up',
-      priority: WishlistPriority.medium,
       createdAt: DateTime(2026, 1, 1),
       updatedAt: DateTime(2026, 1, 1),
     );

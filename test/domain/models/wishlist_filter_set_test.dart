@@ -10,7 +10,6 @@ WishlistItem _item({
   String? format,
   String? label,
   int? year,
-  WishlistPriority priority = WishlistPriority.medium,
   double? targetPrice,
   String? coverUrl,
   SyncStatus syncStatus = SyncStatus.localOnly,
@@ -19,7 +18,6 @@ WishlistItem _item({
   discogsReleaseId: releaseId,
   artist: 'A',
   title: 'T',
-  priority: priority,
   format: format,
   label: label,
   year: year,
@@ -53,27 +51,9 @@ void main() {
       expect(const WishlistFilterSet().isEmpty, isTrue);
     });
 
-    test('isEmpty false when priority set', () {
-      expect(
-        WishlistFilterSet(priorities: {WishlistPriority.high}).isEmpty,
-        isFalse,
-      );
-    });
-
     test('apply with empty filter returns all items', () {
       final items = [_item(id: '1'), _item(id: '2')];
       expect(const WishlistFilterSet().apply(items), hasLength(2));
-    });
-
-    test('filters by priority', () {
-      final items = [
-        _item(id: '1', priority: WishlistPriority.high),
-        _item(id: '2', priority: WishlistPriority.low),
-      ];
-      final result = WishlistFilterSet(
-        priorities: {WishlistPriority.high},
-      ).apply(items);
-      expect(result.map((i) => i.id), ['1']);
     });
 
     test('filters by decade', () {
@@ -133,30 +113,35 @@ void main() {
       expect(result.map((i) => i.id), ['1']);
     });
 
-    test('combined filters: priority AND format', () {
+    test('combined filters: format AND has cover', () {
       final items = [
-        _item(id: '1', priority: WishlistPriority.high, format: 'LP'),
-        _item(id: '2', priority: WishlistPriority.high, format: '12"'),
-        _item(id: '3', priority: WishlistPriority.low, format: 'LP'),
+        _item(id: '1', format: 'LP'),
+        _item(id: '2', format: '12"'),
+        _item(id: '3', format: 'LP', coverUrl: 'https://x/c.jpg'),
       ];
       final result = WishlistFilterSet(
-        priorities: {WishlistPriority.high},
         formats: {'LP'},
+        hasCover: false,
       ).apply(items);
       expect(result.map((i) => i.id), ['1']);
     });
 
     test('empty result when no items match', () {
-      final items = [_item(id: '1', priority: WishlistPriority.low)];
-      final result = WishlistFilterSet(
-        priorities: {WishlistPriority.high},
-      ).apply(items);
+      final items = [_item(id: '1', format: 'LP')];
+      final result = WishlistFilterSet(formats: {'CD'}).apply(items);
       expect(result, isEmpty);
+    });
+
+    test('set saved before US-183 with priorities still loads', () {
+      final json = WishlistFilterSet(formats: {'LP'}).toJson()
+        ..['priorities'] = ['high', 'mustHave'];
+      final restored = WishlistFilterSet.fromJson(json);
+      expect(restored.formats, {'LP'});
+      expect(restored.activeCount, 1);
     });
 
     test('toJson / fromJson round-trip', () {
       final original = WishlistFilterSet(
-        priorities: {WishlistPriority.high, WishlistPriority.mustHave},
         formats: {'LP'},
         hasTargetPrice: true,
         hasCover: false,
@@ -164,7 +149,6 @@ void main() {
       final restored = WishlistFilterSet.fromJsonString(
         original.toJsonString(),
       );
-      expect(restored.priorities, original.priorities);
       expect(restored.formats, original.formats);
       expect(restored.hasTargetPrice, original.hasTargetPrice);
       expect(restored.hasCover, original.hasCover);

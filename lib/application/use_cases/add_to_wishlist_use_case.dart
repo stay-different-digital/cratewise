@@ -63,7 +63,6 @@ class AddToWishlistUseCase {
       country: release.country.isEmpty ? null : release.country,
       year: release.year,
       coverUrl: release.coverUrl,
-      priority: WishlistPriority.medium,
       syncStatus: SyncStatus.localOnly,
       createdAt: now,
       updatedAt: now,

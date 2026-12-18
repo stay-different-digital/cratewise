@@ -15,7 +15,6 @@ WishlistItem _fullItem() => WishlistItem(
   year: 1965,
   coverUrl: 'https://img.example.com/coltrane.jpg',
   targetPrice: 49.99,
-  priority: WishlistPriority.high,
   notes: 'Original mono pressing',
   syncStatus: SyncStatus.localOnly,
   createdAt: DateTime.utc(2024, 2, 20, 9, 0, 0),
@@ -27,7 +26,6 @@ WishlistItem _minimalItem() => WishlistItem(
   discogsReleaseId: 77,
   artist: 'Various',
   title: 'Compilation',
-  priority: WishlistPriority.low,
   syncStatus: SyncStatus.localOnly,
   createdAt: DateTime.utc(2024, 4, 1, 0, 0, 0),
   updatedAt: DateTime.utc(2024, 4, 1, 0, 0, 0),
@@ -37,8 +35,8 @@ void main() {
   const mapper = WishlistCsvMapper();
 
   group('wishlistCsvHeaders', () {
-    test('contains 13 headers', () {
-      expect(wishlistCsvHeaders.length, 13);
+    test('contains 12 headers', () {
+      expect(wishlistCsvHeaders.length, 12);
     });
 
     test('first header is Artist', () {
@@ -52,7 +50,7 @@ void main() {
     test('contains expected fields', () {
       expect(wishlistCsvHeaders, contains('Discogs Release ID'));
       expect(wishlistCsvHeaders, contains('Target Price'));
-      expect(wishlistCsvHeaders, contains('Priority'));
+      expect(wishlistCsvHeaders, isNot(contains('Priority')));
       expect(wishlistCsvHeaders, contains('Notes'));
       expect(wishlistCsvHeaders, contains('Created Date'));
     });
@@ -112,20 +110,16 @@ void main() {
       expect(row[8], '49.99');
     });
 
-    test('priority maps to column 9 as label', () {
-      expect(row[9], 'High');
+    test('notes maps to column 9', () {
+      expect(row[9], 'Original mono pressing');
     });
 
-    test('notes maps to column 10', () {
-      expect(row[10], 'Original mono pressing');
+    test('createdAt maps to column 10 as ISO 8601', () {
+      expect(row[10], '2024-02-20T09:00:00.000Z');
     });
 
-    test('createdAt maps to column 11 as ISO 8601', () {
-      expect(row[11], '2024-02-20T09:00:00.000Z');
-    });
-
-    test('updatedAt maps to column 12 as ISO 8601', () {
-      expect(row[12], '2024-07-05T14:00:00.000Z');
+    test('updatedAt maps to column 11 as ISO 8601', () {
+      expect(row[11], '2024-07-05T14:00:00.000Z');
     });
   });
 
@@ -165,7 +159,7 @@ void main() {
     });
 
     test('null notes becomes empty string', () {
-      expect(row[10], '');
+      expect(row[9], '');
     });
   });
 
@@ -191,26 +185,17 @@ void main() {
     });
   });
 
-  group('WishlistCsvMapper.toRow — all WishlistPriority values', () {
-    for (final priority in WishlistPriority.values) {
-      test('${priority.name} maps to its label string', () {
-        final item = _fullItem().copyWith(priority: priority);
-        expect(mapper.toRow(item)[9], priority.label);
-      });
-    }
-  });
-
   group('WishlistCsvMapper.toRow — date formatting', () {
     test('dates include time component', () {
       final row = mapper.toRow(_fullItem());
+      expect(row[10], contains('T'));
       expect(row[11], contains('T'));
-      expect(row[12], contains('T'));
     });
 
     test('UTC dates end with Z', () {
       final row = mapper.toRow(_fullItem());
+      expect(row[10], endsWith('Z'));
       expect(row[11], endsWith('Z'));
-      expect(row[12], endsWith('Z'));
     });
   });
 }

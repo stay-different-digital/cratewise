@@ -287,7 +287,6 @@ void main() {
               artist: 'Herbie Hancock',
               title: 'Head Hunters',
               discogsReleaseId: 99999,
-              priority: WishlistPriority.high,
             ),
           ],
           skippedRows: [

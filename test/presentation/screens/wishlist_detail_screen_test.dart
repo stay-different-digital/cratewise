@@ -235,7 +235,6 @@ WishlistItem _makeItem({
   String id = 'w-1',
   String artist = 'Test Artist',
   String title = 'Test Album',
-  WishlistPriority priority = WishlistPriority.medium,
   String? label,
   String? catno,
   String? format,
@@ -251,7 +250,6 @@ WishlistItem _makeItem({
   discogsReleaseId: 1,
   artist: artist,
   title: title,
-  priority: priority,
   label: label,
   catno: catno,
   format: format,
@@ -425,17 +423,6 @@ void main() {
   });
 
   group('WishlistDetailScreen — loaded mandatory fields', () {
-    testWidgets('shows priority label', (tester) async {
-      final repo = _FakeWishlistRepository(
-        item: _makeItem(priority: WishlistPriority.high),
-      );
-      await tester.pumpWidget(
-        _wrap(WishlistDetailScreen(itemId: 'w-1', repository: repo)),
-      );
-      await tester.pumpAndSettle();
-      expect(find.text('High'), findsOneWidget);
-    });
-
     testWidgets('shows formatted target price when set', (tester) async {
       final repo = _FakeWishlistRepository(item: _makeItem(targetPrice: 29.99));
       await tester.pumpWidget(
@@ -581,15 +568,6 @@ void main() {
   });
 
   group('WishlistDetailScreen — edit buttons', () {
-    testWidgets('edit-priority-button visible when loaded', (tester) async {
-      final repo = _FakeWishlistRepository(item: _makeItem());
-      await tester.pumpWidget(
-        _wrap(WishlistDetailScreen(itemId: 'w-1', repository: repo)),
-      );
-      await tester.pumpAndSettle();
-      expect(find.byKey(const Key('edit-priority-button')), findsOneWidget);
-    });
-
     testWidgets('edit-target-price-button visible when loaded', (tester) async {
       final repo = _FakeWishlistRepository(item: _makeItem());
       await tester.pumpWidget(
@@ -606,61 +584,6 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('edit-notes-button')), findsOneWidget);
-    });
-  });
-
-  group('WishlistDetailScreen — edit priority', () {
-    testWidgets('tapping edit-priority-button opens sheet', (tester) async {
-      final repo = _FakeWishlistRepository(item: _makeItem());
-      await tester.pumpWidget(
-        _wrap(WishlistDetailScreen(itemId: 'w-1', repository: repo)),
-      );
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('edit-priority-button')));
-      await tester.pumpAndSettle();
-      expect(find.text('Edit Priority'), findsOneWidget);
-    });
-
-    testWidgets('saving priority calls repository.update', (tester) async {
-      final repo = _FakeWishlistRepository(item: _makeItem());
-      await tester.pumpWidget(
-        _wrap(WishlistDetailScreen(itemId: 'w-1', repository: repo)),
-      );
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('edit-priority-button')));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('save-priority-button')));
-      await tester.pumpAndSettle();
-      expect(repo.updateCallCount, 1);
-    });
-
-    testWidgets('saving priority shows success snackbar', (tester) async {
-      final repo = _FakeWishlistRepository(item: _makeItem());
-      await tester.pumpWidget(
-        _wrap(WishlistDetailScreen(itemId: 'w-1', repository: repo)),
-      );
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('edit-priority-button')));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('save-priority-button')));
-      await tester.pumpAndSettle();
-      expect(find.text('Priority saved.'), findsOneWidget);
-    });
-
-    testWidgets('priority save error shows error message', (tester) async {
-      final repo = _FakeWishlistRepository(
-        item: _makeItem(),
-        throwsOnUpdate: true,
-      );
-      await tester.pumpWidget(
-        _wrap(WishlistDetailScreen(itemId: 'w-1', repository: repo)),
-      );
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('edit-priority-button')));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('save-priority-button')));
-      await tester.pumpAndSettle();
-      expect(find.textContaining('Could not save priority'), findsOneWidget);
     });
   });
 
@@ -1089,7 +1012,6 @@ void main() {
           discogsReleaseId: 1,
           artist: 'Test Artist',
           title: 'Test Album',
-          priority: WishlistPriority.medium,
           createdAt: DateTime(2026, 1, 15),
           updatedAt: DateTime(2026, 3, 20),
           syncStatus: SyncStatus.synced,
@@ -1109,7 +1031,6 @@ void main() {
           discogsReleaseId: 1,
           artist: 'Test Artist',
           title: 'Test Album',
-          priority: WishlistPriority.medium,
           createdAt: DateTime(2026, 1, 15),
           updatedAt: DateTime(2026, 3, 20),
           syncStatus: SyncStatus.pending,
@@ -1129,7 +1050,6 @@ void main() {
           discogsReleaseId: 1,
           artist: 'Test Artist',
           title: 'Test Album',
-          priority: WishlistPriority.medium,
           createdAt: DateTime(2026, 1, 15),
           updatedAt: DateTime(2026, 3, 20),
           syncStatus: SyncStatus.failed,
@@ -1149,7 +1069,6 @@ void main() {
           discogsReleaseId: 1,
           artist: 'Test Artist',
           title: 'Test Album',
-          priority: WishlistPriority.medium,
           createdAt: DateTime(2026, 1, 15),
           updatedAt: DateTime(2026, 3, 20),
           syncStatus: SyncStatus.conflict,
@@ -1169,7 +1088,6 @@ void main() {
           discogsReleaseId: 1,
           artist: 'Test Artist',
           title: 'Test Album',
-          priority: WishlistPriority.medium,
           createdAt: DateTime(2026, 1, 15),
           updatedAt: DateTime(2026, 3, 20),
           syncStatus: SyncStatus.offline,
@@ -1389,7 +1307,6 @@ void main() {
           discogsReleaseId: 1,
           artist: 'Test Artist',
           title: 'Test Album',
-          priority: WishlistPriority.medium,
           createdAt: DateTime(2026, 1, 15),
           updatedAt: DateTime(2026, 3, 20),
           syncStatus: SyncStatus.synced,

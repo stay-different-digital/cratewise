@@ -1,5 +1,4 @@
 import 'package:cratewise/application/use_cases/build_wishlist_csv_import_preview_use_case.dart';
-import 'package:cratewise/domain/models/wishlist_item.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 // ---------------------------------------------------------------------------
@@ -70,7 +69,6 @@ void main() {
         expect(row.artist, 'Herbie Hancock');
         expect(row.title, 'Head Hunters');
         expect(row.discogsReleaseId, 99999);
-        expect(row.priority, WishlistPriority.high);
         expect(row.targetPrice, closeTo(25.0, 0.001));
       });
     });

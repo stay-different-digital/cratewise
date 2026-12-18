@@ -14,7 +14,6 @@ import '../../domain/models/retry_action.dart';
 import '../../domain/models/saved_search.dart';
 import '../../domain/models/sync_fields.dart';
 import '../../domain/models/sync_status.dart';
-import '../../domain/models/wishlist_item.dart';
 
 part 'app_database.g.dart';
 
@@ -104,18 +103,6 @@ class IdentifierListConverter
   @override
   String toSql(List<ReleaseIdentifier> value) =>
       jsonEncode(value.map((i) => {'type': i.type, 'value': i.value}).toList());
-}
-
-class WishlistPriorityConverter
-    extends TypeConverter<WishlistPriority, String> {
-  const WishlistPriorityConverter();
-
-  @override
-  WishlistPriority fromSql(String fromDb) =>
-      WishlistPriority.values.byName(fromDb);
-
-  @override
-  String toSql(WishlistPriority value) => value.name;
 }
 
 class SyncStatusConverter extends TypeConverter<SyncStatus, String> {
@@ -235,7 +222,6 @@ class WishlistItems extends Table {
   IntColumn get year => integer().nullable()();
   TextColumn get coverUrl => text().nullable()();
   RealColumn get targetPrice => real().nullable()();
-  TextColumn get priority => text().map(const WishlistPriorityConverter())();
   TextColumn get notes => text().nullable()();
   TextColumn get syncStatus =>
       text().nullable().map(const SyncStatusConverter())();
@@ -382,7 +368,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 14;
+  int get schemaVersion => 15;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -442,6 +428,10 @@ class AppDatabase extends _$AppDatabase {
         // Rebuild collection_items with the current columns, copying all
         // remaining data (SQLite can't drop columns reliably everywhere).
         await m.alterTable(TableMigration(collectionItems));
+      }
+      if (from >= 2 && from < 15) {
+        // US-183: priority removed; rebuild wishlist_items without it.
+        await m.alterTable(TableMigration(wishlistItems));
       }
     },
   );

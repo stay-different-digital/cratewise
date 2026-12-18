@@ -11,7 +11,6 @@ WishlistItem _item(String id, String format) => WishlistItem(
   discogsReleaseId: id.hashCode,
   artist: 'A',
   title: 'T $id',
-  priority: WishlistPriority.medium,
   format: format,
   createdAt: DateTime(2026),
   updatedAt: DateTime(2026),
@@ -62,6 +61,14 @@ void main() {
     expect(find.textContaining('33 ⅓ RPM'), findsNothing);
     await tester.tap(find.text('Vinyl'));
     await tester.pump();
+
+    // US-183: no Priority section next to Sync status any more.
+    await tester.scrollUntilVisible(
+      find.text('Sync status'),
+      100,
+      scrollable: scrollable,
+    );
+    expect(find.text('Priority'), findsNothing);
 
     final apply = find.byKey(const Key('apply-filter-button'));
     await tester.scrollUntilVisible(apply, 100, scrollable: scrollable);

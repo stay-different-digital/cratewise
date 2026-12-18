@@ -13,13 +13,11 @@ WishlistItem makeItem({
   int discogsReleaseId = 249504,
   String artist = 'Miles Davis',
   String title = 'Kind Of Blue',
-  WishlistPriority priority = WishlistPriority.medium,
 }) => WishlistItem(
   id: id,
   discogsReleaseId: discogsReleaseId,
   artist: artist,
   title: title,
-  priority: priority,
   createdAt: DateTime(2026, 1, 1),
   updatedAt: DateTime(2026, 1, 1),
 );
@@ -106,7 +104,6 @@ void main() {
         await repo.update(original!.copyWith(notes: 'Changed'));
         final fetched = await repo.getById('partial');
         expect(fetched!.artist, original.artist);
-        expect(fetched.priority, original.priority);
       });
     });
 
@@ -147,7 +144,6 @@ void main() {
           discogsReleaseId: 1,
           artist: 'Artist',
           title: 'Title',
-          priority: WishlistPriority.mustHave,
           createdAt: DateTime(2026, 1, 1),
           updatedAt: DateTime(2026, 1, 2),
           label: 'Label',
@@ -168,7 +164,6 @@ void main() {
         expect(fetched.year, 2020);
         expect(fetched.coverUrl, 'https://example.com/cover.jpg');
         expect(fetched.targetPrice, 42.50);
-        expect(fetched.priority, WishlistPriority.mustHave);
         expect(fetched.notes, 'Original pressing only.');
       });
 
