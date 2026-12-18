@@ -7,6 +7,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:cratewise/app/localization_delegates.dart';
+import 'package:cratewise/l10n/app_localizations.dart';
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -22,8 +24,11 @@ GoRouter _routerWith(Widget screen) => GoRouter(
   ],
 );
 
-Widget _wrap(Widget screen) =>
-    MaterialApp.router(routerConfig: _routerWith(screen));
+Widget _wrap(Widget screen) => MaterialApp.router(
+  localizationsDelegates: appLocalizationsDelegates,
+  supportedLocales: AppLocalizations.supportedLocales,
+  routerConfig: _routerWith(screen),
+);
 
 class _SearchStub extends StatelessWidget {
   const _SearchStub();

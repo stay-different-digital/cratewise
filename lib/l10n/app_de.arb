@@ -35,7 +35,9 @@
   "collectionNoResultsTitle": "Keine Ergebnisse für «{query}»",
   "@collectionNoResultsTitle": {
     "placeholders": {
-      "query": { "type": "String" }
+      "query": {
+        "type": "String"
+      }
     }
   },
   "collectionNoResultsBody": "Probiere einen anderen Künstler oder Titel.",
@@ -45,7 +47,9 @@
   "wishlistNoResultsTitle": "Keine Ergebnisse für «{query}»",
   "@wishlistNoResultsTitle": {
     "placeholders": {
-      "query": { "type": "String" }
+      "query": {
+        "type": "String"
+      }
     }
   },
   "wishlistNoResultsBody": "Probiere einen anderen Künstler oder Titel.",
@@ -81,5 +85,77 @@
   "languageGerman": "Deutsch",
   "languageFrench": "Français",
   "languageSpanish": "Español",
-  "languageDutch": "Nederlands"
+  "languageDutch": "Nederlands",
+  "actionSave": "Speichern",
+  "actionRetry": "Erneut versuchen",
+  "actionClose": "Schließen",
+  "searchSaveTooltip": "Suche speichern",
+  "searchNameHint": "Name der Suche",
+  "searchSavedSnack": "Suche „{name}“ gespeichert",
+  "savedSearchesTooltip": "Gespeicherte Suchen",
+  "searchErrorNoToken": "Verbinde in den Einstellungen ein Discogs-Token, um zu suchen.",
+  "searchErrorInvalidToken": "Dein Discogs-Token ist ungültig. Verbinde dich in den Einstellungen neu.",
+  "searchErrorRateLimited": "Zu viele Anfragen. Warte kurz und versuche es erneut.",
+  "searchErrorNetwork": "Keine Internetverbindung. Sammlung und Wunschliste sind offline weiter verfügbar.",
+  "searchErrorStorage": "Gespeichertes Token konnte nicht geladen werden. Versuche es erneut.",
+  "searchErrorDiscogs": "Discogs ist nicht erreichbar. Versuche es erneut.",
+  "retryInSeconds": "Erneut in {seconds} s",
+  "loadMoreFailed": "Weitere konnten nicht geladen werden – zum Wiederholen tippen",
+  "resultRange": "1–{shown} von {total}",
+  "savedFiltersTooltip": "Gespeicherte Filter",
+  "filtersActive": "{count, plural, =1{1 Filter aktiv} other{{count} Filter aktiv}}",
+  "collectionLoadFailed": "Sammlung konnte nicht vom Gerät geladen werden.",
+  "wishlistLoadFailed": "Wunschliste konnte nicht vom Gerät geladen werden.",
+  "collectionRefreshFailed": "Sammlung konnte nicht aktualisiert werden. Bitte erneut versuchen.",
+  "wishlistRefreshFailed": "Wunschliste konnte nicht aktualisiert werden. Bitte erneut versuchen.",
+  "collectionShakeEmpty": "Deine Sammlung ist leer – füge zuerst Platten hinzu.",
+  "wishlistShakeEmpty": "Deine Wunschliste ist leer – füge zuerst Platten hinzu.",
+  "settingsDuplicates": "Mögliche Duplikate",
+  "settingsDuplicatesSubtitle": "Prüfe Platten, die vielleicht doppelt in deinen Listen stehen",
+  "settingsSavedSearches": "Gespeicherte Suchen und Filter",
+  "settingsSavedSearchesSubtitle": "Verwalte deine gespeicherten Suchen und Filter",
+  "settingsClearCollectionConfirmTitle": "Sammlung löschen?",
+  "settingsClearWishlistConfirmTitle": "Wunschliste löschen?",
+  "settingsClearConfirmBody": "{count, plural, =1{Dadurch wird 1 Eintrag dauerhaft von diesem Gerät entfernt. Dein Discogs-Konto bleibt unverändert.} other{Dadurch werden alle {count} Einträge dauerhaft von diesem Gerät entfernt. Dein Discogs-Konto bleibt unverändert.}}",
+  "settingsClearedCollection": "{count, plural, =1{1 Eintrag aus deiner Sammlung gelöscht.} other{{count} Einträge aus deiner Sammlung gelöscht.}}",
+  "settingsClearedWishlist": "{count, plural, =1{1 Eintrag aus deiner Wunschliste gelöscht.} other{{count} Einträge aus deiner Wunschliste gelöscht.}}",
+  "settingsClearCollectionFailed": "Sammlung konnte nicht gelöscht werden.",
+  "settingsClearWishlistFailed": "Wunschliste konnte nicht gelöscht werden.",
+  "shortcutsTitle": "Tastenkürzel",
+  "shortcutSwitchTab": "Tab wechseln",
+  "shortcutBack": "Zurück",
+  "shortcutBackKeys": "⌘[ oder Esc",
+  "shortcutReturnKey": "Return",
+  "shortcutOpen": "Ausgewähltes Element öffnen",
+  "shortcutShowList": "Tastenkürzel anzeigen",
+  "noCoverImage": "Kein Coverbild",
+  "inYourCollection": "In deiner Sammlung",
+  "onYourWishlist": "Auf deiner Wunschliste",
+  "filterSaveTooltip": "Filter speichern",
+  "filterNameHint": "Name des Filters",
+  "filterSavedSnack": "Filter „{name}“ gespeichert",
+  "filterCollectionTitle": "Sammlung filtern",
+  "filterWishlistTitle": "Wunschliste filtern",
+  "filterDecade": "Jahrzehnt",
+  "filterFormat": "Format",
+  "filterLabel": "Label",
+  "filterGenre": "Genre",
+  "filterStyle": "Stil",
+  "filterMediaCondition": "Zustand Tonträger",
+  "filterSleeveCondition": "Zustand Hülle",
+  "filterTag": "Tag",
+  "filterStorageLocation": "Aufbewahrungsort",
+  "filterSyncStatus": "Sync-Status",
+  "filterCoverImage": "Coverbild",
+  "filterHasCover": "Mit Cover",
+  "filterNoCover": "Ohne Cover",
+  "filterTargetPrice": "Zielpreis",
+  "filterHasTargetPrice": "Mit Zielpreis",
+  "filterNoTargetPrice": "Ohne Zielpreis",
+  "syncStatusLocalOnly": "Nur auf diesem Gerät",
+  "syncStatusSynced": "Synchronisiert",
+  "syncStatusPending": "Wartet auf Sync",
+  "syncStatusFailed": "Sync fehlgeschlagen",
+  "syncStatusConflict": "Konflikt",
+  "syncStatusOffline": "Offline"
 }

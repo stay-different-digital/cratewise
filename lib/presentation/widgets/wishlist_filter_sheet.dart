@@ -11,6 +11,7 @@ import '../../domain/models/wishlist_item.dart';
 import '../../domain/repositories/saved_search_repository.dart';
 import '../../l10n/app_localizations.dart';
 import 'filter_sheet_parts.dart';
+import '../../app/localization_delegates.dart';
 
 /// What the wishlist filter sheet returns on Apply: the filters and the sort
 /// order (US-164).
@@ -175,21 +176,21 @@ class _WishlistFilterSheetState extends State<WishlistFilterSheet> {
     final name = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Save filter'),
+        title: Text(context.l10n.filterSaveTooltip),
         content: TextField(
           controller: controller,
           autofocus: true,
-          decoration: const InputDecoration(hintText: 'Filter name'),
+          decoration: InputDecoration(hintText: context.l10n.filterNameHint),
           onSubmitted: (v) => Navigator.of(ctx).pop(v.trim()),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.actionCancel),
           ),
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(controller.text.trim()),
-            child: const Text('Save'),
+            child: Text(context.l10n.actionSave),
           ),
         ],
       ),
@@ -207,9 +208,9 @@ class _WishlistFilterSheetState extends State<WishlistFilterSheet> {
       ),
     );
     if (mounted) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('Filter "$name" saved')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(context.l10n.filterSavedSnack(name))),
+      );
     }
   }
 
@@ -229,7 +230,7 @@ class _WishlistFilterSheetState extends State<WishlistFilterSheet> {
               children: [
                 Expanded(
                   child: Text(
-                    'Filter wishlist',
+                    context.l10n.filterWishlistTitle,
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                 ),
@@ -237,7 +238,7 @@ class _WishlistFilterSheetState extends State<WishlistFilterSheet> {
                   IconButton(
                     key: const Key('save-filter-button'),
                     icon: const Icon(Icons.bookmark_add_outlined),
-                    tooltip: 'Save filter',
+                    tooltip: context.l10n.filterSaveTooltip,
                     onPressed: _saveFilter,
                   ),
                 TextButton(
@@ -253,7 +254,7 @@ class _WishlistFilterSheetState extends State<WishlistFilterSheet> {
                     _hasTargetPrice = null;
                     _hasCover = null;
                   }),
-                  child: const Text('Clear all'),
+                  child: Text(context.l10n.filtersClearAll),
                 ),
               ],
             ),
@@ -282,7 +283,7 @@ class _WishlistFilterSheetState extends State<WishlistFilterSheet> {
                 ),
                 if (_availableDecades.isNotEmpty)
                   _Section(
-                    title: 'Decade',
+                    title: context.l10n.filterDecade,
                     chips: _availableDecades
                         .map(
                           (d) => _Chip(
@@ -299,7 +300,7 @@ class _WishlistFilterSheetState extends State<WishlistFilterSheet> {
                   ),
                 if (_availableFormats.isNotEmpty)
                   _Section(
-                    title: 'Format',
+                    title: context.l10n.filterFormat,
                     chips: _availableFormats
                         .map(
                           (f) => _Chip(
@@ -316,7 +317,7 @@ class _WishlistFilterSheetState extends State<WishlistFilterSheet> {
                   ),
                 if (_availableLabels.isNotEmpty)
                   _Section(
-                    title: 'Label',
+                    title: context.l10n.filterLabel,
                     chips: _availableLabels
                         .map(
                           (l) => _Chip(
@@ -333,7 +334,7 @@ class _WishlistFilterSheetState extends State<WishlistFilterSheet> {
                   ),
                 if (_availableGenres.isNotEmpty)
                   _Section(
-                    title: 'Genre',
+                    title: context.l10n.filterGenre,
                     chips: _availableGenres
                         .map(
                           (g) => _Chip(
@@ -350,7 +351,7 @@ class _WishlistFilterSheetState extends State<WishlistFilterSheet> {
                   ),
                 if (_availableStyles.isNotEmpty)
                   _Section(
-                    title: 'Style',
+                    title: context.l10n.filterStyle,
                     chips: _availableStyles
                         .map(
                           (s) => _Chip(
@@ -366,11 +367,11 @@ class _WishlistFilterSheetState extends State<WishlistFilterSheet> {
                         .toList(),
                   ),
                 _Section(
-                  title: 'Sync status',
+                  title: context.l10n.filterSyncStatus,
                   chips: SyncStatus.values
                       .map(
                         (s) => _Chip(
-                          label: s.name,
+                          label: syncStatusLabel(context.l10n, s),
                           selected: _syncStatuses.contains(s),
                           onTap: () => setState(
                             () => _syncStatuses.contains(s)
@@ -382,10 +383,10 @@ class _WishlistFilterSheetState extends State<WishlistFilterSheet> {
                       .toList(),
                 ),
                 _Section(
-                  title: 'Target price',
+                  title: context.l10n.filterTargetPrice,
                   chips: [
                     _Chip(
-                      label: 'Has target price',
+                      label: context.l10n.filterHasTargetPrice,
                       selected: _hasTargetPrice == true,
                       onTap: () => setState(
                         () => _hasTargetPrice = _hasTargetPrice == true
@@ -394,7 +395,7 @@ class _WishlistFilterSheetState extends State<WishlistFilterSheet> {
                       ),
                     ),
                     _Chip(
-                      label: 'No target price',
+                      label: context.l10n.filterNoTargetPrice,
                       selected: _hasTargetPrice == false,
                       onTap: () => setState(
                         () => _hasTargetPrice = _hasTargetPrice == false
@@ -405,17 +406,17 @@ class _WishlistFilterSheetState extends State<WishlistFilterSheet> {
                   ],
                 ),
                 _Section(
-                  title: 'Cover image',
+                  title: context.l10n.filterCoverImage,
                   chips: [
                     _Chip(
-                      label: 'Has cover',
+                      label: context.l10n.filterHasCover,
                       selected: _hasCover == true,
                       onTap: () => setState(
                         () => _hasCover = _hasCover == true ? null : true,
                       ),
                     ),
                     _Chip(
-                      label: 'No cover',
+                      label: context.l10n.filterNoCover,
                       selected: _hasCover == false,
                       onTap: () => setState(
                         () => _hasCover = _hasCover == false ? null : false,
@@ -441,7 +442,7 @@ class _WishlistFilterSheetState extends State<WishlistFilterSheet> {
                 onPressed: () => Navigator.of(
                   context,
                 ).pop<WishlistFilterResult>((filter: _current, sort: _sort)),
-                child: const Text('Apply'),
+                child: Text(context.l10n.filtersApply),
               ),
             ),
           ),

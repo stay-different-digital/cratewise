@@ -1,9 +1,15 @@
 import 'package:cratewise/presentation/widgets/about_section_tile.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:cratewise/app/localization_delegates.dart';
+import 'package:cratewise/l10n/app_localizations.dart';
 
 Widget _buildApp(Widget child) {
-  return MaterialApp(home: Scaffold(body: child));
+  return MaterialApp(
+    localizationsDelegates: appLocalizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
+    home: Scaffold(body: child),
+  );
 }
 
 void main() {

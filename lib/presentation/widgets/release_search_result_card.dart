@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../domain/models/release_search_result.dart';
+import '../../app/localization_delegates.dart';
 
 class ReleaseSearchResultCard extends StatelessWidget {
   const ReleaseSearchResultCard({
@@ -132,25 +133,25 @@ class _MembershipBadges extends StatelessWidget {
       children: [
         if (inCollection)
           Tooltip(
-            message: 'In your collection',
+            message: context.l10n.inYourCollection,
             child: Icon(
               Icons.library_music,
               key: const Key('in-collection-icon'),
               size: 20,
               color: theme.colorScheme.primary,
-              semanticLabel: 'In your collection',
+              semanticLabel: context.l10n.inYourCollection,
             ),
           ),
         if (inCollection && onWishlist) const SizedBox(width: 6),
         if (onWishlist)
           Tooltip(
-            message: 'On your wishlist',
+            message: context.l10n.onYourWishlist,
             child: Icon(
               Icons.favorite,
               key: const Key('on-wishlist-icon'),
               size: 20,
               color: theme.colorScheme.tertiary,
-              semanticLabel: 'On your wishlist',
+              semanticLabel: context.l10n.onYourWishlist,
             ),
           ),
       ],

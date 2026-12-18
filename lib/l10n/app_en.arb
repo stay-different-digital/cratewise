@@ -35,7 +35,9 @@
   "collectionNoResultsTitle": "No results for \"{query}\"",
   "@collectionNoResultsTitle": {
     "placeholders": {
-      "query": { "type": "String" }
+      "query": {
+        "type": "String"
+      }
     }
   },
   "collectionNoResultsBody": "Try a different artist or title.",
@@ -45,7 +47,9 @@
   "wishlistNoResultsTitle": "No results for \"{query}\"",
   "@wishlistNoResultsTitle": {
     "placeholders": {
-      "query": { "type": "String" }
+      "query": {
+        "type": "String"
+      }
     }
   },
   "wishlistNoResultsBody": "Try a different artist or title.",
@@ -69,16 +73,26 @@
   "settingsAutoSyncLastRun": "Last sync {time}: {sent} sent, {added} added.",
   "@settingsAutoSyncLastRun": {
     "placeholders": {
-      "time": {"type": "String"},
-      "sent": {"type": "int"},
-      "added": {"type": "int"}
+      "time": {
+        "type": "String"
+      },
+      "sent": {
+        "type": "int"
+      },
+      "added": {
+        "type": "int"
+      }
     }
   },
   "settingsAutoSyncLastRunProblem": "Last sync {time}: {problem} It will try again.",
   "@settingsAutoSyncLastRunProblem": {
     "placeholders": {
-      "time": {"type": "String"},
-      "problem": {"type": "String"}
+      "time": {
+        "type": "String"
+      },
+      "problem": {
+        "type": "String"
+      }
     }
   },
   "settingsAutoSyncProblemNoConnection": "No connection.",
@@ -101,5 +115,136 @@
   "languageGerman": "Deutsch",
   "languageFrench": "Français",
   "languageSpanish": "Español",
-  "languageDutch": "Nederlands"
+  "languageDutch": "Nederlands",
+  "actionSave": "Save",
+  "actionRetry": "Retry",
+  "actionClose": "Close",
+  "searchSaveTooltip": "Save search",
+  "searchNameHint": "Search name",
+  "searchSavedSnack": "Search \"{name}\" saved",
+  "@searchSavedSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "savedSearchesTooltip": "Saved searches",
+  "searchErrorNoToken": "Connect a Discogs token in Settings to search.",
+  "searchErrorInvalidToken": "Your Discogs token is not valid. Go to Settings to reconnect.",
+  "searchErrorRateLimited": "Too many requests. Wait a moment and try again.",
+  "searchErrorNetwork": "No internet connection. Your collection and wishlist are still available offline.",
+  "searchErrorStorage": "Could not load your saved token. Try again.",
+  "searchErrorDiscogs": "Could not reach Discogs. Try again.",
+  "retryInSeconds": "Retry in {seconds} s",
+  "@retryInSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "loadMoreFailed": "Failed to load more — tap to retry",
+  "resultRange": "1–{shown} of {total}",
+  "@resultRange": {
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "savedFiltersTooltip": "Saved filters",
+  "filtersActive": "{count, plural, =1{1 filter active} other{{count} filters active}}",
+  "@filtersActive": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "collectionLoadFailed": "Could not load your collection from device storage.",
+  "wishlistLoadFailed": "Could not load your wishlist from device storage.",
+  "collectionRefreshFailed": "Could not refresh your collection. Please try again.",
+  "wishlistRefreshFailed": "Could not refresh your wishlist. Please try again.",
+  "collectionShakeEmpty": "Your collection is empty — add some records first.",
+  "wishlistShakeEmpty": "Your wishlist is empty — add some records first.",
+  "settingsDuplicates": "Possible duplicates",
+  "settingsDuplicatesSubtitle": "Review records that may be in your lists twice",
+  "settingsSavedSearches": "Saved searches & filters",
+  "settingsSavedSearchesSubtitle": "Manage your saved searches and filter sets",
+  "settingsClearCollectionConfirmTitle": "Clear collection?",
+  "settingsClearWishlistConfirmTitle": "Clear wishlist?",
+  "settingsClearConfirmBody": "{count, plural, =1{This permanently removes 1 item from this device. Your Discogs account is not affected.} other{This permanently removes all {count} items from this device. Your Discogs account is not affected.}}",
+  "@settingsClearConfirmBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsClearedCollection": "{count, plural, =1{Cleared 1 item from your collection.} other{Cleared {count} items from your collection.}}",
+  "@settingsClearedCollection": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsClearedWishlist": "{count, plural, =1{Cleared 1 item from your wishlist.} other{Cleared {count} items from your wishlist.}}",
+  "@settingsClearedWishlist": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsClearCollectionFailed": "Could not clear your collection.",
+  "settingsClearWishlistFailed": "Could not clear your wishlist.",
+  "shortcutsTitle": "Keyboard shortcuts",
+  "shortcutSwitchTab": "Switch tab",
+  "shortcutBack": "Back",
+  "shortcutBackKeys": "⌘[ or Esc",
+  "shortcutReturnKey": "Return",
+  "shortcutOpen": "Open the focused item",
+  "shortcutShowList": "Show keyboard shortcuts",
+  "noCoverImage": "No cover image",
+  "inYourCollection": "In your collection",
+  "onYourWishlist": "On your wishlist",
+  "filterSaveTooltip": "Save filter",
+  "filterNameHint": "Filter name",
+  "filterSavedSnack": "Filter \"{name}\" saved",
+  "@filterSavedSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "filterCollectionTitle": "Filter collection",
+  "filterWishlistTitle": "Filter wishlist",
+  "filterDecade": "Decade",
+  "filterFormat": "Format",
+  "filterLabel": "Label",
+  "filterGenre": "Genre",
+  "filterStyle": "Style",
+  "filterMediaCondition": "Media condition",
+  "filterSleeveCondition": "Sleeve condition",
+  "filterTag": "Tag",
+  "filterStorageLocation": "Storage location",
+  "filterSyncStatus": "Sync status",
+  "filterCoverImage": "Cover image",
+  "filterHasCover": "Has cover",
+  "filterNoCover": "No cover",
+  "filterTargetPrice": "Target price",
+  "filterHasTargetPrice": "Has target price",
+  "filterNoTargetPrice": "No target price",
+  "syncStatusLocalOnly": "Only on this device",
+  "syncStatusSynced": "Synced",
+  "syncStatusPending": "Waiting to sync",
+  "syncStatusFailed": "Sync failed",
+  "syncStatusConflict": "Conflict",
+  "syncStatusOffline": "Offline"
 }

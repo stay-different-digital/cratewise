@@ -13,6 +13,8 @@ import 'package:cratewise/infrastructure/csv/wishlist_csv_mapper.dart';
 import 'package:cratewise/presentation/screens/csv_export_preview_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:cratewise/app/localization_delegates.dart';
+import 'package:cratewise/l10n/app_localizations.dart';
 
 // ---------------------------------------------------------------------------
 // Fakes
@@ -163,6 +165,9 @@ Widget _buildSubject({
   ExecuteWishlistCsvExportUseCase? executeUseCase,
   Future<void> Function(String)? onShareFile,
 }) => MaterialApp(
+  localizationsDelegates: appLocalizationsDelegates,
+  supportedLocales: AppLocalizations.supportedLocales,
+
   home: WishlistCsvExportPreviewScreen(
     previewUseCase: previewUseCase,
     executeUseCase: executeUseCase,

@@ -5,6 +5,8 @@ import 'package:cratewise/domain/repositories/import_export_job_repository.dart'
 import 'package:cratewise/presentation/screens/import_export_history_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:cratewise/app/localization_delegates.dart';
+import 'package:cratewise/l10n/app_localizations.dart';
 
 // ---------------------------------------------------------------------------
 // Fakes
@@ -122,8 +124,11 @@ ImportExportJob makeJob({
   );
 }
 
-Widget _buildSubject({ImportExportJobRepository? repository}) =>
-    MaterialApp(home: ImportExportHistoryScreen(repository: repository));
+Widget _buildSubject({ImportExportJobRepository? repository}) => MaterialApp(
+  localizationsDelegates: appLocalizationsDelegates,
+  supportedLocales: AppLocalizations.supportedLocales,
+  home: ImportExportHistoryScreen(repository: repository),
+);
 
 // ---------------------------------------------------------------------------
 // Tests
@@ -505,6 +510,9 @@ void main() {
       ImportExportJobRepository repository,
       Brightness brightness,
     ) => MaterialApp(
+      localizationsDelegates: appLocalizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
           seedColor: Colors.blue,

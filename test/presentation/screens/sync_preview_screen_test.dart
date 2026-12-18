@@ -9,6 +9,8 @@ import 'package:cratewise/presentation/screens/sync_preview_screen.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:cratewise/app/localization_delegates.dart';
+import 'package:cratewise/l10n/app_localizations.dart';
 
 class _Fetch implements FetchSyncPreviewUseCase {
   _Fetch(this.result);
@@ -65,7 +67,11 @@ Future<AppDatabase> _pump(WidgetTester tester, FetchSyncPreviewResult r) async {
   await tester.pumpWidget(
     AppRepositoriesScope(
       repositories: AppRepositories(db),
-      child: MaterialApp(home: SyncPreviewScreen(fetchUseCase: _Fetch(r))),
+      child: MaterialApp(
+        localizationsDelegates: appLocalizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SyncPreviewScreen(fetchUseCase: _Fetch(r)),
+      ),
     ),
   );
   await tester.pumpAndSettle();
@@ -127,6 +133,9 @@ void main() {
       AppRepositoriesScope(
         repositories: AppRepositories(db),
         child: MaterialApp(
+          localizationsDelegates: appLocalizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+
           home: SyncPreviewScreen(
             fetchUseCase: _Fetch(const SyncPreviewOffline()),
           ),
@@ -153,6 +162,9 @@ void main() {
       AppRepositoriesScope(
         repositories: AppRepositories(db),
         child: MaterialApp(
+          localizationsDelegates: appLocalizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+
           home: SyncPreviewScreen(
             fetchUseCase: _Fetch(
               const SyncPreviewReady(

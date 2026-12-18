@@ -3,6 +3,8 @@ import 'package:cratewise/domain/repositories/saved_search_repository.dart';
 import 'package:cratewise/presentation/screens/saved_searches_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:cratewise/app/localization_delegates.dart';
+import 'package:cratewise/l10n/app_localizations.dart';
 
 class _FakeRepo implements SavedSearchRepository {
   _FakeRepo({List<SavedSearch>? items}) : _items = List.of(items ?? []);
@@ -56,7 +58,11 @@ SavedSearch _search({
   lastUsedAt: DateTime(2026, 6, 1),
 );
 
-Widget _wrap(Widget child) => MaterialApp(home: child);
+Widget _wrap(Widget child) => MaterialApp(
+  localizationsDelegates: appLocalizationsDelegates,
+  supportedLocales: AppLocalizations.supportedLocales,
+  home: child,
+);
 
 void main() {
   group('SavedSearchesScreen', () {
@@ -188,6 +194,9 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          localizationsDelegates: appLocalizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+
           home: Builder(
             builder: (ctx) => ElevatedButton(
               onPressed: () async {

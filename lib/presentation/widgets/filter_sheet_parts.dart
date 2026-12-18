@@ -1,5 +1,18 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../domain/models/sync_status.dart';
+import '../../l10n/app_localizations.dart';
+
+/// Translated name of a sync status, for filter chips.
+String syncStatusLabel(AppLocalizations l10n, SyncStatus s) => switch (s) {
+  SyncStatus.localOnly => l10n.syncStatusLocalOnly,
+  SyncStatus.synced => l10n.syncStatusSynced,
+  SyncStatus.pending => l10n.syncStatusPending,
+  SyncStatus.failed => l10n.syncStatusFailed,
+  SyncStatus.conflict => l10n.syncStatusConflict,
+  SyncStatus.offline => l10n.syncStatusOffline,
+};
+
 /// Building blocks shared by the filter bottom sheets of Search, Collection
 /// and Wishlist (phase 19), so the three look and behave the same.
 

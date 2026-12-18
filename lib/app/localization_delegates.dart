@@ -15,3 +15,8 @@ const List<LocalizationsDelegate<dynamic>> appLocalizationsDelegates = [
   AppLocalizations.delegate,
   ...GlobalMaterialLocalizations.delegates,
 ];
+
+/// Short access to the app's strings: `context.l10n.navSearch`.
+extension AppLocalizationsContext on BuildContext {
+  AppLocalizations get l10n => AppLocalizations.of(this)!;
+}

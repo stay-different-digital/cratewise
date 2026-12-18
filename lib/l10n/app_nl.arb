@@ -35,7 +35,9 @@
   "collectionNoResultsTitle": "Geen resultaten voor «{query}»",
   "@collectionNoResultsTitle": {
     "placeholders": {
-      "query": { "type": "String" }
+      "query": {
+        "type": "String"
+      }
     }
   },
   "collectionNoResultsBody": "Probeer een andere artiest of titel.",
@@ -45,7 +47,9 @@
   "wishlistNoResultsTitle": "Geen resultaten voor «{query}»",
   "@wishlistNoResultsTitle": {
     "placeholders": {
-      "query": { "type": "String" }
+      "query": {
+        "type": "String"
+      }
     }
   },
   "wishlistNoResultsBody": "Probeer een andere artiest of titel.",
@@ -81,5 +85,77 @@
   "languageGerman": "Deutsch",
   "languageFrench": "Français",
   "languageSpanish": "Español",
-  "languageDutch": "Nederlands"
+  "languageDutch": "Nederlands",
+  "actionSave": "Opslaan",
+  "actionRetry": "Opnieuw",
+  "actionClose": "Sluiten",
+  "searchSaveTooltip": "Zoekopdracht opslaan",
+  "searchNameHint": "Naam van de zoekopdracht",
+  "searchSavedSnack": "Zoekopdracht \"{name}\" opgeslagen",
+  "savedSearchesTooltip": "Opgeslagen zoekopdrachten",
+  "searchErrorNoToken": "Koppel een Discogs-token in Instellingen om te zoeken.",
+  "searchErrorInvalidToken": "Je Discogs-token is niet geldig. Koppel opnieuw via Instellingen.",
+  "searchErrorRateLimited": "Te veel verzoeken. Wacht even en probeer het opnieuw.",
+  "searchErrorNetwork": "Geen internetverbinding. Je collectie en verlanglijst zijn offline nog beschikbaar.",
+  "searchErrorStorage": "Kon je opgeslagen token niet laden. Probeer het opnieuw.",
+  "searchErrorDiscogs": "Kon Discogs niet bereiken. Probeer het opnieuw.",
+  "retryInSeconds": "Opnieuw over {seconds} s",
+  "loadMoreFailed": "Meer laden mislukt — tik om opnieuw te proberen",
+  "resultRange": "1–{shown} van {total}",
+  "savedFiltersTooltip": "Opgeslagen filters",
+  "filtersActive": "{count, plural, =1{1 filter actief} other{{count} filters actief}}",
+  "collectionLoadFailed": "Kon je collectie niet van dit apparaat laden.",
+  "wishlistLoadFailed": "Kon je verlanglijst niet van dit apparaat laden.",
+  "collectionRefreshFailed": "Kon je collectie niet verversen. Probeer het opnieuw.",
+  "wishlistRefreshFailed": "Kon je verlanglijst niet verversen. Probeer het opnieuw.",
+  "collectionShakeEmpty": "Je collectie is leeg — voeg eerst platen toe.",
+  "wishlistShakeEmpty": "Je verlanglijst is leeg — voeg eerst platen toe.",
+  "settingsDuplicates": "Mogelijke dubbele platen",
+  "settingsDuplicatesSubtitle": "Bekijk platen die mogelijk twee keer in je lijsten staan",
+  "settingsSavedSearches": "Opgeslagen zoekopdrachten en filters",
+  "settingsSavedSearchesSubtitle": "Beheer je opgeslagen zoekopdrachten en filters",
+  "settingsClearCollectionConfirmTitle": "Collectie wissen?",
+  "settingsClearWishlistConfirmTitle": "Verlanglijst wissen?",
+  "settingsClearConfirmBody": "{count, plural, =1{Dit verwijdert 1 item definitief van dit apparaat. Je Discogs-account blijft ongewijzigd.} other{Dit verwijdert alle {count} items definitief van dit apparaat. Je Discogs-account blijft ongewijzigd.}}",
+  "settingsClearedCollection": "{count, plural, =1{1 item uit je collectie gewist.} other{{count} items uit je collectie gewist.}}",
+  "settingsClearedWishlist": "{count, plural, =1{1 item uit je verlanglijst gewist.} other{{count} items uit je verlanglijst gewist.}}",
+  "settingsClearCollectionFailed": "Kon je collectie niet wissen.",
+  "settingsClearWishlistFailed": "Kon je verlanglijst niet wissen.",
+  "shortcutsTitle": "Sneltoetsen",
+  "shortcutSwitchTab": "Ander tabblad",
+  "shortcutBack": "Terug",
+  "shortcutBackKeys": "⌘[ of Esc",
+  "shortcutReturnKey": "Return",
+  "shortcutOpen": "Geselecteerd item openen",
+  "shortcutShowList": "Sneltoetsen tonen",
+  "noCoverImage": "Geen hoesafbeelding",
+  "inYourCollection": "In je collectie",
+  "onYourWishlist": "Op je verlanglijst",
+  "filterSaveTooltip": "Filter opslaan",
+  "filterNameHint": "Naam van het filter",
+  "filterSavedSnack": "Filter \"{name}\" opgeslagen",
+  "filterCollectionTitle": "Collectie filteren",
+  "filterWishlistTitle": "Verlanglijst filteren",
+  "filterDecade": "Decennium",
+  "filterFormat": "Formaat",
+  "filterLabel": "Label",
+  "filterGenre": "Genre",
+  "filterStyle": "Stijl",
+  "filterMediaCondition": "Staat van de plaat",
+  "filterSleeveCondition": "Staat van de hoes",
+  "filterTag": "Tag",
+  "filterStorageLocation": "Opslaglocatie",
+  "filterSyncStatus": "Synchronisatiestatus",
+  "filterCoverImage": "Hoesafbeelding",
+  "filterHasCover": "Met hoes",
+  "filterNoCover": "Zonder hoes",
+  "filterTargetPrice": "Richtprijs",
+  "filterHasTargetPrice": "Met richtprijs",
+  "filterNoTargetPrice": "Zonder richtprijs",
+  "syncStatusLocalOnly": "Alleen op dit apparaat",
+  "syncStatusSynced": "Gesynchroniseerd",
+  "syncStatusPending": "Wacht op synchronisatie",
+  "syncStatusFailed": "Synchronisatie mislukt",
+  "syncStatusConflict": "Conflict",
+  "syncStatusOffline": "Offline"
 }

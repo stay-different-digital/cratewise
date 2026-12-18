@@ -24,6 +24,7 @@ import '../../shared/route_observer.dart';
 import '../../shared/tab_reselect_notifier.dart';
 import '../widgets/wishlist_filter_sheet.dart';
 import '../widgets/wishlist_item_card.dart';
+import '../../app/localization_delegates.dart';
 
 // ---------------------------------------------------------------------------
 // State machine
@@ -175,9 +176,7 @@ class _WishlistScreenState extends State<WishlistScreen> with RouteAware {
       if (!mounted) return;
       if (_state is _Loaded) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Could not refresh your wishlist. Please try again.'),
-          ),
+          SnackBar(content: Text(context.l10n.wishlistRefreshFailed)),
         );
       } else {
         setState(() => _state = const _WishlistError());
@@ -309,11 +308,9 @@ class _WishlistScreenState extends State<WishlistScreen> with RouteAware {
     _lastShake = now;
     final state = _state;
     if (state is! _Loaded || state.items.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Je verlanglijst is leeg — voeg eerst platen toe.'),
-        ),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(context.l10n.wishlistShakeEmpty)));
       return;
     }
     final item = state.items[Random().nextInt(state.items.length)];
@@ -355,7 +352,7 @@ class _WishlistScreenState extends State<WishlistScreen> with RouteAware {
                     suffixIcon: hasQuery
                         ? IconButton(
                             icon: const Icon(Icons.clear),
-                            tooltip: 'Clear search',
+                            tooltip: context.l10n.searchClearTooltip,
                             onPressed: () {
                               _debounce?.cancel();
                               _searchController.clear();
@@ -383,13 +380,13 @@ class _WishlistScreenState extends State<WishlistScreen> with RouteAware {
                   label: Text('$_activeCount'),
                   child: const Icon(Icons.filter_list_outlined),
                 ),
-                tooltip: 'Filter',
+                tooltip: context.l10n.filterButtonTooltip,
                 onPressed: _openFilterSheet,
               ),
               IconButton(
                 key: const Key('wishlist-saved-searches-button'),
                 icon: const Icon(Icons.bookmarks_outlined),
-                tooltip: 'Saved filters',
+                tooltip: context.l10n.savedFiltersTooltip,
                 onPressed: _openSavedSearches,
               ),
             ],
@@ -423,7 +420,7 @@ class _ActiveFilterBar extends StatelessWidget {
           const SizedBox(width: 8),
           Expanded(
             child: Text(
-              '$count filter${count == 1 ? '' : 's'} active',
+              context.l10n.filtersActive(count),
               style: theme.textTheme.labelMedium?.copyWith(
                 color: theme.colorScheme.secondary,
               ),
@@ -437,7 +434,7 @@ class _ActiveFilterBar extends StatelessWidget {
               minimumSize: Size.zero,
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             ),
-            child: const Text('Clear'),
+            child: Text(context.l10n.actionClear),
           ),
         ],
       ),
@@ -583,14 +580,17 @@ class _WishlistErrorState extends StatelessWidget {
             Icon(Icons.error_outline, size: 56, color: theme.colorScheme.error),
             const SizedBox(height: 16),
             Text(
-              'Could not load your wishlist from device storage.',
+              context.l10n.wishlistLoadFailed,
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
             const SizedBox(height: 16),
-            FilledButton.tonal(onPressed: onRetry, child: const Text('Retry')),
+            FilledButton.tonal(
+              onPressed: onRetry,
+              child: Text(context.l10n.actionRetry),
+            ),
           ],
         ),
       ),

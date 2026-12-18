@@ -1103,7 +1103,7 @@ void main() {
 
       expect(find.byType(CollectionDetailScreen), findsNothing);
       expect(
-        find.text('Je collectie is leeg — voeg eerst platen toe.'),
+        find.text('Your collection is empty — add some records first.'),
         findsOneWidget,
       );
     });
@@ -1118,6 +1118,19 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Je collectie is leeg'), findsOneWidget);
+    });
+
+    testWidgets('filter sheet and tooltips are Dutch (US-181)', (tester) async {
+      final repo = _FakeCollectionRepository(items: [_makeItem()]);
+      await tester.pumpWidget(_wrapNl(CollectionScreen(repository: repo)));
+      await tester.pumpAndSettle();
+
+      expect(find.byTooltip('Opgeslagen filters'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('collection-filter-button')));
+      await tester.pumpAndSettle();
+      expect(find.text('Collectie filteren'), findsOneWidget);
+      expect(find.text('Alles wissen'), findsOneWidget);
+      expect(find.text('Filter collection'), findsNothing);
     });
   });
 

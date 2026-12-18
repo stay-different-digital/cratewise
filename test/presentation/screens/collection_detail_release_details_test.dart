@@ -9,6 +9,8 @@ import 'package:cratewise/presentation/screens/collection_detail_screen.dart';
 import 'package:cratewise/shared/errors/app_error.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:cratewise/app/localization_delegates.dart';
+import 'package:cratewise/l10n/app_localizations.dart';
 
 // ---------------------------------------------------------------------------
 // Fakes
@@ -126,7 +128,11 @@ CachedReleaseMetadata _makeMetadata() => CachedReleaseMetadata(
   syncStatus: SyncStatus.localOnly,
 );
 
-Widget _wrap(Widget child) => MaterialApp(home: child);
+Widget _wrap(Widget child) => MaterialApp(
+  localizationsDelegates: appLocalizationsDelegates,
+  supportedLocales: AppLocalizations.supportedLocales,
+  home: child,
+);
 
 void _expectFullDetails() {
   expect(find.text('Label'), findsOneWidget);

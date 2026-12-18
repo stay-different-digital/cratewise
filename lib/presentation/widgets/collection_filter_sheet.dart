@@ -12,6 +12,7 @@ import '../../domain/models/format_types.dart';
 import '../../domain/models/saved_search.dart';
 import '../../domain/models/sync_status.dart';
 import '../../domain/repositories/saved_search_repository.dart';
+import '../../app/localization_delegates.dart';
 
 /// What the collection filter sheet returns on Apply: the filters and the
 /// sort order (US-163).
@@ -155,9 +156,9 @@ class _CollectionFilterSheetState extends State<CollectionFilterSheet> {
       ),
     );
     if (mounted) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('Filter "$name" saved')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(context.l10n.filterSavedSnack(name))),
+      );
     }
   }
 
@@ -177,7 +178,7 @@ class _CollectionFilterSheetState extends State<CollectionFilterSheet> {
               children: [
                 Expanded(
                   child: Text(
-                    'Filter collection',
+                    context.l10n.filterCollectionTitle,
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                 ),
@@ -185,7 +186,7 @@ class _CollectionFilterSheetState extends State<CollectionFilterSheet> {
                   IconButton(
                     key: const Key('save-filter-button'),
                     icon: const Icon(Icons.bookmark_add_outlined),
-                    tooltip: 'Save filter',
+                    tooltip: context.l10n.filterSaveTooltip,
                     onPressed: _saveFilter,
                   ),
                 TextButton(
@@ -204,7 +205,7 @@ class _CollectionFilterSheetState extends State<CollectionFilterSheet> {
                     _syncStatuses.clear();
                     _hasCover = null;
                   }),
-                  child: const Text('Clear all'),
+                  child: Text(context.l10n.filtersClearAll),
                 ),
               ],
             ),
@@ -233,7 +234,7 @@ class _CollectionFilterSheetState extends State<CollectionFilterSheet> {
                 ),
                 if (_availableDecades.isNotEmpty)
                   _Section(
-                    title: 'Decade',
+                    title: context.l10n.filterDecade,
                     chips: _availableDecades.map((d) {
                       final label = '${d}s';
                       return _Chip(
@@ -249,7 +250,7 @@ class _CollectionFilterSheetState extends State<CollectionFilterSheet> {
                   ),
                 if (_availableFormats.isNotEmpty)
                   _Section(
-                    title: 'Format',
+                    title: context.l10n.filterFormat,
                     chips: _availableFormats
                         .map(
                           (f) => _Chip(
@@ -266,7 +267,7 @@ class _CollectionFilterSheetState extends State<CollectionFilterSheet> {
                   ),
                 if (_availableLabels.isNotEmpty)
                   _Section(
-                    title: 'Label',
+                    title: context.l10n.filterLabel,
                     chips: _availableLabels
                         .map(
                           (l) => _Chip(
@@ -283,7 +284,7 @@ class _CollectionFilterSheetState extends State<CollectionFilterSheet> {
                   ),
                 if (_availableGenres.isNotEmpty)
                   _Section(
-                    title: 'Genre',
+                    title: context.l10n.filterGenre,
                     chips: _availableGenres
                         .map(
                           (g) => _Chip(
@@ -300,7 +301,7 @@ class _CollectionFilterSheetState extends State<CollectionFilterSheet> {
                   ),
                 if (_availableStyles.isNotEmpty)
                   _Section(
-                    title: 'Style',
+                    title: context.l10n.filterStyle,
                     chips: _availableStyles
                         .map(
                           (s) => _Chip(
@@ -316,7 +317,7 @@ class _CollectionFilterSheetState extends State<CollectionFilterSheet> {
                         .toList(),
                   ),
                 _Section(
-                  title: 'Media condition',
+                  title: context.l10n.filterMediaCondition,
                   chips: RecordCondition.values
                       .where((c) => c != RecordCondition.notSet)
                       .map(
@@ -333,7 +334,7 @@ class _CollectionFilterSheetState extends State<CollectionFilterSheet> {
                       .toList(),
                 ),
                 _Section(
-                  title: 'Sleeve condition',
+                  title: context.l10n.filterSleeveCondition,
                   chips: RecordCondition.values
                       .where((c) => c != RecordCondition.notSet)
                       .map(
@@ -351,7 +352,7 @@ class _CollectionFilterSheetState extends State<CollectionFilterSheet> {
                 ),
                 if (_availableTags.isNotEmpty)
                   _Section(
-                    title: 'Tag',
+                    title: context.l10n.filterTag,
                     chips: _availableTags
                         .map(
                           (t) => _Chip(
@@ -368,7 +369,7 @@ class _CollectionFilterSheetState extends State<CollectionFilterSheet> {
                   ),
                 if (_availableLocations.isNotEmpty)
                   _Section(
-                    title: 'Storage location',
+                    title: context.l10n.filterStorageLocation,
                     chips: _availableLocations
                         .map(
                           (loc) => _Chip(
@@ -384,11 +385,11 @@ class _CollectionFilterSheetState extends State<CollectionFilterSheet> {
                         .toList(),
                   ),
                 _Section(
-                  title: 'Sync status',
+                  title: context.l10n.filterSyncStatus,
                   chips: SyncStatus.values
                       .map(
                         (s) => _Chip(
-                          label: s.name,
+                          label: syncStatusLabel(context.l10n, s),
                           selected: _syncStatuses.contains(s),
                           onTap: () => setState(
                             () => _syncStatuses.contains(s)
@@ -400,17 +401,17 @@ class _CollectionFilterSheetState extends State<CollectionFilterSheet> {
                       .toList(),
                 ),
                 _Section(
-                  title: 'Cover image',
+                  title: context.l10n.filterCoverImage,
                   chips: [
                     _Chip(
-                      label: 'Has cover',
+                      label: context.l10n.filterHasCover,
                       selected: _hasCover == true,
                       onTap: () => setState(
                         () => _hasCover = _hasCover == true ? null : true,
                       ),
                     ),
                     _Chip(
-                      label: 'No cover',
+                      label: context.l10n.filterNoCover,
                       selected: _hasCover == false,
                       onTap: () => setState(
                         () => _hasCover = _hasCover == false ? null : false,
@@ -436,7 +437,7 @@ class _CollectionFilterSheetState extends State<CollectionFilterSheet> {
                 onPressed: () => Navigator.of(
                   context,
                 ).pop<CollectionFilterResult>((filter: _current, sort: _sort)),
-                child: const Text('Apply'),
+                child: Text(context.l10n.filtersApply),
               ),
             ),
           ),
@@ -451,21 +452,21 @@ Future<String?> _askName(BuildContext context) {
   return showDialog<String>(
     context: context,
     builder: (ctx) => AlertDialog(
-      title: const Text('Save filter'),
+      title: Text(context.l10n.filterSaveTooltip),
       content: TextField(
         controller: controller,
         autofocus: true,
-        decoration: const InputDecoration(hintText: 'Filter name'),
+        decoration: InputDecoration(hintText: context.l10n.filterNameHint),
         onSubmitted: (v) => Navigator.of(ctx).pop(v.trim()),
       ),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(ctx).pop(),
-          child: const Text('Cancel'),
+          child: Text(context.l10n.actionCancel),
         ),
         TextButton(
           onPressed: () => Navigator.of(ctx).pop(controller.text.trim()),
-          child: const Text('Save'),
+          child: Text(context.l10n.actionSave),
         ),
       ],
     ),

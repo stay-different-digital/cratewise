@@ -8,6 +8,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:cratewise/app/localization_delegates.dart';
+import 'package:cratewise/l10n/app_localizations.dart';
 
 class _FakeDeletionRepository implements PendingDiscogsDeletionRepository {
   @override
@@ -55,7 +57,11 @@ PendingDiscogsDeletion _collectionDeletion({String id = 'c-1'}) =>
       createdAt: DateTime(2026, 6, 1),
     );
 
-Widget _wrap(Widget child) => MaterialApp(home: child);
+Widget _wrap(Widget child) => MaterialApp(
+  localizationsDelegates: appLocalizationsDelegates,
+  supportedLocales: AppLocalizations.supportedLocales,
+  home: child,
+);
 
 void main() {
   testWidgets('shows the empty state when there is nothing to remove', (

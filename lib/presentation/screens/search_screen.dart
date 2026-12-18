@@ -32,6 +32,7 @@ import '../widgets/rate_limit_retry_button.dart';
 import '../widgets/release_search_result_card.dart';
 import '../widgets/search_filter_sheet.dart';
 import 'release_detail_screen.dart';
+import '../../app/localization_delegates.dart';
 
 const _kWideBreakpoint = 700.0;
 
@@ -560,21 +561,21 @@ class _SearchScreenState extends State<SearchScreen> with RouteAware {
     final name = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Save search'),
+        title: Text(context.l10n.searchSaveTooltip),
         content: TextField(
           controller: controller,
           autofocus: true,
-          decoration: const InputDecoration(hintText: 'Search name'),
+          decoration: InputDecoration(hintText: context.l10n.searchNameHint),
           onSubmitted: (v) => Navigator.of(ctx).pop(v.trim()),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.actionCancel),
           ),
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(controller.text.trim()),
-            child: const Text('Save'),
+            child: Text(context.l10n.actionSave),
           ),
         ],
       ),
@@ -596,9 +597,9 @@ class _SearchScreenState extends State<SearchScreen> with RouteAware {
       ),
     );
     if (mounted) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('Search "$name" saved')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(context.l10n.searchSavedSnack(name))),
+      );
     }
   }
 
@@ -692,13 +693,13 @@ class _SearchScreenState extends State<SearchScreen> with RouteAware {
                 IconButton(
                   key: const Key('save-search-button'),
                   icon: const Icon(Icons.bookmark_add_outlined),
-                  tooltip: 'Save search',
+                  tooltip: context.l10n.searchSaveTooltip,
                   onPressed: _saveCurrentSearch,
                 ),
               IconButton(
                 key: const Key('load-saved-search-button'),
                 icon: const Icon(Icons.bookmarks_outlined),
-                tooltip: 'Saved searches',
+                tooltip: context.l10n.savedSearchesTooltip,
                 onPressed: _loadSavedSearch,
               ),
             ],
@@ -893,16 +894,14 @@ class _SearchErrorState extends StatelessWidget {
   final AppError error;
   final VoidCallback? onRetry;
 
-  String get _message => switch (error) {
-    NoTokenError() => 'Connect a Discogs token in Settings to search.',
-    InvalidTokenError() =>
-      'Your Discogs token is not valid. Go to Settings to reconnect.',
-    RateLimitedError() => 'Too many requests. Wait a moment and try again.',
-    NetworkError() =>
-      'No internet connection. Your collection and wishlist are still available offline.',
-    StorageError() => 'Could not load your saved token. Try again.',
-    DiscogsUnavailableError() => 'Could not reach Discogs. Try again.',
-    UnexpectedApiError() => 'Could not reach Discogs. Try again.',
+  String _message(AppLocalizations l10n) => switch (error) {
+    NoTokenError() => l10n.searchErrorNoToken,
+    InvalidTokenError() => l10n.searchErrorInvalidToken,
+    RateLimitedError() => l10n.searchErrorRateLimited,
+    NetworkError() => l10n.searchErrorNetwork,
+    StorageError() => l10n.searchErrorStorage,
+    DiscogsUnavailableError() => l10n.searchErrorDiscogs,
+    UnexpectedApiError() => l10n.searchErrorDiscogs,
   };
 
   @override
@@ -919,7 +918,7 @@ class _SearchErrorState extends StatelessWidget {
             Icon(Icons.error_outline, size: 56, color: theme.colorScheme.error),
             const SizedBox(height: 16),
             Text(
-              _message,
+              _message(context.l10n),
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
@@ -1102,10 +1101,10 @@ class _ResultsListState extends State<_ResultsList> {
           icon: Icon(counting ? Icons.hourglass_empty : Icons.refresh),
           label: Text(
             counting
-                ? 'Retry in $_rateLimitSecondsLeft s'
+                ? context.l10n.retryInSeconds(_rateLimitSecondsLeft)
                 : widget.paginationError is RateLimitedError
-                ? 'Retry'
-                : 'Failed to load more — tap to retry',
+                ? context.l10n.actionRetry
+                : context.l10n.loadMoreFailed,
           ),
         ),
       );
@@ -1116,7 +1115,10 @@ class _ResultsListState extends State<_ResultsList> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final countText = '1–${widget.items.length} of ${widget.totalResults}';
+    final countText = context.l10n.resultRange(
+      widget.items.length,
+      widget.totalResults,
+    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -255,4 +255,278 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get languageDutch => 'Nederlands';
+
+  @override
+  String get actionSave => 'Enregistrer';
+
+  @override
+  String get actionRetry => 'Réessayer';
+
+  @override
+  String get actionClose => 'Fermer';
+
+  @override
+  String get searchSaveTooltip => 'Enregistrer la recherche';
+
+  @override
+  String get searchNameHint => 'Nom de la recherche';
+
+  @override
+  String searchSavedSnack(String name) {
+    return 'Recherche « $name » enregistrée';
+  }
+
+  @override
+  String get savedSearchesTooltip => 'Recherches enregistrées';
+
+  @override
+  String get searchErrorNoToken =>
+      'Connectez un jeton Discogs dans Réglages pour rechercher.';
+
+  @override
+  String get searchErrorInvalidToken =>
+      'Votre jeton Discogs n\'est pas valide. Reconnectez-vous dans Réglages.';
+
+  @override
+  String get searchErrorRateLimited =>
+      'Trop de requêtes. Patientez un instant et réessayez.';
+
+  @override
+  String get searchErrorNetwork =>
+      'Pas de connexion Internet. Votre collection et votre liste d\'envies restent disponibles hors ligne.';
+
+  @override
+  String get searchErrorStorage =>
+      'Impossible de charger votre jeton enregistré. Réessayez.';
+
+  @override
+  String get searchErrorDiscogs => 'Impossible de joindre Discogs. Réessayez.';
+
+  @override
+  String retryInSeconds(int seconds) {
+    return 'Réessayer dans $seconds s';
+  }
+
+  @override
+  String get loadMoreFailed => 'Échec du chargement — touchez pour réessayer';
+
+  @override
+  String resultRange(int shown, int total) {
+    return '1–$shown sur $total';
+  }
+
+  @override
+  String get savedFiltersTooltip => 'Filtres enregistrés';
+
+  @override
+  String filtersActive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count filtres actifs',
+      one: '1 filtre actif',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get collectionLoadFailed =>
+      'Impossible de charger votre collection depuis l\'appareil.';
+
+  @override
+  String get wishlistLoadFailed =>
+      'Impossible de charger votre liste d\'envies depuis l\'appareil.';
+
+  @override
+  String get collectionRefreshFailed =>
+      'Impossible d\'actualiser votre collection. Veuillez réessayer.';
+
+  @override
+  String get wishlistRefreshFailed =>
+      'Impossible d\'actualiser votre liste d\'envies. Veuillez réessayer.';
+
+  @override
+  String get collectionShakeEmpty =>
+      'Votre collection est vide — ajoutez d\'abord des disques.';
+
+  @override
+  String get wishlistShakeEmpty =>
+      'Votre liste d\'envies est vide — ajoutez d\'abord des disques.';
+
+  @override
+  String get settingsDuplicates => 'Doublons possibles';
+
+  @override
+  String get settingsDuplicatesSubtitle =>
+      'Vérifiez les disques qui figurent peut-être deux fois dans vos listes';
+
+  @override
+  String get settingsSavedSearches => 'Recherches et filtres enregistrés';
+
+  @override
+  String get settingsSavedSearchesSubtitle =>
+      'Gérez vos recherches et filtres enregistrés';
+
+  @override
+  String get settingsClearCollectionConfirmTitle => 'Effacer la collection ?';
+
+  @override
+  String get settingsClearWishlistConfirmTitle =>
+      'Effacer la liste d\'envies ?';
+
+  @override
+  String settingsClearConfirmBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Cela supprime définitivement les $count éléments de cet appareil. Votre compte Discogs n\'est pas modifié.',
+      one:
+          'Cela supprime définitivement 1 élément de cet appareil. Votre compte Discogs n\'est pas modifié.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String settingsClearedCollection(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count éléments effacés de votre collection.',
+      one: '1 élément effacé de votre collection.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String settingsClearedWishlist(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count éléments effacés de votre liste d\'envies.',
+      one: '1 élément effacé de votre liste d\'envies.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get settingsClearCollectionFailed =>
+      'Impossible d\'effacer votre collection.';
+
+  @override
+  String get settingsClearWishlistFailed =>
+      'Impossible d\'effacer votre liste d\'envies.';
+
+  @override
+  String get shortcutsTitle => 'Raccourcis clavier';
+
+  @override
+  String get shortcutSwitchTab => 'Changer d\'onglet';
+
+  @override
+  String get shortcutBack => 'Retour';
+
+  @override
+  String get shortcutBackKeys => '⌘[ ou Échap';
+
+  @override
+  String get shortcutReturnKey => 'Entrée';
+
+  @override
+  String get shortcutOpen => 'Ouvrir l\'élément sélectionné';
+
+  @override
+  String get shortcutShowList => 'Afficher les raccourcis clavier';
+
+  @override
+  String get noCoverImage => 'Pas de pochette';
+
+  @override
+  String get inYourCollection => 'Dans votre collection';
+
+  @override
+  String get onYourWishlist => 'Dans votre liste d\'envies';
+
+  @override
+  String get filterSaveTooltip => 'Enregistrer le filtre';
+
+  @override
+  String get filterNameHint => 'Nom du filtre';
+
+  @override
+  String filterSavedSnack(String name) {
+    return 'Filtre « $name » enregistré';
+  }
+
+  @override
+  String get filterCollectionTitle => 'Filtrer la collection';
+
+  @override
+  String get filterWishlistTitle => 'Filtrer la liste d\'envies';
+
+  @override
+  String get filterDecade => 'Décennie';
+
+  @override
+  String get filterFormat => 'Format';
+
+  @override
+  String get filterLabel => 'Label';
+
+  @override
+  String get filterGenre => 'Genre';
+
+  @override
+  String get filterStyle => 'Style';
+
+  @override
+  String get filterMediaCondition => 'État du disque';
+
+  @override
+  String get filterSleeveCondition => 'État de la pochette';
+
+  @override
+  String get filterTag => 'Tag';
+
+  @override
+  String get filterStorageLocation => 'Emplacement';
+
+  @override
+  String get filterSyncStatus => 'État de synchronisation';
+
+  @override
+  String get filterCoverImage => 'Pochette';
+
+  @override
+  String get filterHasCover => 'Avec pochette';
+
+  @override
+  String get filterNoCover => 'Sans pochette';
+
+  @override
+  String get filterTargetPrice => 'Prix cible';
+
+  @override
+  String get filterHasTargetPrice => 'Avec prix cible';
+
+  @override
+  String get filterNoTargetPrice => 'Sans prix cible';
+
+  @override
+  String get syncStatusLocalOnly => 'Uniquement sur cet appareil';
+
+  @override
+  String get syncStatusSynced => 'Synchronisé';
+
+  @override
+  String get syncStatusPending => 'En attente de synchronisation';
+
+  @override
+  String get syncStatusFailed => 'Échec de la synchronisation';
+
+  @override
+  String get syncStatusConflict => 'Conflit';
+
+  @override
+  String get syncStatusOffline => 'Hors ligne';
 }

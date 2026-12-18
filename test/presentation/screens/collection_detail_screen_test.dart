@@ -7,6 +7,8 @@ import 'package:cratewise/presentation/screens/collection_detail_screen.dart';
 import 'package:cratewise/shared/route_observer.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:cratewise/app/localization_delegates.dart';
+import 'package:cratewise/l10n/app_localizations.dart';
 
 // ---------------------------------------------------------------------------
 // Fakes
@@ -223,10 +225,18 @@ CollectionItem _makeItem({
   updatedAt: updatedAt ?? DateTime(2026, 3, 15),
 );
 
-Widget _wrap(Widget child) => MaterialApp(home: child);
+Widget _wrap(Widget child) => MaterialApp(
+  localizationsDelegates: appLocalizationsDelegates,
+  supportedLocales: AppLocalizations.supportedLocales,
+  home: child,
+);
 
-Widget _wrapWithObserver(Widget child) =>
-    MaterialApp(navigatorObservers: [appRouteObserver], home: child);
+Widget _wrapWithObserver(Widget child) => MaterialApp(
+  localizationsDelegates: appLocalizationsDelegates,
+  supportedLocales: AppLocalizations.supportedLocales,
+  navigatorObservers: [appRouteObserver],
+  home: child,
+);
 
 // ---------------------------------------------------------------------------
 // Tests
@@ -1610,6 +1620,9 @@ void main() {
       final repo = _FakeCollectionRepository(item: _makeItem());
       await tester.pumpWidget(
         MaterialApp(
+          localizationsDelegates: appLocalizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+
           home: Builder(
             builder: (context) => Scaffold(
               body: Center(
@@ -1672,6 +1685,9 @@ void main() {
       );
       await tester.pumpWidget(
         MaterialApp(
+          localizationsDelegates: appLocalizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+
           home: Builder(
             builder: (context) => Scaffold(
               body: Center(

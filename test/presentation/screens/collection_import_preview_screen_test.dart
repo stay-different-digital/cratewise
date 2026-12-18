@@ -12,6 +12,8 @@ import 'package:cratewise/presentation/screens/import_preview_screen.dart';
 import 'package:cratewise/shared/errors/app_error.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:cratewise/app/localization_delegates.dart';
+import 'package:cratewise/l10n/app_localizations.dart';
 
 // ---------------------------------------------------------------------------
 // Fake use case
@@ -153,6 +155,9 @@ Widget buildSubject(
   FetchCollectionImportPreviewUseCase useCase, {
   ExecuteCollectionImportUseCase? executeUseCase,
 }) => MaterialApp(
+  localizationsDelegates: appLocalizationsDelegates,
+  supportedLocales: AppLocalizations.supportedLocales,
+
   home: CollectionImportPreviewScreen(
     useCase: useCase,
     executeUseCase: executeUseCase,

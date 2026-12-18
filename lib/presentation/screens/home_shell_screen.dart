@@ -11,6 +11,8 @@ import '../../shared/import_notifier.dart';
 import '../../shared/tab_reselect_notifier.dart';
 import '../widgets/app_bottom_nav.dart';
 import '../widgets/app_nav_rail.dart';
+import '../../app/localization_delegates.dart';
+import '../../l10n/app_localizations.dart';
 
 const _kWideBreakpoint = 700.0;
 const _kSearchTab = 0;
@@ -18,13 +20,13 @@ const _kSettingsTab = 4;
 
 /// Shortcut list shown by ⌘/ (US-122). Flutter can't fill the iPadOS ⌘-hold
 /// overlay, so this dialog is how the shortcuts are discovered.
-const _kShortcutHelp = [
-  ('⌘F', 'Search'),
-  ('⌘1 – ⌘5', 'Switch tab'),
-  ('⌘,', 'Settings'),
-  ('⌘[ or Esc', 'Back'),
-  ('Return', 'Open the focused item'),
-  ('⌘/', 'Show keyboard shortcuts'),
+List<(String, String)> _shortcutHelp(AppLocalizations l10n) => [
+  ('⌘F', l10n.navSearch),
+  ('⌘1 – ⌘5', l10n.shortcutSwitchTab),
+  ('⌘,', l10n.navSettings),
+  (l10n.shortcutBackKeys, l10n.shortcutBack),
+  (l10n.shortcutReturnKey, l10n.shortcutOpen),
+  ('⌘/', l10n.shortcutShowList),
 ];
 
 class HomeShellScreen extends StatelessWidget {
@@ -120,18 +122,18 @@ class HomeShellScreen extends StatelessWidget {
     showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Keyboard shortcuts'),
+        title: Text(context.l10n.shortcutsTitle),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            for (final (keys, action) in _kShortcutHelp)
+            for (final (keys, action) in _shortcutHelp(context.l10n))
               ListTile(dense: true, title: Text(action), trailing: Text(keys)),
           ],
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Close'),
+            child: Text(context.l10n.actionClose),
           ),
         ],
       ),

@@ -17,6 +17,8 @@ import 'package:cratewise/domain/models/wishlist_item.dart';
 import 'package:cratewise/presentation/screens/failed_actions_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:cratewise/app/localization_delegates.dart';
+import 'package:cratewise/l10n/app_localizations.dart';
 
 // ---------------------------------------------------------------------------
 // Fakes
@@ -286,7 +288,11 @@ RetryAction _makeAction({
   );
 }
 
-Widget _wrap(Widget child) => MaterialApp(home: child);
+Widget _wrap(Widget child) => MaterialApp(
+  localizationsDelegates: appLocalizationsDelegates,
+  supportedLocales: AppLocalizations.supportedLocales,
+  home: child,
+);
 
 // ---------------------------------------------------------------------------
 // Tests
@@ -1048,7 +1054,11 @@ void main() {
   group('SettingsScreen — Failed Actions tile', () {
     testWidgets('settings screen shows Failed Actions tile', (tester) async {
       await tester.pumpWidget(
-        const MaterialApp(home: Scaffold(body: _SettingsScreenWithoutNav())),
+        const MaterialApp(
+          localizationsDelegates: appLocalizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(body: _SettingsScreenWithoutNav()),
+        ),
       );
 
       expect(find.text('Failed Actions'), findsOneWidget);

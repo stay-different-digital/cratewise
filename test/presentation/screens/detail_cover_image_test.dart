@@ -12,6 +12,8 @@ import 'package:cratewise/presentation/screens/collection_detail_screen.dart';
 import 'package:cratewise/presentation/screens/wishlist_detail_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:cratewise/app/localization_delegates.dart';
+import 'package:cratewise/l10n/app_localizations.dart';
 
 // ---------------------------------------------------------------------------
 // Fakes
@@ -121,7 +123,11 @@ WishlistItem _makeWishlistItem({String? coverUrl = _coverUrl}) => WishlistItem(
   updatedAt: DateTime(2026, 6, 1),
 );
 
-Widget _wrap(Widget child) => MaterialApp(home: child);
+Widget _wrap(Widget child) => MaterialApp(
+  localizationsDelegates: appLocalizationsDelegates,
+  supportedLocales: AppLocalizations.supportedLocales,
+  home: child,
+);
 
 /// A real 1×1 transparent PNG so Image.file can decode successfully.
 const _kTransparentPng = [

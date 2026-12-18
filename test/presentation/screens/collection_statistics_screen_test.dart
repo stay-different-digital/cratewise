@@ -6,6 +6,8 @@ import 'package:cratewise/domain/repositories/collection_repository.dart';
 import 'package:cratewise/presentation/screens/collection_statistics_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:cratewise/app/localization_delegates.dart';
+import 'package:cratewise/l10n/app_localizations.dart';
 
 // ---------------------------------------------------------------------------
 // Fakes
@@ -105,7 +107,11 @@ CachedReleaseMetadata _meta({
   syncStatus: SyncStatus.localOnly,
 );
 
-Widget _wrap(Widget child) => MaterialApp(home: child);
+Widget _wrap(Widget child) => MaterialApp(
+  localizationsDelegates: appLocalizationsDelegates,
+  supportedLocales: AppLocalizations.supportedLocales,
+  home: child,
+);
 
 Widget _screen({
   List<CollectionItem> items = const [],

@@ -35,7 +35,9 @@
   "collectionNoResultsTitle": "Aucun résultat pour « {query} »",
   "@collectionNoResultsTitle": {
     "placeholders": {
-      "query": { "type": "String" }
+      "query": {
+        "type": "String"
+      }
     }
   },
   "collectionNoResultsBody": "Essayez un artiste ou un titre différent.",
@@ -45,7 +47,9 @@
   "wishlistNoResultsTitle": "Aucun résultat pour « {query} »",
   "@wishlistNoResultsTitle": {
     "placeholders": {
-      "query": { "type": "String" }
+      "query": {
+        "type": "String"
+      }
     }
   },
   "wishlistNoResultsBody": "Essayez un artiste ou un titre différent.",
@@ -81,5 +85,77 @@
   "languageGerman": "Deutsch",
   "languageFrench": "Français",
   "languageSpanish": "Español",
-  "languageDutch": "Nederlands"
+  "languageDutch": "Nederlands",
+  "actionSave": "Enregistrer",
+  "actionRetry": "Réessayer",
+  "actionClose": "Fermer",
+  "searchSaveTooltip": "Enregistrer la recherche",
+  "searchNameHint": "Nom de la recherche",
+  "searchSavedSnack": "Recherche « {name} » enregistrée",
+  "savedSearchesTooltip": "Recherches enregistrées",
+  "searchErrorNoToken": "Connectez un jeton Discogs dans Réglages pour rechercher.",
+  "searchErrorInvalidToken": "Votre jeton Discogs n'est pas valide. Reconnectez-vous dans Réglages.",
+  "searchErrorRateLimited": "Trop de requêtes. Patientez un instant et réessayez.",
+  "searchErrorNetwork": "Pas de connexion Internet. Votre collection et votre liste d'envies restent disponibles hors ligne.",
+  "searchErrorStorage": "Impossible de charger votre jeton enregistré. Réessayez.",
+  "searchErrorDiscogs": "Impossible de joindre Discogs. Réessayez.",
+  "retryInSeconds": "Réessayer dans {seconds} s",
+  "loadMoreFailed": "Échec du chargement — touchez pour réessayer",
+  "resultRange": "1–{shown} sur {total}",
+  "savedFiltersTooltip": "Filtres enregistrés",
+  "filtersActive": "{count, plural, =1{1 filtre actif} other{{count} filtres actifs}}",
+  "collectionLoadFailed": "Impossible de charger votre collection depuis l'appareil.",
+  "wishlistLoadFailed": "Impossible de charger votre liste d'envies depuis l'appareil.",
+  "collectionRefreshFailed": "Impossible d'actualiser votre collection. Veuillez réessayer.",
+  "wishlistRefreshFailed": "Impossible d'actualiser votre liste d'envies. Veuillez réessayer.",
+  "collectionShakeEmpty": "Votre collection est vide — ajoutez d'abord des disques.",
+  "wishlistShakeEmpty": "Votre liste d'envies est vide — ajoutez d'abord des disques.",
+  "settingsDuplicates": "Doublons possibles",
+  "settingsDuplicatesSubtitle": "Vérifiez les disques qui figurent peut-être deux fois dans vos listes",
+  "settingsSavedSearches": "Recherches et filtres enregistrés",
+  "settingsSavedSearchesSubtitle": "Gérez vos recherches et filtres enregistrés",
+  "settingsClearCollectionConfirmTitle": "Effacer la collection ?",
+  "settingsClearWishlistConfirmTitle": "Effacer la liste d'envies ?",
+  "settingsClearConfirmBody": "{count, plural, =1{Cela supprime définitivement 1 élément de cet appareil. Votre compte Discogs n'est pas modifié.} other{Cela supprime définitivement les {count} éléments de cet appareil. Votre compte Discogs n'est pas modifié.}}",
+  "settingsClearedCollection": "{count, plural, =1{1 élément effacé de votre collection.} other{{count} éléments effacés de votre collection.}}",
+  "settingsClearedWishlist": "{count, plural, =1{1 élément effacé de votre liste d'envies.} other{{count} éléments effacés de votre liste d'envies.}}",
+  "settingsClearCollectionFailed": "Impossible d'effacer votre collection.",
+  "settingsClearWishlistFailed": "Impossible d'effacer votre liste d'envies.",
+  "shortcutsTitle": "Raccourcis clavier",
+  "shortcutSwitchTab": "Changer d'onglet",
+  "shortcutBack": "Retour",
+  "shortcutBackKeys": "⌘[ ou Échap",
+  "shortcutReturnKey": "Entrée",
+  "shortcutOpen": "Ouvrir l'élément sélectionné",
+  "shortcutShowList": "Afficher les raccourcis clavier",
+  "noCoverImage": "Pas de pochette",
+  "inYourCollection": "Dans votre collection",
+  "onYourWishlist": "Dans votre liste d'envies",
+  "filterSaveTooltip": "Enregistrer le filtre",
+  "filterNameHint": "Nom du filtre",
+  "filterSavedSnack": "Filtre « {name} » enregistré",
+  "filterCollectionTitle": "Filtrer la collection",
+  "filterWishlistTitle": "Filtrer la liste d'envies",
+  "filterDecade": "Décennie",
+  "filterFormat": "Format",
+  "filterLabel": "Label",
+  "filterGenre": "Genre",
+  "filterStyle": "Style",
+  "filterMediaCondition": "État du disque",
+  "filterSleeveCondition": "État de la pochette",
+  "filterTag": "Tag",
+  "filterStorageLocation": "Emplacement",
+  "filterSyncStatus": "État de synchronisation",
+  "filterCoverImage": "Pochette",
+  "filterHasCover": "Avec pochette",
+  "filterNoCover": "Sans pochette",
+  "filterTargetPrice": "Prix cible",
+  "filterHasTargetPrice": "Avec prix cible",
+  "filterNoTargetPrice": "Sans prix cible",
+  "syncStatusLocalOnly": "Uniquement sur cet appareil",
+  "syncStatusSynced": "Synchronisé",
+  "syncStatusPending": "En attente de synchronisation",
+  "syncStatusFailed": "Échec de la synchronisation",
+  "syncStatusConflict": "Conflit",
+  "syncStatusOffline": "Hors ligne"
 }

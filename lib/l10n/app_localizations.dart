@@ -536,6 +536,438 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nederlands'**
   String get languageDutch;
+
+  /// No description provided for @actionSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get actionSave;
+
+  /// No description provided for @actionRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get actionRetry;
+
+  /// No description provided for @actionClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get actionClose;
+
+  /// No description provided for @searchSaveTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Save search'**
+  String get searchSaveTooltip;
+
+  /// No description provided for @searchNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search name'**
+  String get searchNameHint;
+
+  /// No description provided for @searchSavedSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Search \"{name}\" saved'**
+  String searchSavedSnack(String name);
+
+  /// No description provided for @savedSearchesTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved searches'**
+  String get savedSearchesTooltip;
+
+  /// No description provided for @searchErrorNoToken.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect a Discogs token in Settings to search.'**
+  String get searchErrorNoToken;
+
+  /// No description provided for @searchErrorInvalidToken.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Discogs token is not valid. Go to Settings to reconnect.'**
+  String get searchErrorInvalidToken;
+
+  /// No description provided for @searchErrorRateLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many requests. Wait a moment and try again.'**
+  String get searchErrorRateLimited;
+
+  /// No description provided for @searchErrorNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection. Your collection and wishlist are still available offline.'**
+  String get searchErrorNetwork;
+
+  /// No description provided for @searchErrorStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your saved token. Try again.'**
+  String get searchErrorStorage;
+
+  /// No description provided for @searchErrorDiscogs.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reach Discogs. Try again.'**
+  String get searchErrorDiscogs;
+
+  /// No description provided for @retryInSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry in {seconds} s'**
+  String retryInSeconds(int seconds);
+
+  /// No description provided for @loadMoreFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load more — tap to retry'**
+  String get loadMoreFailed;
+
+  /// No description provided for @resultRange.
+  ///
+  /// In en, this message translates to:
+  /// **'1–{shown} of {total}'**
+  String resultRange(int shown, int total);
+
+  /// No description provided for @savedFiltersTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved filters'**
+  String get savedFiltersTooltip;
+
+  /// No description provided for @filtersActive.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 filter active} other{{count} filters active}}'**
+  String filtersActive(int count);
+
+  /// No description provided for @collectionLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your collection from device storage.'**
+  String get collectionLoadFailed;
+
+  /// No description provided for @wishlistLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your wishlist from device storage.'**
+  String get wishlistLoadFailed;
+
+  /// No description provided for @collectionRefreshFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not refresh your collection. Please try again.'**
+  String get collectionRefreshFailed;
+
+  /// No description provided for @wishlistRefreshFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not refresh your wishlist. Please try again.'**
+  String get wishlistRefreshFailed;
+
+  /// No description provided for @collectionShakeEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your collection is empty — add some records first.'**
+  String get collectionShakeEmpty;
+
+  /// No description provided for @wishlistShakeEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your wishlist is empty — add some records first.'**
+  String get wishlistShakeEmpty;
+
+  /// No description provided for @settingsDuplicates.
+  ///
+  /// In en, this message translates to:
+  /// **'Possible duplicates'**
+  String get settingsDuplicates;
+
+  /// No description provided for @settingsDuplicatesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review records that may be in your lists twice'**
+  String get settingsDuplicatesSubtitle;
+
+  /// No description provided for @settingsSavedSearches.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved searches & filters'**
+  String get settingsSavedSearches;
+
+  /// No description provided for @settingsSavedSearchesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage your saved searches and filter sets'**
+  String get settingsSavedSearchesSubtitle;
+
+  /// No description provided for @settingsClearCollectionConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear collection?'**
+  String get settingsClearCollectionConfirmTitle;
+
+  /// No description provided for @settingsClearWishlistConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear wishlist?'**
+  String get settingsClearWishlistConfirmTitle;
+
+  /// No description provided for @settingsClearConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{This permanently removes 1 item from this device. Your Discogs account is not affected.} other{This permanently removes all {count} items from this device. Your Discogs account is not affected.}}'**
+  String settingsClearConfirmBody(int count);
+
+  /// No description provided for @settingsClearedCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Cleared 1 item from your collection.} other{Cleared {count} items from your collection.}}'**
+  String settingsClearedCollection(int count);
+
+  /// No description provided for @settingsClearedWishlist.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Cleared 1 item from your wishlist.} other{Cleared {count} items from your wishlist.}}'**
+  String settingsClearedWishlist(int count);
+
+  /// No description provided for @settingsClearCollectionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not clear your collection.'**
+  String get settingsClearCollectionFailed;
+
+  /// No description provided for @settingsClearWishlistFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not clear your wishlist.'**
+  String get settingsClearWishlistFailed;
+
+  /// No description provided for @shortcutsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keyboard shortcuts'**
+  String get shortcutsTitle;
+
+  /// No description provided for @shortcutSwitchTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch tab'**
+  String get shortcutSwitchTab;
+
+  /// No description provided for @shortcutBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get shortcutBack;
+
+  /// No description provided for @shortcutBackKeys.
+  ///
+  /// In en, this message translates to:
+  /// **'⌘[ or Esc'**
+  String get shortcutBackKeys;
+
+  /// No description provided for @shortcutReturnKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Return'**
+  String get shortcutReturnKey;
+
+  /// No description provided for @shortcutOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the focused item'**
+  String get shortcutOpen;
+
+  /// No description provided for @shortcutShowList.
+  ///
+  /// In en, this message translates to:
+  /// **'Show keyboard shortcuts'**
+  String get shortcutShowList;
+
+  /// No description provided for @noCoverImage.
+  ///
+  /// In en, this message translates to:
+  /// **'No cover image'**
+  String get noCoverImage;
+
+  /// No description provided for @inYourCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'In your collection'**
+  String get inYourCollection;
+
+  /// No description provided for @onYourWishlist.
+  ///
+  /// In en, this message translates to:
+  /// **'On your wishlist'**
+  String get onYourWishlist;
+
+  /// No description provided for @filterSaveTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Save filter'**
+  String get filterSaveTooltip;
+
+  /// No description provided for @filterNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter name'**
+  String get filterNameHint;
+
+  /// No description provided for @filterSavedSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter \"{name}\" saved'**
+  String filterSavedSnack(String name);
+
+  /// No description provided for @filterCollectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter collection'**
+  String get filterCollectionTitle;
+
+  /// No description provided for @filterWishlistTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter wishlist'**
+  String get filterWishlistTitle;
+
+  /// No description provided for @filterDecade.
+  ///
+  /// In en, this message translates to:
+  /// **'Decade'**
+  String get filterDecade;
+
+  /// No description provided for @filterFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Format'**
+  String get filterFormat;
+
+  /// No description provided for @filterLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Label'**
+  String get filterLabel;
+
+  /// No description provided for @filterGenre.
+  ///
+  /// In en, this message translates to:
+  /// **'Genre'**
+  String get filterGenre;
+
+  /// No description provided for @filterStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Style'**
+  String get filterStyle;
+
+  /// No description provided for @filterMediaCondition.
+  ///
+  /// In en, this message translates to:
+  /// **'Media condition'**
+  String get filterMediaCondition;
+
+  /// No description provided for @filterSleeveCondition.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleeve condition'**
+  String get filterSleeveCondition;
+
+  /// No description provided for @filterTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag'**
+  String get filterTag;
+
+  /// No description provided for @filterStorageLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage location'**
+  String get filterStorageLocation;
+
+  /// No description provided for @filterSyncStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync status'**
+  String get filterSyncStatus;
+
+  /// No description provided for @filterCoverImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover image'**
+  String get filterCoverImage;
+
+  /// No description provided for @filterHasCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Has cover'**
+  String get filterHasCover;
+
+  /// No description provided for @filterNoCover.
+  ///
+  /// In en, this message translates to:
+  /// **'No cover'**
+  String get filterNoCover;
+
+  /// No description provided for @filterTargetPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Target price'**
+  String get filterTargetPrice;
+
+  /// No description provided for @filterHasTargetPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Has target price'**
+  String get filterHasTargetPrice;
+
+  /// No description provided for @filterNoTargetPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'No target price'**
+  String get filterNoTargetPrice;
+
+  /// No description provided for @syncStatusLocalOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only on this device'**
+  String get syncStatusLocalOnly;
+
+  /// No description provided for @syncStatusSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Synced'**
+  String get syncStatusSynced;
+
+  /// No description provided for @syncStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting to sync'**
+  String get syncStatusPending;
+
+  /// No description provided for @syncStatusFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync failed'**
+  String get syncStatusFailed;
+
+  /// No description provided for @syncStatusConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'Conflict'**
+  String get syncStatusConflict;
+
+  /// No description provided for @syncStatusOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get syncStatusOffline;
 }
 
 class _AppLocalizationsDelegate

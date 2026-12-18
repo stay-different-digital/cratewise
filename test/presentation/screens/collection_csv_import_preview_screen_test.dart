@@ -13,6 +13,8 @@ import 'package:cratewise/infrastructure/csv/csv_file_picker_service.dart';
 import 'package:cratewise/presentation/screens/csv_import_preview_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:cratewise/app/localization_delegates.dart';
+import 'package:cratewise/l10n/app_localizations.dart';
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -35,6 +37,9 @@ Widget _buildSubject({
   BuildCollectionCsvImportPreviewUseCase? useCase,
   ExecuteCollectionCsvImportUseCase? executeUseCase,
 }) => MaterialApp(
+  localizationsDelegates: appLocalizationsDelegates,
+  supportedLocales: AppLocalizations.supportedLocales,
+
   home: CollectionCsvImportPreviewScreen(
     onPickFile: picker,
     previewUseCase: useCase,

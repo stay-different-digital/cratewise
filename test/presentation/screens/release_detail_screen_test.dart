@@ -21,6 +21,8 @@ import 'package:cratewise/presentation/screens/release_detail_screen.dart';
 import 'package:cratewise/shared/errors/app_error.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:cratewise/app/localization_delegates.dart';
+import 'package:cratewise/l10n/app_localizations.dart';
 
 // ---------------------------------------------------------------------------
 // Fakes
@@ -413,7 +415,11 @@ class _FakeThumbnailRepository implements ThumbnailRepository {
   Future<void> removeAll() async {}
 }
 
-Widget _wrap(Widget child) => MaterialApp(home: child);
+Widget _wrap(Widget child) => MaterialApp(
+  localizationsDelegates: appLocalizationsDelegates,
+  supportedLocales: AppLocalizations.supportedLocales,
+  home: child,
+);
 
 // ---------------------------------------------------------------------------
 // Tests
@@ -833,6 +839,9 @@ void main() {
       ) async {
         await tester.pumpWidget(
           MaterialApp(
+            localizationsDelegates: appLocalizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+
             home: Scaffold(
               body: Builder(
                 builder: (context) => ElevatedButton(
@@ -861,6 +870,9 @@ void main() {
       testWidgets('back button returns to previous screen', (tester) async {
         await tester.pumpWidget(
           MaterialApp(
+            localizationsDelegates: appLocalizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+
             home: Scaffold(
               body: Builder(
                 builder: (context) => ElevatedButton(

@@ -24,6 +24,7 @@ import '../../shared/route_observer.dart';
 import '../../shared/tab_reselect_notifier.dart';
 import '../widgets/collection_filter_sheet.dart';
 import '../widgets/collection_item_card.dart';
+import '../../app/localization_delegates.dart';
 
 // ---------------------------------------------------------------------------
 // State machine
@@ -175,11 +176,7 @@ class _CollectionScreenState extends State<CollectionScreen> with RouteAware {
       if (!mounted) return;
       if (_state is _Loaded) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text(
-              'Could not refresh your collection. Please try again.',
-            ),
-          ),
+          SnackBar(content: Text(context.l10n.collectionRefreshFailed)),
         );
       } else {
         setState(() => _state = const _CollectionError());
@@ -222,9 +219,7 @@ class _CollectionScreenState extends State<CollectionScreen> with RouteAware {
     final state = _state;
     if (state is! _Loaded || state.items.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Je collectie is leeg — voeg eerst platen toe.'),
-        ),
+        SnackBar(content: Text(context.l10n.collectionShakeEmpty)),
       );
       return;
     }
@@ -269,7 +264,7 @@ class _CollectionScreenState extends State<CollectionScreen> with RouteAware {
                     suffixIcon: hasQuery
                         ? IconButton(
                             icon: const Icon(Icons.clear),
-                            tooltip: 'Clear search',
+                            tooltip: context.l10n.searchClearTooltip,
                             onPressed: () {
                               _debounce?.cancel();
                               _searchController.clear();
@@ -297,13 +292,13 @@ class _CollectionScreenState extends State<CollectionScreen> with RouteAware {
                   label: Text('$_activeCount'),
                   child: const Icon(Icons.filter_list_outlined),
                 ),
-                tooltip: 'Filter',
+                tooltip: context.l10n.filterButtonTooltip,
                 onPressed: _openFilterSheet,
               ),
               IconButton(
                 key: const Key('collection-saved-searches-button'),
                 icon: const Icon(Icons.bookmark_outline),
-                tooltip: 'Saved filters',
+                tooltip: context.l10n.savedFiltersTooltip,
                 onPressed: _openSavedSearches,
               ),
             ],
@@ -487,7 +482,7 @@ class _ActiveFilterBar extends StatelessWidget {
           const SizedBox(width: 8),
           Expanded(
             child: Text(
-              '$count filter${count == 1 ? '' : 's'} active',
+              context.l10n.filtersActive(count),
               style: theme.textTheme.labelMedium?.copyWith(
                 color: theme.colorScheme.secondary,
               ),
@@ -501,7 +496,7 @@ class _ActiveFilterBar extends StatelessWidget {
               minimumSize: Size.zero,
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             ),
-            child: const Text('Clear'),
+            child: Text(context.l10n.actionClear),
           ),
         ],
       ),
@@ -571,14 +566,17 @@ class _CollectionErrorState extends StatelessWidget {
             Icon(Icons.error_outline, size: 56, color: theme.colorScheme.error),
             const SizedBox(height: 16),
             Text(
-              'Could not load your collection from device storage.',
+              context.l10n.collectionLoadFailed,
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
             const SizedBox(height: 16),
-            FilledButton.tonal(onPressed: onRetry, child: const Text('Retry')),
+            FilledButton.tonal(
+              onPressed: onRetry,
+              child: Text(context.l10n.actionRetry),
+            ),
           ],
         ),
       ),

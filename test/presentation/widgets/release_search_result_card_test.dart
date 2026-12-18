@@ -2,6 +2,8 @@ import 'package:cratewise/domain/models/release_search_result.dart';
 import 'package:cratewise/presentation/widgets/release_search_result_card.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:cratewise/app/localization_delegates.dart';
+import 'package:cratewise/l10n/app_localizations.dart';
 
 const _kindOfBlue = ReleaseSearchResult(
   id: 249504,
@@ -25,6 +27,9 @@ const _noYearNoCountry = ReleaseSearchResult(
 
 Widget _wrap({bool inCollection = false, bool onWishlist = false}) {
   return MaterialApp(
+    localizationsDelegates: appLocalizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
+
     home: Scaffold(
       body: ReleaseSearchResultCard(
         result: _kindOfBlue,
@@ -47,6 +52,9 @@ void main() {
     testWidgets('omits year from meta row when year is null', (tester) async {
       await tester.pumpWidget(
         MaterialApp(
+          localizationsDelegates: appLocalizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+
           home: Scaffold(
             body: ReleaseSearchResultCard(result: _noYearNoCountry),
           ),
@@ -65,6 +73,9 @@ void main() {
     testWidgets('omits country row when country is empty', (tester) async {
       await tester.pumpWidget(
         MaterialApp(
+          localizationsDelegates: appLocalizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+
           home: Scaffold(
             body: ReleaseSearchResultCard(result: _noYearNoCountry),
           ),

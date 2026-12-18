@@ -22,6 +22,7 @@ import '../widgets/about_section_tile.dart';
 import '../widgets/discogs_token_section.dart';
 import '../widgets/send_feedback_tile.dart';
 import '../widgets/version_footer.dart';
+import '../../app/localization_delegates.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({
@@ -88,10 +89,8 @@ class SettingsScreen extends StatelessWidget {
         ListTile(
           contentPadding: EdgeInsets.zero,
           leading: const Icon(Icons.content_copy_outlined),
-          title: const Text('Possible duplicates'),
-          subtitle: const Text(
-            'Review records that may be in your lists twice',
-          ),
+          title: Text(l10n.settingsDuplicates),
+          subtitle: Text(l10n.settingsDuplicatesSubtitle),
           trailing: const Icon(Icons.chevron_right),
           onTap: () => context.push(AppRoutes.duplicates),
         ),
@@ -99,8 +98,8 @@ class SettingsScreen extends StatelessWidget {
         ListTile(
           contentPadding: EdgeInsets.zero,
           leading: const Icon(Icons.bookmarks_outlined),
-          title: const Text('Saved searches & filters'),
-          subtitle: const Text('Manage your saved searches and filter sets'),
+          title: Text(l10n.settingsSavedSearches),
+          subtitle: Text(l10n.settingsSavedSearchesSubtitle),
           trailing: const Icon(Icons.chevron_right),
           onTap: () => context.push(AppRoutes.savedSearches),
         ),
@@ -268,16 +267,12 @@ class _LocalDataSectionState extends State<_LocalDataSection> {
     }
   }
 
-  Future<bool> _confirm({required String entity, required int count}) async {
+  Future<bool> _confirm({required String title, required int count}) async {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text('Clear $entity?'),
-        content: Text(
-          'This permanently removes all $count '
-          '${count == 1 ? 'item' : 'items'} from this device. '
-          'Your Discogs account is not affected.',
-        ),
+        title: Text(title),
+        content: Text(ctx.l10n.settingsClearConfirmBody(count)),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
@@ -299,11 +294,18 @@ class _LocalDataSectionState extends State<_LocalDataSection> {
   Future<void> _clearCollection() async {
     final count = _collectionCount ?? 0;
     if (count == 0) return;
-    if (!await _confirm(entity: 'collection', count: count)) return;
+    final l10n = context.l10n;
+    if (!await _confirm(
+      title: l10n.settingsClearCollectionConfirmTitle,
+      count: count,
+    )) {
+      return;
+    }
     await _clear(
       entityType: DeletionEntityType.collection,
       deleteItems: _collection.deleteAll,
-      successLabel: 'collection',
+      successMessage: l10n.settingsClearedCollection,
+      failureMessage: l10n.settingsClearCollectionFailed,
       onCleared: () => _collectionCount = 0,
     );
   }
@@ -311,11 +313,18 @@ class _LocalDataSectionState extends State<_LocalDataSection> {
   Future<void> _clearWishlist() async {
     final count = _wishlistCount ?? 0;
     if (count == 0) return;
-    if (!await _confirm(entity: 'wishlist', count: count)) return;
+    final l10n = context.l10n;
+    if (!await _confirm(
+      title: l10n.settingsClearWishlistConfirmTitle,
+      count: count,
+    )) {
+      return;
+    }
     await _clear(
       entityType: DeletionEntityType.wishlist,
       deleteItems: _wishlist.deleteAll,
-      successLabel: 'wishlist',
+      successMessage: l10n.settingsClearedWishlist,
+      failureMessage: l10n.settingsClearWishlistFailed,
       onCleared: () => _wishlistCount = 0,
     );
   }
@@ -323,7 +332,8 @@ class _LocalDataSectionState extends State<_LocalDataSection> {
   Future<void> _clear({
     required DeletionEntityType entityType,
     required Future<void> Function() deleteItems,
-    required String successLabel,
+    required String Function(int count) successMessage,
+    required String failureMessage,
     required VoidCallback onCleared,
   }) async {
     final messenger = ScaffoldMessenger.of(context);
@@ -341,20 +351,11 @@ class _LocalDataSectionState extends State<_LocalDataSection> {
         onCleared();
         _clearing = false;
       });
-      messenger.showSnackBar(
-        SnackBar(
-          content: Text(
-            'Cleared $count ${count == 1 ? 'item' : 'items'} '
-            'from your $successLabel.',
-          ),
-        ),
-      );
+      messenger.showSnackBar(SnackBar(content: Text(successMessage(count))));
     } catch (_) {
       if (!mounted) return;
       setState(() => _clearing = false);
-      messenger.showSnackBar(
-        SnackBar(content: Text('Could not clear your $successLabel.')),
-      );
+      messenger.showSnackBar(SnackBar(content: Text(failureMessage)));
     }
   }
 

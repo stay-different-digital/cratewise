@@ -253,4 +253,278 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get languageDutch => 'Nederlands';
+
+  @override
+  String get actionSave => 'Guardar';
+
+  @override
+  String get actionRetry => 'Reintentar';
+
+  @override
+  String get actionClose => 'Cerrar';
+
+  @override
+  String get searchSaveTooltip => 'Guardar búsqueda';
+
+  @override
+  String get searchNameHint => 'Nombre de la búsqueda';
+
+  @override
+  String searchSavedSnack(String name) {
+    return 'Búsqueda \"$name\" guardada';
+  }
+
+  @override
+  String get savedSearchesTooltip => 'Búsquedas guardadas';
+
+  @override
+  String get searchErrorNoToken =>
+      'Conecta un token de Discogs en Ajustes para buscar.';
+
+  @override
+  String get searchErrorInvalidToken =>
+      'Tu token de Discogs no es válido. Vuelve a conectarte en Ajustes.';
+
+  @override
+  String get searchErrorRateLimited =>
+      'Demasiadas solicitudes. Espera un momento e inténtalo de nuevo.';
+
+  @override
+  String get searchErrorNetwork =>
+      'Sin conexión a internet. Tu colección y tu lista de deseos siguen disponibles sin conexión.';
+
+  @override
+  String get searchErrorStorage =>
+      'No se pudo cargar tu token guardado. Inténtalo de nuevo.';
+
+  @override
+  String get searchErrorDiscogs =>
+      'No se pudo contactar con Discogs. Inténtalo de nuevo.';
+
+  @override
+  String retryInSeconds(int seconds) {
+    return 'Reintentar en $seconds s';
+  }
+
+  @override
+  String get loadMoreFailed =>
+      'No se pudieron cargar más: toca para reintentar';
+
+  @override
+  String resultRange(int shown, int total) {
+    return '1–$shown de $total';
+  }
+
+  @override
+  String get savedFiltersTooltip => 'Filtros guardados';
+
+  @override
+  String filtersActive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count filtros activos',
+      one: '1 filtro activo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get collectionLoadFailed =>
+      'No se pudo cargar tu colección desde el dispositivo.';
+
+  @override
+  String get wishlistLoadFailed =>
+      'No se pudo cargar tu lista de deseos desde el dispositivo.';
+
+  @override
+  String get collectionRefreshFailed =>
+      'No se pudo actualizar tu colección. Inténtalo de nuevo.';
+
+  @override
+  String get wishlistRefreshFailed =>
+      'No se pudo actualizar tu lista de deseos. Inténtalo de nuevo.';
+
+  @override
+  String get collectionShakeEmpty =>
+      'Tu colección está vacía: añade primero algunos discos.';
+
+  @override
+  String get wishlistShakeEmpty =>
+      'Tu lista de deseos está vacía: añade primero algunos discos.';
+
+  @override
+  String get settingsDuplicates => 'Posibles duplicados';
+
+  @override
+  String get settingsDuplicatesSubtitle =>
+      'Revisa los discos que quizá estén dos veces en tus listas';
+
+  @override
+  String get settingsSavedSearches => 'Búsquedas y filtros guardados';
+
+  @override
+  String get settingsSavedSearchesSubtitle =>
+      'Gestiona tus búsquedas y filtros guardados';
+
+  @override
+  String get settingsClearCollectionConfirmTitle => '¿Borrar la colección?';
+
+  @override
+  String get settingsClearWishlistConfirmTitle => '¿Borrar la lista de deseos?';
+
+  @override
+  String settingsClearConfirmBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Esto elimina los $count elementos de este dispositivo de forma permanente. Tu cuenta de Discogs no se ve afectada.',
+      one:
+          'Esto elimina 1 elemento de este dispositivo de forma permanente. Tu cuenta de Discogs no se ve afectada.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String settingsClearedCollection(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Se borraron $count elementos de tu colección.',
+      one: 'Se borró 1 elemento de tu colección.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String settingsClearedWishlist(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Se borraron $count elementos de tu lista de deseos.',
+      one: 'Se borró 1 elemento de tu lista de deseos.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get settingsClearCollectionFailed => 'No se pudo borrar tu colección.';
+
+  @override
+  String get settingsClearWishlistFailed =>
+      'No se pudo borrar tu lista de deseos.';
+
+  @override
+  String get shortcutsTitle => 'Atajos de teclado';
+
+  @override
+  String get shortcutSwitchTab => 'Cambiar de pestaña';
+
+  @override
+  String get shortcutBack => 'Atrás';
+
+  @override
+  String get shortcutBackKeys => '⌘[ o Esc';
+
+  @override
+  String get shortcutReturnKey => 'Intro';
+
+  @override
+  String get shortcutOpen => 'Abrir el elemento seleccionado';
+
+  @override
+  String get shortcutShowList => 'Mostrar atajos de teclado';
+
+  @override
+  String get noCoverImage => 'Sin portada';
+
+  @override
+  String get inYourCollection => 'En tu colección';
+
+  @override
+  String get onYourWishlist => 'En tu lista de deseos';
+
+  @override
+  String get filterSaveTooltip => 'Guardar filtro';
+
+  @override
+  String get filterNameHint => 'Nombre del filtro';
+
+  @override
+  String filterSavedSnack(String name) {
+    return 'Filtro \"$name\" guardado';
+  }
+
+  @override
+  String get filterCollectionTitle => 'Filtrar colección';
+
+  @override
+  String get filterWishlistTitle => 'Filtrar lista de deseos';
+
+  @override
+  String get filterDecade => 'Década';
+
+  @override
+  String get filterFormat => 'Formato';
+
+  @override
+  String get filterLabel => 'Sello';
+
+  @override
+  String get filterGenre => 'Género';
+
+  @override
+  String get filterStyle => 'Estilo';
+
+  @override
+  String get filterMediaCondition => 'Estado del disco';
+
+  @override
+  String get filterSleeveCondition => 'Estado de la funda';
+
+  @override
+  String get filterTag => 'Etiqueta';
+
+  @override
+  String get filterStorageLocation => 'Ubicación';
+
+  @override
+  String get filterSyncStatus => 'Estado de sincronización';
+
+  @override
+  String get filterCoverImage => 'Portada';
+
+  @override
+  String get filterHasCover => 'Con portada';
+
+  @override
+  String get filterNoCover => 'Sin portada';
+
+  @override
+  String get filterTargetPrice => 'Precio objetivo';
+
+  @override
+  String get filterHasTargetPrice => 'Con precio objetivo';
+
+  @override
+  String get filterNoTargetPrice => 'Sin precio objetivo';
+
+  @override
+  String get syncStatusLocalOnly => 'Solo en este dispositivo';
+
+  @override
+  String get syncStatusSynced => 'Sincronizado';
+
+  @override
+  String get syncStatusPending => 'Pendiente de sincronizar';
+
+  @override
+  String get syncStatusFailed => 'Error de sincronización';
+
+  @override
+  String get syncStatusConflict => 'Conflicto';
+
+  @override
+  String get syncStatusOffline => 'Sin conexión';
 }

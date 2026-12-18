@@ -15,6 +15,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:cratewise/app/localization_delegates.dart';
+import 'package:cratewise/l10n/app_localizations.dart';
 
 // ---------------------------------------------------------------------------
 // Preview use case fakes
@@ -239,6 +241,9 @@ Widget buildSubject({
   required BuildWishlistExportPreviewUseCase useCase,
   ExecuteWishlistExportUseCase? executeUseCase,
 }) => MaterialApp(
+  localizationsDelegates: appLocalizationsDelegates,
+  supportedLocales: AppLocalizations.supportedLocales,
+
   home: WishlistExportPreviewScreen(
     useCase: useCase,
     executeUseCase: executeUseCase,

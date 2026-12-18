@@ -11,6 +11,8 @@ import 'package:cratewise/domain/repositories/wishlist_repository.dart';
 import 'package:cratewise/presentation/screens/wishlist_detail_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:cratewise/app/localization_delegates.dart';
+import 'package:cratewise/l10n/app_localizations.dart';
 
 // ---------------------------------------------------------------------------
 // Fakes
@@ -262,7 +264,11 @@ WishlistItem _makeItem({
   updatedAt: updatedAt ?? DateTime(2026, 3, 20),
 );
 
-Widget _wrap(Widget child) => MaterialApp(home: child);
+Widget _wrap(Widget child) => MaterialApp(
+  localizationsDelegates: appLocalizationsDelegates,
+  supportedLocales: AppLocalizations.supportedLocales,
+  home: child,
+);
 
 // Pushes the detail screen on top of a home route so Navigator.pop() returns
 // to a real previous route (mirrors the existing remove-flow tests).
@@ -274,6 +280,9 @@ Future<void> _pumpPushedDetail(
 }) async {
   await tester.pumpWidget(
     MaterialApp(
+      localizationsDelegates: appLocalizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+
       home: Builder(
         builder: (context) => Scaffold(
           body: Center(
@@ -896,6 +905,9 @@ void main() {
       final repo = _FakeWishlistRepository(item: _makeItem());
       await tester.pumpWidget(
         MaterialApp(
+          localizationsDelegates: appLocalizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+
           home: Builder(
             builder: (context) => Scaffold(
               body: Center(

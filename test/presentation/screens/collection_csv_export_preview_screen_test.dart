@@ -13,6 +13,8 @@ import 'package:cratewise/infrastructure/csv/csv_file_writer.dart';
 import 'package:cratewise/presentation/screens/csv_export_preview_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:cratewise/app/localization_delegates.dart';
+import 'package:cratewise/l10n/app_localizations.dart';
 
 // ---------------------------------------------------------------------------
 // Fakes — preview use case
@@ -173,6 +175,9 @@ Widget _buildSubject({
   ExecuteCollectionCsvExportUseCase? executeUseCase,
   Future<void> Function(String)? onShareFile,
 }) => MaterialApp(
+  localizationsDelegates: appLocalizationsDelegates,
+  supportedLocales: AppLocalizations.supportedLocales,
+
   home: CollectionCsvExportPreviewScreen(
     previewUseCase: previewUseCase,
     executeUseCase: executeUseCase,

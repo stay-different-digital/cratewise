@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../application/services/thumbnail_cache_service.dart';
 import '../../domain/models/wishlist_item.dart';
 import '../../domain/repositories/thumbnail_repository.dart';
+import '../../app/localization_delegates.dart';
 
 class WishlistItemCard extends StatelessWidget {
   const WishlistItemCard({
@@ -174,7 +175,7 @@ class _LocalCoverThumbnailState extends State<_LocalCoverThumbnail> {
       Future<String?>.value();
 
   Widget _placeholder() => Semantics(
-    label: 'No cover image',
+    label: context.l10n.noCoverImage,
     child: Container(
       width: 72,
       height: 72,

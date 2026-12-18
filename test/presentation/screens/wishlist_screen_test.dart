@@ -920,7 +920,7 @@ void main() {
 
       expect(find.byType(WishlistDetailScreen), findsNothing);
       expect(
-        find.text('Je verlanglijst is leeg — voeg eerst platen toe.'),
+        find.text('Your wishlist is empty — add some records first.'),
         findsOneWidget,
       );
     });
