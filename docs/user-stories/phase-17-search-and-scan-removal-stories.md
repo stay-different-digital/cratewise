@@ -516,3 +516,58 @@ Afgesplitst uit US-144. De import-use-cases bestaan en weten al dat een lokaal v
 - Tests: nieuw remote item → toegevoegd; bestaand item → ongewijzigd; tombstone → overgeslagen; onderbroken run → geen duplicaten bij herhaling; instelling uit → geen API-call.
 
 **Buiten scope:** wijzigingen aan bestaande items overnemen, conflictoplossing en remote verwijderingen. Dat is US-119.
+
+---
+
+### US-182: Zoekterm gaat mee tussen Zoeken, Collectie en Verlanglijst
+
+**Status: 🆕 Open (2026-12-18)**
+
+**Priority: Medium · 3 SP**
+
+> Als verzamelaar die een plaat zoekt,
+> wil ik dat wat ik in de zoekbalk typ meegaat als ik naar Zoeken, Collectie of Verlanglijst wissel,
+> zodat ik niet drie keer dezelfde term hoef te typen om te zien of ik een plaat al heb, al wil, of op Discogs kan vinden.
+
+**Context:**
+Elk van de drie tabbladen heeft nu een eigen zoekveld met een eigen
+`TextEditingController` (`search_screen.dart`, `collection_screen.dart`,
+`wishlist_screen.dart`). Collectie en Verlanglijst filteren lokaal bij elke
+toetsaanslag (`onChanged`); Zoeken vraagt Discogs pas bij Enter
+(`onSubmitted`). Wie "Kraftwerk" in Collectie typt en naar Verlanglijst
+wisselt, ziet daar een leeg zoekveld.
+
+**Wat de gebruiker verwacht (validatiescenario's):**
+1. Typ "kraftwerk" in Collectie → tik op Verlanglijst: het zoekveld bevat
+   "kraftwerk" en de lijst is al gefilterd.
+2. Daarna naar Zoeken: het veld bevat "kraftwerk". De Discogs-zoekopdracht
+   start **niet** vanzelf; één tik op Enter/zoeken is genoeg (geen onnodige
+   API-calls, ADR-0011). Staan er al resultaten voor precies die term, dan
+   blijven die staan.
+3. Typ "autobahn" in Zoeken en druk Enter → tik op Collectie: het veld bevat
+   "autobahn" en de collectie is daarop gefilterd.
+4. Wis het veld (kruisje of leegmaken) op één tabblad → de andere twee zijn
+   bij terugkeer ook leeg en tonen de volledige lijst.
+5. Opnieuw tikken op het actieve Zoeken-tabblad (US-139) wist de term, en
+   dus ook op Collectie en Verlanglijst.
+6. Filters en sortering (US-161 e.v.) blijven per scherm; alleen de tekst
+   gaat mee.
+7. ⌘F (US-122) zet de cursor in het zoekveld van het actieve tabblad met de
+   gedeelde term erin.
+8. Na het herstarten van de app is het veld leeg (de term wordt niet
+   bewaard).
+
+**Acceptance criteria:**
+- Eén gedeelde zoekterm voor de drie tabbladen; elk zoekveld toont die term
+  zodra het tabblad zichtbaar wordt.
+- Collectie en Verlanglijst filteren direct op de gedeelde term; Zoeken vult
+  alleen het veld en roept Discogs niet automatisch aan.
+- Wissen op één plek wist overal.
+- Opgeslagen zoekopdrachten, filters en sortering werken als voorheen.
+- Widget-tests voor scenario 1, 2 (geen API-call bij wisselen), 3 en 4.
+
+**Buiten scope:** de term bewaren tussen app-sessies; zoekgeschiedenis;
+detailschermen.
+
+**Open vraag voor Fred:** moet Zoeken bij wisselen tóch automatisch op
+Discogs zoeken (scenario 2)? Voorstel: nee.
