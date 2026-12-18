@@ -10,6 +10,7 @@ import 'package:cratewise/presentation/screens/collection_screen.dart';
 import 'package:cratewise/presentation/widgets/collection_item_card.dart';
 import 'package:cratewise/l10n/app_localizations.dart';
 import 'package:cratewise/shared/route_observer.dart';
+import 'package:cratewise/shared/tab_reselect_notifier.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -720,6 +721,64 @@ void main() {
   });
 
   group('CollectionScreen — search filter', () {
+    testWidgets('shows and filters on a term typed on another tab (US-182)', (
+      tester,
+    ) async {
+      final repo = _FakeCollectionRepository(
+        items: [
+          _makeItem(id: 'a', artist: 'Miles Davis', title: 'Kind of Blue'),
+          _makeItem(id: 'b', artist: 'John Coltrane', title: 'A Love Supreme'),
+        ],
+      );
+      await tester.pumpWidget(_wrap(CollectionScreen(repository: repo)));
+      await tester.pumpAndSettle();
+
+      sharedSearchTerm.value = 'miles';
+      await tester.pump();
+
+      expect(find.widgetWithText(TextField, 'miles'), findsOneWidget);
+      expect(find.text('Miles Davis'), findsOneWidget);
+      expect(find.text('John Coltrane'), findsNothing);
+
+      // Cleared on another tab → full list again.
+      sharedSearchTerm.value = '';
+      await tester.pump();
+      expect(find.text('John Coltrane'), findsOneWidget);
+    });
+
+    testWidgets('typing and clearing updates the shared term (US-182)', (
+      tester,
+    ) async {
+      final repo = _FakeCollectionRepository(items: [_makeItem(id: 'a')]);
+      await tester.pumpWidget(_wrap(CollectionScreen(repository: repo)));
+      await tester.pumpAndSettle();
+
+      await tester.enterText(find.byType(TextField), 'kraftwerk');
+      expect(sharedSearchTerm.value, 'kraftwerk');
+
+      await tester.pump();
+      await tester.tap(find.byTooltip('Clear search'));
+      await tester.pump();
+      expect(sharedSearchTerm.value, '');
+    });
+
+    testWidgets('starts with the shared term already in the box (US-182)', (
+      tester,
+    ) async {
+      sharedSearchTerm.value = 'coltrane';
+      final repo = _FakeCollectionRepository(
+        items: [
+          _makeItem(id: 'a', artist: 'Miles Davis', title: 'Kind of Blue'),
+          _makeItem(id: 'b', artist: 'John Coltrane', title: 'A Love Supreme'),
+        ],
+      );
+      await tester.pumpWidget(_wrap(CollectionScreen(repository: repo)));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Miles Davis'), findsNothing);
+      expect(find.text('John Coltrane'), findsOneWidget);
+    });
+
     testWidgets('filters by artist when query matches', (tester) async {
       final repo = _FakeCollectionRepository(
         items: [

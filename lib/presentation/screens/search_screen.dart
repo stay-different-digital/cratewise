@@ -211,7 +211,10 @@ class _SearchScreenState extends State<SearchScreen> with RouteAware {
     _collectionRepository = widget.collectionRepository ?? repos?.collection;
     _wishlistRepository = widget.wishlistRepository ?? repos?.wishlist;
     _savedSearchRepository = widget.savedSearchRepository ?? repos?.savedSearch;
+    _controller.text = _listenedText = sharedSearchTerm.value;
     _controller.addListener(_onQueryChanged);
+    _controller.addListener(_publishSearchTerm);
+    sharedSearchTerm.addListener(_onSharedSearchTerm);
     searchTabReselectedNotifier.addListener(_onTabReselected);
     searchFocusRequestedNotifier.addListener(_focusNode.requestFocus);
     _loadMembership();
@@ -346,6 +349,19 @@ class _SearchScreenState extends State<SearchScreen> with RouteAware {
         _wishlistIds = const {};
       });
     }
+  }
+
+  void _publishSearchTerm() => sharedSearchTerm.value = _controller.text;
+
+  /// Another tab changed the shared term (US-182). Show it without asking
+  /// Discogs (ADR-0011); an empty term still resets the screen as usual.
+  void _onSharedSearchTerm() {
+    final term = sharedSearchTerm.value;
+    if (term == _controller.text) return;
+    _debounce?.cancel();
+    if (term.isNotEmpty) _listenedText = term; // skip the debounced search
+    _controller.text = term;
+    setState(() {});
   }
 
   void _onQueryChanged() {
@@ -528,6 +544,7 @@ class _SearchScreenState extends State<SearchScreen> with RouteAware {
     _debounce?.cancel();
     _shakeSub?.cancel();
     searchTabReselectedNotifier.removeListener(_onTabReselected);
+    sharedSearchTerm.removeListener(_onSharedSearchTerm);
     searchFocusRequestedNotifier.removeListener(_focusNode.requestFocus);
     _focusNode.dispose();
     _controller.dispose();

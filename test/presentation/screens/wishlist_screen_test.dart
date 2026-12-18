@@ -11,6 +11,7 @@ import 'package:cratewise/presentation/screens/wishlist_screen.dart';
 import 'package:cratewise/presentation/widgets/wishlist_item_card.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:cratewise/shared/tab_reselect_notifier.dart';
 import 'package:go_router/go_router.dart';
 import 'package:cratewise/app/localization_delegates.dart';
 
@@ -710,6 +711,23 @@ void main() {
       artist: 'John Coltrane',
       title: 'A Love Supreme',
     );
+
+    testWidgets('shows and filters on a term typed on another tab (US-182)', (
+      tester,
+    ) async {
+      final repo = _FakeWishlistRepository(items: [miles, coltrane]);
+      await tester.pumpWidget(_wrap(WishlistScreen(repository: repo)));
+      await tester.pumpAndSettle();
+
+      sharedSearchTerm.value = 'miles';
+      await tester.pump();
+      expect(find.widgetWithText(TextField, 'miles'), findsOneWidget);
+      expect(find.text('Miles Davis'), findsOneWidget);
+      expect(find.text('John Coltrane'), findsNothing);
+
+      await tester.enterText(find.byType(TextField), 'supreme');
+      expect(sharedSearchTerm.value, 'supreme');
+    });
 
     testWidgets('filters by artist when query matches', (tester) async {
       final repo = _FakeWishlistRepository(items: [miles, coltrane]);

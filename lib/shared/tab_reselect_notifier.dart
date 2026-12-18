@@ -8,3 +8,7 @@ final searchTabReselectedNotifier = ValueNotifier<int>(0);
 /// Incremented by the ⌘F / Ctrl+F keyboard shortcut (US-122). The search
 /// screen listens and moves keyboard focus to its search box.
 final searchFocusRequestedNotifier = ValueNotifier<int>(0);
+
+/// The search term shared by Search, Collection and Wishlist (US-182). Each
+/// screen mirrors it into its own search box; not persisted across launches.
+final sharedSearchTerm = ValueNotifier<String>('');

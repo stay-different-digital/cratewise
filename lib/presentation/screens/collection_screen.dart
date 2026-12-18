@@ -21,6 +21,7 @@ import '../../infrastructure/local_database/local_thumbnail_repository.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/import_notifier.dart';
 import '../../shared/route_observer.dart';
+import '../../shared/tab_reselect_notifier.dart';
 import '../widgets/collection_filter_sheet.dart';
 import '../widgets/collection_item_card.dart';
 
@@ -98,6 +99,9 @@ class _CollectionScreenState extends State<CollectionScreen> with RouteAware {
   @override
   void initState() {
     super.initState();
+    _searchController.text = _debouncedQuery = sharedSearchTerm.value;
+    _searchController.addListener(_publishSearchTerm);
+    sharedSearchTerm.addListener(_onSharedSearchTerm);
     _thumbnailRepository =
         widget.thumbnailRepository ?? LocalThumbnailRepository();
     _ownsThumbService = widget.thumbnailCacheService == null;
@@ -183,11 +187,23 @@ class _CollectionScreenState extends State<CollectionScreen> with RouteAware {
     }
   }
 
+  void _publishSearchTerm() => sharedSearchTerm.value = _searchController.text;
+
+  /// Another tab changed the shared term (US-182): show it and filter now.
+  void _onSharedSearchTerm() {
+    final term = sharedSearchTerm.value;
+    if (term == _searchController.text) return;
+    _debounce?.cancel();
+    _searchController.text = term;
+    setState(() => _debouncedQuery = term);
+  }
+
   @override
   void dispose() {
     appRouteObserver.unsubscribe(this);
     collectionImportNotifier.removeListener(_onImportNotification);
     _shakeSub?.cancel();
+    sharedSearchTerm.removeListener(_onSharedSearchTerm);
     _debounce?.cancel();
     _searchController.dispose();
     if (_ownsThumbService) _thumbnailCacheService.close();

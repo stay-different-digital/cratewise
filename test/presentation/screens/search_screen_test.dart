@@ -542,6 +542,31 @@ void main() {
   });
 
   group('SearchScreen search', () {
+    testWidgets('a term from another tab fills the box but does not search '
+        '(US-182)', (tester) async {
+      final service = _CountingSearchService(results: [_kindOfBlue]);
+      await tester.pumpWidget(_buildScreen(service));
+
+      sharedSearchTerm.value = 'kraftwerk';
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.widgetWithText(TextField, 'kraftwerk'), findsOneWidget);
+      expect(service.callCount, 0);
+
+      await tester.showKeyboard(find.byType(TextField));
+      await tester.testTextInput.receiveAction(TextInputAction.search);
+      await tester.pumpAndSettle();
+      expect(service.callCount, 1);
+    });
+
+    testWidgets('a search typed here becomes the shared term (US-182)', (
+      tester,
+    ) async {
+      final service = _FakeSearchService(results: [_kindOfBlue]);
+      await tester.pumpWidget(_buildScreen(service));
+      await submitSearch(tester, 'autobahn');
+      expect(sharedSearchTerm.value, 'autobahn');
+    });
+
     testWidgets('shows loading indicator while search is in progress', (
       tester,
     ) async {
