@@ -203,3 +203,60 @@ Gebruikersfeedback (2026-11-17): na het verwijderen van een saved search blijft 
 - Dezelfde fix voor alle snackbars met een actie in de app (ten minste `import_export_history_screen.dart`); een Undo-knop die niets doet wordt weggehaald of laten werken.
 - Tests: widget-test die faalt vóór de fix (balk blijft staan) en slaagt erna (balk weg na de duur); test dat Undo binnen de tijd herstelt; controle op de andere snackbar(s) met een actie.
 
+
+---
+
+### US-183: Prioriteit uit de verlanglijst verwijderen
+
+**Status: 🆕 Open (2026-12-18)**
+
+**Priority: Medium · 3 SP**
+
+> Als verzamelaar met een verlanglijst
+> wil ik geen prioriteit (Low/Medium/High) meer zien of hoeven kiezen,
+> zodat de verlanglijst eenvoudiger is; de prioriteit voegt voor mij niets toe.
+
+**Context:**
+Zelfde soort opruiming als US-165 (DJ-velden). `WishlistPriority` zit in het
+domeinmodel (`wishlist_item.dart`, ook in `toJson`/`fromJson`), de tabel
+(`app_database.dart`, kolom `priority`, schema 14), het filter
+(`wishlist_filter_set.dart`, `wishlist_filter_sheet.dart`), de kaart en het
+detailscherm, het duplicatenscherm, toevoegen
+(`add_to_wishlist_use_case.dart`), Discogs-import en -sync en CSV
+import/export (`wishlist_csv_mapper.dart`, `wishlist_csv_validator.dart`).
+Discogs kent geen prioriteit; er gaat dus niets verloren richting Discogs.
+
+**Wat de gebruiker verwacht (validatiescenario's):**
+1. Verlanglijst: op de kaarten staat geen prioriteit (geen label, kleur of
+   icoon).
+2. Detailscherm van een verlanglijst-item: geen prioriteitsveld, ook niet bij
+   bewerken.
+3. Een plaat aan de verlanglijst toevoegen (vanuit Zoeken of handmatig):
+   er wordt niet om een prioriteit gevraagd.
+4. Filterknop op Verlanglijst: geen sectie "Priority"; sorteren en de andere
+   filters werken als voorheen.
+5. Duplicatenscherm: geen regel "Priority: …".
+6. CSV-export van de verlanglijst heeft geen kolom `priority`.
+7. Een oud CSV-bestand **mét** kolom `priority` importeert nog steeds zonder
+   fout; de kolom wordt genegeerd.
+8. Na een update vanaf 1.6.x staat de bestaande verlanglijst er compleet in
+   (zelfde items, notities, conditie); alleen de prioriteit is weg.
+9. Nergens in de app (ook niet in Instellingen of statistieken) staat nog het
+   woord "Priority/Prioriteit".
+
+**Acceptance criteria:**
+- `WishlistPriority` en alle verwijzingen zijn uit `lib/` verwijderd.
+- Schema 15: migratie verwijdert de kolom `priority` zonder dataverlies van
+  andere kolommen; schema-dump v15 en migratietest 14→15 toegevoegd (zie
+  schemaregel in `STORY_CHECKLIST.md`).
+- `WishlistItem.fromJson` accepteert oude payloads met `priority` (bijv. nog
+  wachtende acties in de wachtrij) zonder te crashen.
+- Een opgeslagen filter met een prioriteitsselectie laadt zonder fout; de
+  prioriteit wordt genegeerd.
+- CSV-import accepteert bestanden met en zonder kolom `priority`.
+- Ongebruikte vertaalsleutels voor prioriteit uit de ARB-bestanden.
+- Tests: migratie 14→15, CSV-import met oude kolom, filter zonder
+  prioriteit, widget-test kaart/detail zonder prioriteit; bestaande tests
+  aangepast; `tool/ci_local.sh` groen.
+
+**Buiten scope:** een vervangende ordening (handmatig slepen, favorieten).
