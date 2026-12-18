@@ -208,7 +208,7 @@ Gebruikersfeedback (2026-11-17): na het verwijderen van een saved search blijft 
 
 ### US-183: Prioriteit uit de verlanglijst verwijderen
 
-**Status: In Progress**
+**Status: ✅ Resolved (2026-12-18)**
 
 **Priority: Medium · 3 SP**
 
