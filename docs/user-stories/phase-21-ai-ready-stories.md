@@ -124,7 +124,7 @@ commando's om hun werk te controleren.
 
 ### US-189: Backlog-overzicht en kort story-sjabloon
 
-**Status: Open**
+**Status: ✅ Resolved (2026-12-21)**
 
 **Priority: Low · 1 SP**
 
