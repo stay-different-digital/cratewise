@@ -70,7 +70,7 @@ commando's om hun werk te controleren.
 
 ### US-186: Oude agent-scaffolding opruimen
 
-**Status: Open**
+**Status: ✅ Resolved (2026-12-21)**
 
 **Priority: Medium · 1 SP**
 
