@@ -225,9 +225,10 @@ CollectionItem _makeItem({
   updatedAt: updatedAt ?? DateTime(2026, 3, 15),
 );
 
-Widget _wrap(Widget child) => MaterialApp(
+Widget _wrap(Widget child, {Locale? locale}) => MaterialApp(
   localizationsDelegates: appLocalizationsDelegates,
   supportedLocales: AppLocalizations.supportedLocales,
+  locale: locale,
   home: child,
 );
 
@@ -243,6 +244,22 @@ Widget _wrapWithObserver(Widget child) => MaterialApp(
 // ---------------------------------------------------------------------------
 
 void main() {
+  testWidgets('German fits a 320 px screen (US-181)', (tester) async {
+    tester.view.physicalSize = const Size(320, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final repo = _FakeCollectionRepository(item: _makeItem());
+    await tester.pumpWidget(
+      _wrap(
+        CollectionDetailScreen(itemId: 'test-1', repository: repo),
+        locale: const Locale('de'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -2000));
+    await tester.pumpAndSettle();
+  });
+
   group('CollectionDetailScreen — loading state', () {
     testWidgets('shows loading indicator initially', (tester) async {
       final repo = _FakeCollectionRepository(item: _makeItem());

@@ -27,11 +27,13 @@ void main() {
     WidgetTester tester,
     List<CollectionItem> items, {
     CollectionFilterSet current = const CollectionFilterSet(),
+    Locale? locale,
   }) async {
     await tester.pumpWidget(
       MaterialApp(
         localizationsDelegates: appLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
+        locale: locale,
         home: Scaffold(
           body: Builder(
             builder: (context) => Center(
@@ -74,6 +76,16 @@ void main() {
     await tester.pumpAndSettle();
     return (await result)!;
   }
+
+  testWidgets('German fits a 320 px screen (US-181)', (tester) async {
+    tester.view.physicalSize = const Size(320, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await openSheet(tester, [
+      _item(id: '1', format: 'Vinyl, LP, Album'),
+    ], locale: const Locale('de'));
+    await scrollSheetTo(tester, find.byKey(const Key('apply-filter-button')));
+  });
 
   testWidgets('Format shows one chip per type; Vinyl lands in the filter '
       '(US-143)', (tester) async {

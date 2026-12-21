@@ -61,7 +61,11 @@ const _remoteNew = SyncChange(
   remote: SyncFields(),
 );
 
-Future<AppDatabase> _pump(WidgetTester tester, FetchSyncPreviewResult r) async {
+Future<AppDatabase> _pump(
+  WidgetTester tester,
+  FetchSyncPreviewResult r, {
+  Locale? locale,
+}) async {
   final db = AppDatabase(NativeDatabase.memory());
   addTearDown(db.close);
   await tester.pumpWidget(
@@ -70,6 +74,7 @@ Future<AppDatabase> _pump(WidgetTester tester, FetchSyncPreviewResult r) async {
       child: MaterialApp(
         localizationsDelegates: appLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
+        locale: locale,
         home: SyncPreviewScreen(fetchUseCase: _Fetch(r)),
       ),
     ),
@@ -79,6 +84,23 @@ Future<AppDatabase> _pump(WidgetTester tester, FetchSyncPreviewResult r) async {
 }
 
 void main() {
+  testWidgets('German fits a 320 px screen (US-181)', (tester) async {
+    tester.view.physicalSize = const Size(320, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await _pump(
+      tester,
+      const SyncPreviewReady(
+        SyncPreview(
+          collection: [_conflict, _remoteNew],
+          wishlist: [_conflict, _remoteNew],
+        ),
+      ),
+      locale: const Locale('de'),
+    );
+    expect(find.text('Sammlung'), findsOneWidget);
+  });
+
   testWidgets('shows counts, both sides of a conflict and its choices', (
     tester,
   ) async {
