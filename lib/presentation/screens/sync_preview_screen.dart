@@ -6,6 +6,8 @@ import '../../application/use_cases/fetch_sync_preview_use_case.dart';
 import '../../domain/models/pending_discogs_deletion.dart';
 import '../../domain/models/sync_preview.dart';
 import '../../domain/models/sync_status.dart';
+import '../../app/localization_delegates.dart';
+import '../../l10n/app_localizations.dart';
 
 /// US-119: "Review sync changes". Shows what a two-way sync between the
 /// local lists and Discogs would do, and lets the user pick a direction for
@@ -85,11 +87,11 @@ class _SyncPreviewScreenState extends State<SyncPreviewScreen> {
     );
     if (!mounted) return;
     final message = switch (result) {
-      ApplySyncNoToken() => 'Link your Discogs account in Settings to sync.',
+      ApplySyncNoToken() => context.l10n.syncNoToken,
       ApplySyncDone(:final applied, :final failed, :final stoppedEarly) => [
-        'Synced $applied.',
-        if (failed > 0) '$failed failed.',
-        if (stoppedEarly) 'Stopped early; try again to finish.',
+        context.l10n.syncDone(applied),
+        if (failed > 0) context.l10n.syncFailedCount(failed),
+        if (stoppedEarly) context.l10n.syncStoppedEarly,
       ].join(' '),
     };
     ScaffoldMessenger.of(
@@ -138,7 +140,7 @@ class _SyncPreviewScreenState extends State<SyncPreviewScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Review sync changes')),
+      appBar: AppBar(title: Text(context.l10n.syncReviewTitle)),
       body: SafeArea(top: false, child: _body(context)),
       bottomNavigationBar: switch (_result) {
         SyncPreviewReady(:final preview) when !preview.isEmpty => SafeArea(
@@ -146,14 +148,14 @@ class _SyncPreviewScreenState extends State<SyncPreviewScreen> {
             padding: const EdgeInsets.all(16),
             child: switch (_progress) {
               (final i, final n) => Text(
-                'Syncing $i of $n…',
+                context.l10n.syncingXofY(i, n),
                 textAlign: TextAlign.center,
               ),
               null => FilledButton(
                 onPressed: _toApply(preview) == 0
                     ? null
                     : () => _apply(preview),
-                child: Text('Sync ${_toApply(preview)} changes'),
+                child: Text(context.l10n.syncNChanges(_toApply(preview))),
               ),
             },
           ),
@@ -166,24 +168,18 @@ class _SyncPreviewScreenState extends State<SyncPreviewScreen> {
   Widget _body(BuildContext context) {
     return switch (_result) {
       null => const Center(child: CircularProgressIndicator()),
-      SyncPreviewNoToken() => const _Message(
-        'Link your Discogs account in Settings to sync.',
-      ),
+      SyncPreviewNoToken() => _Message(context.l10n.syncNoToken),
       SyncPreviewOffline() => _OfflineBody(status: _local),
-      SyncPreviewRateLimited() => const _Message(
-        'Discogs is busy right now. Please try again in a few minutes.',
-      ),
-      SyncPreviewFailed() => const _Message(
-        'Could not load your Discogs lists. Please try again later.',
-      ),
-      SyncPreviewReady(:final preview) when preview.isEmpty => const _Message(
-        'Everything is in sync.',
+      SyncPreviewRateLimited() => _Message(context.l10n.syncRateLimited),
+      SyncPreviewFailed() => _Message(context.l10n.syncLoadFailed),
+      SyncPreviewReady(:final preview) when preview.isEmpty => _Message(
+        context.l10n.syncAllInSync,
       ),
       SyncPreviewReady(:final preview) => ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          ..._section(context, 'Collection', preview.collection),
-          ..._section(context, 'Wishlist', preview.wishlist),
+          ..._section(context, context.l10n.navCollection, preview.collection),
+          ..._section(context, context.l10n.navWishlist, preview.wishlist),
         ],
       ),
     };
@@ -204,7 +200,8 @@ class _SyncPreviewScreenState extends State<SyncPreviewScreen> {
       const SizedBox(height: 4),
       Text(
         [
-          for (final e in counts.entries) '${e.value} ${_kindLabel(e.key)}',
+          for (final e in counts.entries)
+            '${e.value} ${_kindLabel(context.l10n, e.key)}',
         ].join(' · '),
         style: Theme.of(context).textTheme.bodySmall,
       ),
@@ -220,35 +217,31 @@ class _SyncPreviewScreenState extends State<SyncPreviewScreen> {
   }
 }
 
-String _kindLabel(SyncChangeKind k) => switch (k) {
-  SyncChangeKind.localNew => 'new here',
-  SyncChangeKind.remoteNew => 'new on Discogs',
-  SyncChangeKind.localChanged => 'changed here',
-  SyncChangeKind.remoteChanged => 'changed on Discogs',
-  SyncChangeKind.pendingDeletion => 'awaiting removal on Discogs',
-  SyncChangeKind.duplicate => 'to link',
-  SyncChangeKind.conflict => 'conflicts',
-  SyncChangeKind.unsupported => 'not supported',
+String _kindLabel(AppLocalizations l10n, SyncChangeKind k) => switch (k) {
+  SyncChangeKind.localNew => l10n.syncKindLocalNew,
+  SyncChangeKind.remoteNew => l10n.syncKindRemoteNew,
+  SyncChangeKind.localChanged => l10n.syncKindLocalChanged,
+  SyncChangeKind.remoteChanged => l10n.syncKindRemoteChanged,
+  SyncChangeKind.pendingDeletion => l10n.syncKindPendingDeletion,
+  SyncChangeKind.duplicate => l10n.syncKindDuplicate,
+  SyncChangeKind.conflict => l10n.syncKindConflict,
+  SyncChangeKind.unsupported => l10n.syncKindUnsupported,
 };
 
-String _describe(SyncChange c) => switch (c.kind) {
-  SyncChangeKind.localNew => 'Only in Cratewise. Will be added to Discogs.',
-  SyncChangeKind.remoteNew => 'Only on Discogs. Will be added here.',
-  SyncChangeKind.localChanged => 'Changed here. Will be sent to Discogs.',
-  SyncChangeKind.remoteChanged => 'Changed on Discogs. Will be updated here.',
-  SyncChangeKind.pendingDeletion =>
-    'You deleted this here. Remove it from Discogs too?',
+String _describe(AppLocalizations l10n, SyncChange c) => switch (c.kind) {
+  SyncChangeKind.localNew => l10n.syncDescLocalNew,
+  SyncChangeKind.remoteNew => l10n.syncDescRemoteNew,
+  SyncChangeKind.localChanged => l10n.syncDescLocalChanged,
+  SyncChangeKind.remoteChanged => l10n.syncDescRemoteChanged,
+  SyncChangeKind.pendingDeletion => l10n.syncDescPendingDeletion,
   SyncChangeKind.duplicate =>
-    c.needsChoice
-        ? 'Also on Discogs, with different details. Which version is right?'
-        : 'Also on Discogs. Will be linked.',
+    c.needsChoice ? l10n.syncDescDuplicateChoice : l10n.syncDescDuplicate,
   SyncChangeKind.conflict => switch (c.reason) {
-    SyncConflictReason.bothChanged => 'Changed here and on Discogs.',
-    SyncConflictReason.removedOnDiscogs => 'No longer on Discogs.',
-    _ => 'Different here and on Discogs.',
+    SyncConflictReason.bothChanged => l10n.syncDescBothChanged,
+    SyncConflictReason.removedOnDiscogs => l10n.syncDescRemovedOnDiscogs,
+    _ => l10n.syncDescDifferent,
   },
-  SyncChangeKind.unsupported =>
-    'Discogs has a value Cratewise cannot store. Skipped.',
+  SyncChangeKind.unsupported => l10n.syncDescUnsupported,
 };
 
 class _ChangeTile extends StatelessWidget {
@@ -265,11 +258,16 @@ class _ChangeTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = change;
+    final l10n = context.l10n;
     final details = <String>[
-      _describe(c),
+      _describe(l10n, c),
       if (c.local != null && c.remote != null && c.local != c.remote) ...[
-        'Here: ${_fields(c.local!.media, c.local!.sleeve, c.local!.notes)}',
-        'Discogs: ${_fields(c.remote!.media, c.remote!.sleeve, c.remote!.notes)}',
+        l10n.syncHere(
+          _fields(l10n, c.local!.media, c.local!.sleeve, c.local!.notes),
+        ),
+        l10n.syncDiscogsSide(
+          _fields(l10n, c.remote!.media, c.remote!.sleeve, c.remote!.notes),
+        ),
       ],
     ];
     return Card(
@@ -293,18 +291,18 @@ class _ChangeTile extends StatelessWidget {
                     value: SyncChoice.keepLocal,
                     label: Text(
                       c.kind == SyncChangeKind.pendingDeletion
-                          ? 'Remove'
-                          : 'Keep mine',
+                          ? l10n.actionRemove
+                          : l10n.syncKeepMine,
                     ),
                   ),
                   if (c.kind != SyncChangeKind.pendingDeletion)
-                    const ButtonSegment(
+                    ButtonSegment(
                       value: SyncChoice.takeRemote,
-                      label: Text('Use Discogs'),
+                      label: Text(l10n.syncUseDiscogs),
                     ),
-                  const ButtonSegment(
+                  ButtonSegment(
                     value: SyncChoice.skip,
-                    label: Text('Skip'),
+                    label: Text(l10n.syncSkip),
                   ),
                 ],
                 selected: {choice},
@@ -317,13 +315,18 @@ class _ChangeTile extends StatelessWidget {
     );
   }
 
-  static String _fields(String media, String sleeve, String notes) {
+  static String _fields(
+    AppLocalizations l10n,
+    String media,
+    String sleeve,
+    String notes,
+  ) {
     final parts = [
-      if (media.isNotEmpty) 'media $media',
-      if (sleeve.isNotEmpty) 'sleeve $sleeve',
+      if (media.isNotEmpty) '${l10n.detailMedia} $media',
+      if (sleeve.isNotEmpty) '${l10n.detailSleeve} $sleeve',
       if (notes.isNotEmpty) '"$notes"',
     ];
-    return parts.isEmpty ? '(empty)' : parts.join(', ');
+    return parts.isEmpty ? l10n.syncEmpty : parts.join(', ');
   }
 }
 
@@ -338,20 +341,17 @@ class _OfflineBody extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        const Text(
-          "You're offline. Syncing with Discogs needs a connection; "
-          'nothing was changed.',
-        ),
+        Text(context.l10n.syncOffline),
         if (s != null) ...[
           const SizedBox(height: 16),
           Text(
-            'Last known local state',
+            context.l10n.syncLastKnown,
             style: Theme.of(context).textTheme.titleMedium,
           ),
           const SizedBox(height: 8),
-          Text('Collection items not yet on Discogs: ${s.unsentCollection}'),
-          Text('Wishlist items not yet on Discogs: ${s.unsentWishlist}'),
-          Text('Removals waiting for Discogs: ${s.removals}'),
+          Text(context.l10n.syncUnsentCollection(s.unsentCollection)),
+          Text(context.l10n.syncUnsentWishlist(s.unsentWishlist)),
+          Text(context.l10n.syncRemovalsWaiting(s.removals)),
         ],
       ],
     );

@@ -6,6 +6,8 @@ import '../../domain/models/import_export_status.dart';
 import '../../app/app_repositories.dart';
 import '../../domain/repositories/import_export_job_repository.dart';
 import '../../shared/utils/date_format_utils.dart';
+import '../../app/localization_delegates.dart';
+import '../../l10n/app_localizations.dart';
 
 // ---------------------------------------------------------------------------
 // State machine
@@ -128,11 +130,14 @@ class _ImportExportHistoryScreenState extends State<ImportExportHistoryScreen> {
     final result = await messenger
         .showSnackBar(
           SnackBar(
-            content: const Text('Entry deleted'),
+            content: Text(context.l10n.historyEntryDeleted),
             // Must expire by itself (US-167): the delete is only final once
             // this bar closes, which never happened while it persisted.
             persist: false,
-            action: SnackBarAction(label: 'Undo', onPressed: () {}),
+            action: SnackBarAction(
+              label: context.l10n.actionUndo,
+              onPressed: () {},
+            ),
           ),
         )
         .closed;
@@ -160,7 +165,7 @@ class _ImportExportHistoryScreenState extends State<ImportExportHistoryScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Import & Export History')),
+      appBar: AppBar(title: Text(context.l10n.historyTitle)),
       body: switch (_state) {
         _Loading() => const Center(child: CircularProgressIndicator()),
         _Loaded(:final jobs) when jobs.isEmpty => const _EmptyState(),
@@ -214,7 +219,7 @@ class _HistoryList extends StatelessWidget {
             return Padding(
               padding: const EdgeInsets.only(bottom: 12),
               child: Text(
-                'Showing ${jobs.length} of $total jobs',
+                context.l10n.historyShowing(jobs.length, total),
                 key: const Key('history-count'),
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
@@ -245,7 +250,7 @@ class _HistoryList extends StatelessWidget {
                   : FilledButton.tonal(
                       key: const Key('load-more-button'),
                       onPressed: onLoadMore,
-                      child: const Text('Load more'),
+                      child: Text(context.l10n.historyLoadMore),
                     ),
             ),
           );
@@ -283,16 +288,37 @@ class _JobCard extends StatelessWidget {
 
   final ImportExportJob job;
 
-  static String _statusLabel(ImportExportStatus status) => switch (status) {
-    ImportExportStatus.completed => 'Completed',
-    ImportExportStatus.completedWithErrors => 'Completed with errors',
-    ImportExportStatus.failed => 'Failed',
-    ImportExportStatus.running => 'Running',
-    ImportExportStatus.idle => 'Idle',
-    ImportExportStatus.validating => 'Validating',
-    ImportExportStatus.previewing => 'Previewing',
-    ImportExportStatus.cancelled => 'Cancelled',
+  static String _statusLabel(
+    AppLocalizations l10n,
+    ImportExportStatus status,
+  ) => switch (status) {
+    ImportExportStatus.completed => l10n.jobCompleted,
+    ImportExportStatus.completedWithErrors => l10n.jobCompletedWithErrors,
+    ImportExportStatus.failed => l10n.countFailed,
+    ImportExportStatus.running => l10n.jobRunning,
+    ImportExportStatus.idle => l10n.jobIdle,
+    ImportExportStatus.validating => l10n.jobValidating,
+    ImportExportStatus.previewing => l10n.jobPreviewing,
+    ImportExportStatus.cancelled => l10n.jobCancelled,
   };
+
+  static String _jobTypeLabel(AppLocalizations l10n, ImportExportJobType t) =>
+      switch (t) {
+        ImportExportJobType.importCollectionFromDiscogs =>
+          l10n.ieImportCollectionDiscogs,
+        ImportExportJobType.importWishlistFromDiscogs =>
+          l10n.ieImportWishlistDiscogs,
+        ImportExportJobType.exportCollectionToDiscogs =>
+          l10n.ieExportCollectionDiscogs,
+        ImportExportJobType.exportWishlistToDiscogs =>
+          l10n.ieExportWishlistDiscogs,
+        ImportExportJobType.csvCollectionExport => l10n.ieExportCollectionCsv,
+        ImportExportJobType.csvWishlistExport => l10n.ieExportWishlistCsv,
+        ImportExportJobType.csvCollectionImport => l10n.ieImportCollectionCsv,
+        ImportExportJobType.csvWishlistImport => l10n.ieImportWishlistCsv,
+        ImportExportJobType.autoSyncWithDiscogs => l10n.jobAutoSync,
+        ImportExportJobType.twoWaySyncWithDiscogs => l10n.jobTwoWaySync,
+      };
 
   static ({Color fg, Color bg}) _statusColors(
     ImportExportStatus status,
@@ -321,14 +347,17 @@ class _JobCard extends StatelessWidget {
     };
   }
 
-  static String _validLabel(ImportExportJobType jobType) => switch (jobType) {
-    ImportExportJobType.importCollectionFromDiscogs => 'Added',
-    ImportExportJobType.importWishlistFromDiscogs => 'Added',
-    ImportExportJobType.csvCollectionImport => 'Added',
-    ImportExportJobType.csvWishlistImport => 'Added',
-    ImportExportJobType.autoSyncWithDiscogs => 'Sent',
-    ImportExportJobType.twoWaySyncWithDiscogs => 'Synced',
-    _ => 'Exported',
+  static String _validLabel(
+    AppLocalizations l10n,
+    ImportExportJobType jobType,
+  ) => switch (jobType) {
+    ImportExportJobType.importCollectionFromDiscogs => l10n.detailAdded,
+    ImportExportJobType.importWishlistFromDiscogs => l10n.detailAdded,
+    ImportExportJobType.csvCollectionImport => l10n.detailAdded,
+    ImportExportJobType.csvWishlistImport => l10n.detailAdded,
+    ImportExportJobType.autoSyncWithDiscogs => l10n.jobSent,
+    ImportExportJobType.twoWaySyncWithDiscogs => l10n.syncStatusSynced,
+    _ => l10n.jobExported,
   };
 
   @override
@@ -352,7 +381,7 @@ class _JobCard extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    job.jobType.label,
+                    _jobTypeLabel(context.l10n, job.jobType),
                     style: theme.textTheme.titleSmall,
                   ),
                 ),
@@ -368,7 +397,7 @@ class _JobCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Text(
-                    _statusLabel(job.status),
+                    _statusLabel(context.l10n, job.status),
                     style: theme.textTheme.labelSmall?.copyWith(
                       color: colors.fg,
                     ),
@@ -377,17 +406,26 @@ class _JobCard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 8),
-            _InfoRow(label: 'Route', value: '${job.source} → ${job.target}'),
+            _InfoRow(
+              label: context.l10n.historyRoute,
+              value: '${job.source} → ${job.target}',
+            ),
             if (hasCounts) ...[
               _InfoRow(
-                label: _validLabel(job.jobType),
+                label: _validLabel(context.l10n, job.jobType),
                 value: '${job.validItems ?? 0}',
               ),
-              _InfoRow(label: 'Skipped', value: '${job.skippedItems ?? 0}'),
-              _InfoRow(label: 'Failed', value: '${job.failedItems ?? 0}'),
+              _InfoRow(
+                label: context.l10n.countSkipped,
+                value: '${job.skippedItems ?? 0}',
+              ),
+              _InfoRow(
+                label: context.l10n.countFailed,
+                value: '${job.failedItems ?? 0}',
+              ),
             ],
             _InfoRow(
-              label: 'Started',
+              label: context.l10n.historyStarted,
               value: formatDateTime(job.createdAt, locale),
             ),
             if (job.safeErrorMessage != null) ...[
@@ -460,10 +498,13 @@ class _EmptyState extends StatelessWidget {
                 color: theme.colorScheme.outlineVariant,
               ),
               const SizedBox(height: 16),
-              Text('No history yet', style: theme.textTheme.titleMedium),
+              Text(
+                context.l10n.historyEmpty,
+                style: theme.textTheme.titleMedium,
+              ),
               const SizedBox(height: 8),
               Text(
-                'Import and export jobs will appear here.',
+                context.l10n.historyEmptyBody,
                 textAlign: TextAlign.center,
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
@@ -504,7 +545,7 @@ class _ErrorState extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               Text(
-                'Could not load history from device storage.',
+                context.l10n.historyLoadFailed,
                 textAlign: TextAlign.center,
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
@@ -513,7 +554,7 @@ class _ErrorState extends StatelessWidget {
               const SizedBox(height: 16),
               FilledButton.tonal(
                 onPressed: onRetry,
-                child: const Text('Retry'),
+                child: Text(context.l10n.actionRetry),
               ),
             ],
           ),

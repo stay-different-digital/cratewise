@@ -613,5 +613,306 @@
         "type": "int"
       }
     }
-  }
+  },
+  "csvExportCollectionEmpty": "Your collection is empty. Add items before exporting.",
+  "csvExportWishlistEmpty": "Your wishlist is empty. Add items before exporting.",
+  "exportFailed": "Export failed",
+  "csvSampleRows": "{count, plural, =1{Sample data (first row)} other{Sample data (first {count} rows)}}",
+  "@csvSampleRows": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "exportRows": "{count, plural, =1{Export 1 row} other{Export {count} rows}}",
+  "@exportRows": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rowsExported": "{count, plural, =1{1 row exported} other{{count} rows exported}}",
+  "@rowsExported": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "csvFileGone": "File no longer available. Please export again.",
+  "csvRowsToExport": "Rows to export",
+  "csvColumns": "Columns",
+  "csvNoData": "No data to preview",
+  "csvEmptyRow": "(empty row)",
+  "csvGenerating": "Generating CSV…",
+  "csvShareAgain": "Share Again",
+  "historyShowing": "Showing {shown} of {total} jobs",
+  "@historyShowing": {
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "historyEntryDeleted": "Entry deleted",
+  "actionUndo": "Undo",
+  "historyTitle": "Import & Export History",
+  "historyLoadMore": "Load more",
+  "historyRoute": "Route",
+  "historyStarted": "Started",
+  "historyEmpty": "No history yet",
+  "historyEmptyBody": "Import and export jobs will appear here.",
+  "historyLoadFailed": "Could not load history from device storage.",
+  "jobCompleted": "Completed",
+  "jobCompletedWithErrors": "Completed with errors",
+  "jobRunning": "Running",
+  "jobIdle": "Idle",
+  "jobValidating": "Validating",
+  "jobPreviewing": "Previewing",
+  "jobCancelled": "Cancelled",
+  "jobAutoSync": "Automatic sync with Discogs",
+  "jobTwoWaySync": "Two-way sync with Discogs",
+  "jobSent": "Sent",
+  "jobExported": "Exported",
+  "failedClearAllTitle": "Clear all failed actions?",
+  "failedClearAllBody": "All failed action entries will be permanently deleted. This cannot be undone.",
+  "retryingXofY": "Retrying {current} of {total}…",
+  "@retryingXofY": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "failedRetryAll": "Retry All",
+  "failedTypeRefresh": "Refresh release info",
+  "failedTypeCacheCover": "Cache cover image",
+  "failedTypeUpdateCollection": "Update collection item",
+  "failedTypeRemoveCollection": "Remove from collection",
+  "failedTypeAddWishlist": "Add to wishlist",
+  "failedTypeUpdateWishlist": "Update wishlist item",
+  "failedQueued": "Queued",
+  "failedAbandoned": "Abandoned",
+  "failedMsgRefreshed": "Release info updated.",
+  "failedMsgNoToken": "Connect your Discogs account to retry.",
+  "failedMsgRateLimited": "Rate limited — try again shortly.",
+  "failedMsgNetwork": "Network unavailable — try again later.",
+  "failedMsgRefreshFailed": "Refresh failed — try again later.",
+  "failedMsgCoverCached": "Cover image cached.",
+  "failedMsgNoCover": "No cover image available for this release.",
+  "failedMsgCoverFailed": "Failed to cache cover image — try again later.",
+  "failedMsgAddedCollection": "Item added to collection.",
+  "failedMsgAlreadyCollection": "Already in your collection.",
+  "failedMsgInvalid": "Retry failed — item data is invalid.",
+  "failedMsgCollectionSaveFailed": "Could not save to collection — try again later.",
+  "failedMsgAddedWishlist": "Item added to wishlist.",
+  "failedMsgAlreadyWishlist": "Already in your wishlist.",
+  "failedMsgWishlistSaveFailed": "Could not save to wishlist — try again later.",
+  "failedMsgNoRetry": "No retry available for this action type.",
+  "failedAttempts": "Attempts",
+  "failedLastTried": "Last tried",
+  "failedEmpty": "No failed actions",
+  "failedEmptyBody": "Everything is up to date.",
+  "failedLoadFailed": "Could not load failed actions from device storage.",
+  "pendingIntroCollection": "These records were removed locally and will be removed from your Discogs collection when you confirm.",
+  "pendingIntroWantlist": "These records were removed locally and will be removed from your Discogs wantlist when you confirm.",
+  "pendingIntroBoth": "These records were removed locally and will be removed from your Discogs collection and wantlist when you confirm.",
+  "pendingRemoveN": "Remove {count} from Discogs",
+  "@pendingRemoveN": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "removingItem": "Removing item {current} of {total}…",
+  "@removingItem": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "removingFromDiscogs": "Removing from Discogs…",
+  "removedFromDiscogsCount": "Removed from Discogs: {count}",
+  "@removedFromDiscogsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "couldNotRemoveCount": "Could not remove: {count}",
+  "@couldNotRemoveCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pendingEmptyBody": "Records you delete and choose to also remove from Discogs will appear here.",
+  "pendingTitle": "Removals to sync",
+  "pendingComplete": "Removals complete",
+  "pendingEmpty": "Nothing to remove",
+  "pendingNoToken": "Connect your Discogs account in Settings to sync removals.",
+  "pendingLoadFailed": "Could not load pending removals.",
+  "syncNoToken": "Link your Discogs account in Settings to sync.",
+  "syncDone": "Synced {count}.",
+  "@syncDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncFailedCount": "{count} failed.",
+  "@syncFailedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncStoppedEarly": "Stopped early; try again to finish.",
+  "syncingXofY": "Syncing {current} of {total}…",
+  "@syncingXofY": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "syncNChanges": "{count, plural, =1{Sync 1 change} other{Sync {count} changes}}",
+  "@syncNChanges": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncRateLimited": "Discogs is busy right now. Please try again in a few minutes.",
+  "syncLoadFailed": "Could not load your Discogs lists. Please try again later.",
+  "syncAllInSync": "Everything is in sync.",
+  "syncKindLocalNew": "new here",
+  "syncKindRemoteNew": "new on Discogs",
+  "syncKindLocalChanged": "changed here",
+  "syncKindRemoteChanged": "changed on Discogs",
+  "syncKindPendingDeletion": "awaiting removal on Discogs",
+  "syncKindDuplicate": "to link",
+  "syncKindConflict": "in conflict",
+  "syncKindUnsupported": "not supported",
+  "syncDescLocalNew": "Only in Cratewise. Will be added to Discogs.",
+  "syncDescRemoteNew": "Only on Discogs. Will be added here.",
+  "syncDescLocalChanged": "Changed here. Will be sent to Discogs.",
+  "syncDescRemoteChanged": "Changed on Discogs. Will be updated here.",
+  "syncDescPendingDeletion": "You deleted this here. Remove it from Discogs too?",
+  "syncDescDuplicateChoice": "Also on Discogs, with different details. Which version is right?",
+  "syncDescDuplicate": "Also on Discogs. Will be linked.",
+  "syncDescBothChanged": "Changed here and on Discogs.",
+  "syncDescRemovedOnDiscogs": "No longer on Discogs.",
+  "syncDescDifferent": "Different here and on Discogs.",
+  "syncDescUnsupported": "Discogs has a value Cratewise cannot store. Skipped.",
+  "syncHere": "Here: {details}",
+  "@syncHere": {
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "syncDiscogsSide": "Discogs: {details}",
+  "@syncDiscogsSide": {
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "syncKeepMine": "Keep mine",
+  "syncUseDiscogs": "Use Discogs",
+  "syncSkip": "Skip",
+  "syncEmpty": "(empty)",
+  "syncOffline": "You're offline. Syncing with Discogs needs a connection; nothing was changed.",
+  "syncLastKnown": "Last known local state",
+  "syncUnsentCollection": "Collection items not yet on Discogs: {count}",
+  "@syncUnsentCollection": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncUnsentWishlist": "Wishlist items not yet on Discogs: {count}",
+  "@syncUnsentWishlist": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncRemovalsWaiting": "Removals waiting for Discogs: {count}",
+  "@syncRemovalsWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dupRelease": "Release {id}",
+  "@dupRelease": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      }
+    }
+  },
+  "dupSameRelease": "Same Discogs release",
+  "dupSameArtistTitleYear": "Same artist, title and year",
+  "dupLoadFailed": "Could not check for duplicates.",
+  "dupNone": "No possible duplicates found.",
+  "dupSaveFailed": "Could not save. Please try again.",
+  "dupKeepMultiple": "Keep as multiple copies",
+  "savedDeleted": "\"{name}\" deleted",
+  "@savedDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "savedSubtitle": "{type} · last used {date}",
+  "@savedSubtitle": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "savedRename": "Rename",
+  "savedDelete": "Delete",
+  "savedNameHint": "Name",
+  "savedNoSearches": "No saved searches yet",
+  "savedNoFilters": "No saved filters yet",
+  "savedSearchesHint": "Tap the bookmark icon while searching to save a query.",
+  "savedFiltersHint": "Tap the bookmark icon in the filter sheet to save a filter.",
+  "savedTypeSearch": "Discogs search",
+  "savedTypeCollectionFilter": "Collection filter",
+  "savedTypeWishlistFilter": "Wishlist filter"
 }

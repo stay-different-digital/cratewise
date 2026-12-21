@@ -1226,7 +1226,7 @@ void main() {
       await tester.tap(find.byKey(const Key('failed-actions-overflow-menu')));
       await tester.pumpAndSettle();
 
-      expect(find.text('Clear All'), findsOneWidget);
+      expect(find.text('Clear all'), findsOneWidget);
     });
 
     testWidgets('tapping Clear All shows confirmation dialog', (tester) async {
@@ -1236,7 +1236,7 @@ void main() {
 
       await tester.tap(find.byKey(const Key('failed-actions-overflow-menu')));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Clear All'));
+      await tester.tap(find.text('Clear all'));
       await tester.pumpAndSettle();
 
       expect(find.byType(AlertDialog), findsOneWidget);
@@ -1251,7 +1251,7 @@ void main() {
 
       await tester.tap(find.byKey(const Key('failed-actions-overflow-menu')));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Clear All'));
+      await tester.tap(find.text('Clear all'));
       await tester.pumpAndSettle();
 
       final dialogText = tester
@@ -1276,7 +1276,7 @@ void main() {
 
       await tester.tap(find.byKey(const Key('failed-actions-overflow-menu')));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Clear All'));
+      await tester.tap(find.text('Clear all'));
       await tester.pumpAndSettle();
 
       await tester.tap(find.text('Cancel'));
@@ -1296,7 +1296,7 @@ void main() {
 
       await tester.tap(find.byKey(const Key('failed-actions-overflow-menu')));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Clear All'));
+      await tester.tap(find.text('Clear all'));
       await tester.pumpAndSettle();
 
       await tester.tap(find.byKey(const Key('clear-all-confirm-button')));

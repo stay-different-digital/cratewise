@@ -1185,4 +1185,520 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get csvExportCollectionEmpty =>
+      'Votre collection est vide. Ajoutez d\'abord des éléments.';
+
+  @override
+  String get csvExportWishlistEmpty =>
+      'Votre liste d\'envies est vide. Ajoutez d\'abord des éléments.';
+
+  @override
+  String get exportFailed => 'Échec de l\'export';
+
+  @override
+  String csvSampleRows(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Aperçu ($count premières lignes)',
+      one: 'Aperçu (première ligne)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String exportRows(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Exporter $count lignes',
+      one: 'Exporter 1 ligne',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rowsExported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lignes exportées',
+      one: '1 ligne exportée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csvFileGone =>
+      'Fichier indisponible. Veuillez exporter à nouveau.';
+
+  @override
+  String get csvRowsToExport => 'Lignes à exporter';
+
+  @override
+  String get csvColumns => 'Colonnes';
+
+  @override
+  String get csvNoData => 'Aucune donnée à afficher';
+
+  @override
+  String get csvEmptyRow => '(ligne vide)';
+
+  @override
+  String get csvGenerating => 'Génération du CSV…';
+
+  @override
+  String get csvShareAgain => 'Partager à nouveau';
+
+  @override
+  String historyShowing(int shown, int total) {
+    return '$shown tâches sur $total';
+  }
+
+  @override
+  String get historyEntryDeleted => 'Entrée supprimée';
+
+  @override
+  String get actionUndo => 'Annuler';
+
+  @override
+  String get historyTitle => 'Historique des imports et exports';
+
+  @override
+  String get historyLoadMore => 'Charger plus';
+
+  @override
+  String get historyRoute => 'Trajet';
+
+  @override
+  String get historyStarted => 'Démarré';
+
+  @override
+  String get historyEmpty => 'Aucun historique';
+
+  @override
+  String get historyEmptyBody => 'Les imports et exports apparaîtront ici.';
+
+  @override
+  String get historyLoadFailed =>
+      'Impossible de charger l\'historique depuis l\'appareil.';
+
+  @override
+  String get jobCompleted => 'Terminé';
+
+  @override
+  String get jobCompletedWithErrors => 'Terminé avec des erreurs';
+
+  @override
+  String get jobRunning => 'En cours';
+
+  @override
+  String get jobIdle => 'Inactif';
+
+  @override
+  String get jobValidating => 'Validation';
+
+  @override
+  String get jobPreviewing => 'Aperçu';
+
+  @override
+  String get jobCancelled => 'Annulé';
+
+  @override
+  String get jobAutoSync => 'Synchronisation automatique avec Discogs';
+
+  @override
+  String get jobTwoWaySync => 'Synchronisation bidirectionnelle avec Discogs';
+
+  @override
+  String get jobSent => 'Envoyés';
+
+  @override
+  String get jobExported => 'Exportés';
+
+  @override
+  String get failedClearAllTitle => 'Effacer toutes les actions échouées ?';
+
+  @override
+  String get failedClearAllBody =>
+      'Toutes les actions échouées seront supprimées définitivement. Cette action est irréversible.';
+
+  @override
+  String retryingXofY(int current, int total) {
+    return 'Nouvelle tentative $current sur $total…';
+  }
+
+  @override
+  String get failedRetryAll => 'Tout réessayer';
+
+  @override
+  String get failedTypeRefresh => 'Actualiser les infos de la sortie';
+
+  @override
+  String get failedTypeCacheCover => 'Mettre la pochette en cache';
+
+  @override
+  String get failedTypeUpdateCollection =>
+      'Mettre à jour l\'élément de collection';
+
+  @override
+  String get failedTypeRemoveCollection => 'Retirer de la collection';
+
+  @override
+  String get failedTypeAddWishlist => 'Ajouter à la liste d\'envies';
+
+  @override
+  String get failedTypeUpdateWishlist =>
+      'Mettre à jour l\'élément de la liste d\'envies';
+
+  @override
+  String get failedQueued => 'En file d\'attente';
+
+  @override
+  String get failedAbandoned => 'Abandonné';
+
+  @override
+  String get failedMsgRefreshed => 'Infos de la sortie mises à jour.';
+
+  @override
+  String get failedMsgNoToken =>
+      'Connectez votre compte Discogs pour réessayer.';
+
+  @override
+  String get failedMsgRateLimited => 'Trop de requêtes — réessayez bientôt.';
+
+  @override
+  String get failedMsgNetwork => 'Réseau indisponible — réessayez plus tard.';
+
+  @override
+  String get failedMsgRefreshFailed =>
+      'Échec de l\'actualisation — réessayez plus tard.';
+
+  @override
+  String get failedMsgCoverCached => 'Pochette mise en cache.';
+
+  @override
+  String get failedMsgNoCover =>
+      'Aucune pochette disponible pour cette sortie.';
+
+  @override
+  String get failedMsgCoverFailed =>
+      'Échec de la mise en cache de la pochette — réessayez plus tard.';
+
+  @override
+  String get failedMsgAddedCollection => 'Élément ajouté à la collection.';
+
+  @override
+  String get failedMsgAlreadyCollection => 'Déjà dans votre collection.';
+
+  @override
+  String get failedMsgInvalid =>
+      'Échec — les données de l\'élément sont invalides.';
+
+  @override
+  String get failedMsgCollectionSaveFailed =>
+      'Impossible d\'enregistrer dans la collection — réessayez plus tard.';
+
+  @override
+  String get failedMsgAddedWishlist => 'Élément ajouté à la liste d\'envies.';
+
+  @override
+  String get failedMsgAlreadyWishlist => 'Déjà dans votre liste d\'envies.';
+
+  @override
+  String get failedMsgWishlistSaveFailed =>
+      'Impossible d\'enregistrer dans la liste d\'envies — réessayez plus tard.';
+
+  @override
+  String get failedMsgNoRetry =>
+      'Aucune nouvelle tentative possible pour ce type d\'action.';
+
+  @override
+  String get failedAttempts => 'Tentatives';
+
+  @override
+  String get failedLastTried => 'Dernier essai';
+
+  @override
+  String get failedEmpty => 'Aucune action échouée';
+
+  @override
+  String get failedEmptyBody => 'Tout est à jour.';
+
+  @override
+  String get failedLoadFailed =>
+      'Impossible de charger les actions échouées depuis l\'appareil.';
+
+  @override
+  String get pendingIntroCollection =>
+      'Ces disques ont été supprimés localement et seront retirés de votre collection Discogs après confirmation.';
+
+  @override
+  String get pendingIntroWantlist =>
+      'Ces disques ont été supprimés localement et seront retirés de votre wantlist Discogs après confirmation.';
+
+  @override
+  String get pendingIntroBoth =>
+      'Ces disques ont été supprimés localement et seront retirés de votre collection et wantlist Discogs après confirmation.';
+
+  @override
+  String pendingRemoveN(int count) {
+    return 'Retirer $count de Discogs';
+  }
+
+  @override
+  String removingItem(int current, int total) {
+    return 'Suppression de l\'élément $current sur $total…';
+  }
+
+  @override
+  String get removingFromDiscogs => 'Suppression de Discogs…';
+
+  @override
+  String removedFromDiscogsCount(int count) {
+    return 'Retirés de Discogs : $count';
+  }
+
+  @override
+  String couldNotRemoveCount(int count) {
+    return 'Non retirés : $count';
+  }
+
+  @override
+  String get pendingEmptyBody =>
+      'Les disques que vous supprimez et choisissez de retirer aussi de Discogs apparaîtront ici.';
+
+  @override
+  String get pendingTitle => 'Suppressions à synchroniser';
+
+  @override
+  String get pendingComplete => 'Suppressions terminées';
+
+  @override
+  String get pendingEmpty => 'Rien à supprimer';
+
+  @override
+  String get pendingNoToken =>
+      'Connectez votre compte Discogs dans Réglages pour synchroniser les suppressions.';
+
+  @override
+  String get pendingLoadFailed =>
+      'Impossible de charger les suppressions en attente.';
+
+  @override
+  String get syncNoToken =>
+      'Liez votre compte Discogs dans Réglages pour synchroniser.';
+
+  @override
+  String syncDone(int count) {
+    return '$count synchronisé(s).';
+  }
+
+  @override
+  String syncFailedCount(int count) {
+    return '$count en échec.';
+  }
+
+  @override
+  String get syncStoppedEarly => 'Arrêt anticipé ; réessayez pour terminer.';
+
+  @override
+  String syncingXofY(int current, int total) {
+    return 'Synchronisation $current sur $total…';
+  }
+
+  @override
+  String syncNChanges(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Synchroniser $count changements',
+      one: 'Synchroniser 1 changement',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncRateLimited =>
+      'Discogs est occupé. Réessayez dans quelques minutes.';
+
+  @override
+  String get syncLoadFailed =>
+      'Impossible de charger vos listes Discogs. Réessayez plus tard.';
+
+  @override
+  String get syncAllInSync => 'Tout est synchronisé.';
+
+  @override
+  String get syncKindLocalNew => 'nouveaux ici';
+
+  @override
+  String get syncKindRemoteNew => 'nouveaux sur Discogs';
+
+  @override
+  String get syncKindLocalChanged => 'modifiés ici';
+
+  @override
+  String get syncKindRemoteChanged => 'modifiés sur Discogs';
+
+  @override
+  String get syncKindPendingDeletion => 'en attente de suppression sur Discogs';
+
+  @override
+  String get syncKindDuplicate => 'à lier';
+
+  @override
+  String get syncKindConflict => 'en conflit';
+
+  @override
+  String get syncKindUnsupported => 'non pris en charge';
+
+  @override
+  String get syncDescLocalNew =>
+      'Uniquement dans Cratewise. Sera ajouté à Discogs.';
+
+  @override
+  String get syncDescRemoteNew => 'Uniquement sur Discogs. Sera ajouté ici.';
+
+  @override
+  String get syncDescLocalChanged => 'Modifié ici. Sera envoyé à Discogs.';
+
+  @override
+  String get syncDescRemoteChanged =>
+      'Modifié sur Discogs. Sera mis à jour ici.';
+
+  @override
+  String get syncDescPendingDeletion =>
+      'Vous l\'avez supprimé ici. Le retirer aussi de Discogs ?';
+
+  @override
+  String get syncDescDuplicateChoice =>
+      'Aussi sur Discogs, avec d\'autres détails. Quelle version est la bonne ?';
+
+  @override
+  String get syncDescDuplicate => 'Aussi sur Discogs. Sera lié.';
+
+  @override
+  String get syncDescBothChanged => 'Modifié ici et sur Discogs.';
+
+  @override
+  String get syncDescRemovedOnDiscogs => 'N\'est plus sur Discogs.';
+
+  @override
+  String get syncDescDifferent => 'Différent ici et sur Discogs.';
+
+  @override
+  String get syncDescUnsupported =>
+      'Discogs a une valeur que Cratewise ne peut pas stocker. Ignoré.';
+
+  @override
+  String syncHere(String details) {
+    return 'Ici : $details';
+  }
+
+  @override
+  String syncDiscogsSide(String details) {
+    return 'Discogs : $details';
+  }
+
+  @override
+  String get syncKeepMine => 'Garder la mienne';
+
+  @override
+  String get syncUseDiscogs => 'Utiliser Discogs';
+
+  @override
+  String get syncSkip => 'Ignorer';
+
+  @override
+  String get syncEmpty => '(vide)';
+
+  @override
+  String get syncOffline =>
+      'Vous êtes hors ligne. La synchronisation avec Discogs nécessite une connexion ; rien n\'a été modifié.';
+
+  @override
+  String get syncLastKnown => 'Dernier état local connu';
+
+  @override
+  String syncUnsentCollection(int count) {
+    return 'Éléments de collection pas encore sur Discogs : $count';
+  }
+
+  @override
+  String syncUnsentWishlist(int count) {
+    return 'Éléments de la liste d\'envies pas encore sur Discogs : $count';
+  }
+
+  @override
+  String syncRemovalsWaiting(int count) {
+    return 'Suppressions en attente pour Discogs : $count';
+  }
+
+  @override
+  String dupRelease(int id) {
+    return 'Sortie $id';
+  }
+
+  @override
+  String get dupSameRelease => 'Même sortie Discogs';
+
+  @override
+  String get dupSameArtistTitleYear => 'Même artiste, titre et année';
+
+  @override
+  String get dupLoadFailed => 'Impossible de rechercher les doublons.';
+
+  @override
+  String get dupNone => 'Aucun doublon possible trouvé.';
+
+  @override
+  String get dupSaveFailed => 'Échec de l\'enregistrement. Veuillez réessayer.';
+
+  @override
+  String get dupKeepMultiple => 'Garder comme plusieurs exemplaires';
+
+  @override
+  String savedDeleted(String name) {
+    return '« $name » supprimé';
+  }
+
+  @override
+  String savedSubtitle(String type, String date) {
+    return '$type · dernière utilisation $date';
+  }
+
+  @override
+  String get savedRename => 'Renommer';
+
+  @override
+  String get savedDelete => 'Supprimer';
+
+  @override
+  String get savedNameHint => 'Nom';
+
+  @override
+  String get savedNoSearches => 'Aucune recherche enregistrée';
+
+  @override
+  String get savedNoFilters => 'Aucun filtre enregistré';
+
+  @override
+  String get savedSearchesHint =>
+      'Touchez l\'icône signet pendant une recherche pour l\'enregistrer.';
+
+  @override
+  String get savedFiltersHint =>
+      'Touchez l\'icône signet dans le panneau de filtres pour enregistrer un filtre.';
+
+  @override
+  String get savedTypeSearch => 'Recherche Discogs';
+
+  @override
+  String get savedTypeCollectionFilter => 'Filtre de collection';
+
+  @override
+  String get savedTypeWishlistFilter => 'Filtre de liste d\'envies';
 }

@@ -1177,4 +1177,519 @@ class AppLocalizationsNl extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get csvExportCollectionEmpty =>
+      'Je collectie is leeg. Voeg eerst items toe.';
+
+  @override
+  String get csvExportWishlistEmpty =>
+      'Je verlanglijst is leeg. Voeg eerst items toe.';
+
+  @override
+  String get exportFailed => 'Exporteren mislukt';
+
+  @override
+  String csvSampleRows(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Voorbeeldgegevens (eerste $count rijen)',
+      one: 'Voorbeeldgegevens (eerste rij)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String exportRows(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rijen exporteren',
+      one: '1 rij exporteren',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rowsExported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rijen geëxporteerd',
+      one: '1 rij geëxporteerd',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csvFileGone => 'Bestand niet meer beschikbaar. Exporteer opnieuw.';
+
+  @override
+  String get csvRowsToExport => 'Rijen om te exporteren';
+
+  @override
+  String get csvColumns => 'Kolommen';
+
+  @override
+  String get csvNoData => 'Geen gegevens om te tonen';
+
+  @override
+  String get csvEmptyRow => '(lege rij)';
+
+  @override
+  String get csvGenerating => 'CSV maken…';
+
+  @override
+  String get csvShareAgain => 'Opnieuw delen';
+
+  @override
+  String historyShowing(int shown, int total) {
+    return '$shown van $total taken';
+  }
+
+  @override
+  String get historyEntryDeleted => 'Item verwijderd';
+
+  @override
+  String get actionUndo => 'Ongedaan maken';
+
+  @override
+  String get historyTitle => 'Import- en exportgeschiedenis';
+
+  @override
+  String get historyLoadMore => 'Meer laden';
+
+  @override
+  String get historyRoute => 'Route';
+
+  @override
+  String get historyStarted => 'Gestart';
+
+  @override
+  String get historyEmpty => 'Nog geen geschiedenis';
+
+  @override
+  String get historyEmptyBody => 'Import- en exporttaken verschijnen hier.';
+
+  @override
+  String get historyLoadFailed =>
+      'Kon de geschiedenis niet van dit apparaat laden.';
+
+  @override
+  String get jobCompleted => 'Voltooid';
+
+  @override
+  String get jobCompletedWithErrors => 'Voltooid met fouten';
+
+  @override
+  String get jobRunning => 'Bezig';
+
+  @override
+  String get jobIdle => 'Inactief';
+
+  @override
+  String get jobValidating => 'Controleren';
+
+  @override
+  String get jobPreviewing => 'Voorbeeld';
+
+  @override
+  String get jobCancelled => 'Geannuleerd';
+
+  @override
+  String get jobAutoSync => 'Automatische synchronisatie met Discogs';
+
+  @override
+  String get jobTwoWaySync => 'Tweerichtingssynchronisatie met Discogs';
+
+  @override
+  String get jobSent => 'Verstuurd';
+
+  @override
+  String get jobExported => 'Geëxporteerd';
+
+  @override
+  String get failedClearAllTitle => 'Alle mislukte acties wissen?';
+
+  @override
+  String get failedClearAllBody =>
+      'Alle mislukte acties worden definitief verwijderd. Dit kan niet ongedaan worden gemaakt.';
+
+  @override
+  String retryingXofY(int current, int total) {
+    return '$current van $total opnieuw proberen…';
+  }
+
+  @override
+  String get failedRetryAll => 'Alles opnieuw proberen';
+
+  @override
+  String get failedTypeRefresh => 'Release-info verversen';
+
+  @override
+  String get failedTypeCacheCover => 'Hoesafbeelding opslaan';
+
+  @override
+  String get failedTypeUpdateCollection => 'Collectie-item bijwerken';
+
+  @override
+  String get failedTypeRemoveCollection => 'Uit collectie verwijderen';
+
+  @override
+  String get failedTypeAddWishlist => 'Op verlanglijst zetten';
+
+  @override
+  String get failedTypeUpdateWishlist => 'Verlanglijst-item bijwerken';
+
+  @override
+  String get failedQueued => 'In wachtrij';
+
+  @override
+  String get failedAbandoned => 'Opgegeven';
+
+  @override
+  String get failedMsgRefreshed => 'Release-info bijgewerkt.';
+
+  @override
+  String get failedMsgNoToken =>
+      'Koppel je Discogs-account om opnieuw te proberen.';
+
+  @override
+  String get failedMsgRateLimited =>
+      'Te veel verzoeken — probeer het zo opnieuw.';
+
+  @override
+  String get failedMsgNetwork => 'Geen netwerk — probeer het later opnieuw.';
+
+  @override
+  String get failedMsgRefreshFailed =>
+      'Verversen mislukt — probeer het later opnieuw.';
+
+  @override
+  String get failedMsgCoverCached => 'Hoesafbeelding opgeslagen.';
+
+  @override
+  String get failedMsgNoCover =>
+      'Geen hoesafbeelding beschikbaar voor deze release.';
+
+  @override
+  String get failedMsgCoverFailed =>
+      'Hoesafbeelding opslaan mislukt — probeer het later opnieuw.';
+
+  @override
+  String get failedMsgAddedCollection => 'Item aan collectie toegevoegd.';
+
+  @override
+  String get failedMsgAlreadyCollection => 'Staat al in je collectie.';
+
+  @override
+  String get failedMsgInvalid =>
+      'Opnieuw proberen mislukt — itemgegevens zijn ongeldig.';
+
+  @override
+  String get failedMsgCollectionSaveFailed =>
+      'Kon niet in collectie opslaan — probeer het later opnieuw.';
+
+  @override
+  String get failedMsgAddedWishlist => 'Item op verlanglijst gezet.';
+
+  @override
+  String get failedMsgAlreadyWishlist => 'Staat al op je verlanglijst.';
+
+  @override
+  String get failedMsgWishlistSaveFailed =>
+      'Kon niet op verlanglijst opslaan — probeer het later opnieuw.';
+
+  @override
+  String get failedMsgNoRetry =>
+      'Voor dit soort actie is opnieuw proberen niet mogelijk.';
+
+  @override
+  String get failedAttempts => 'Pogingen';
+
+  @override
+  String get failedLastTried => 'Laatst geprobeerd';
+
+  @override
+  String get failedEmpty => 'Geen mislukte acties';
+
+  @override
+  String get failedEmptyBody => 'Alles is bijgewerkt.';
+
+  @override
+  String get failedLoadFailed =>
+      'Kon mislukte acties niet van dit apparaat laden.';
+
+  @override
+  String get pendingIntroCollection =>
+      'Deze platen zijn hier verwijderd en worden na bevestiging ook uit je Discogs-collectie verwijderd.';
+
+  @override
+  String get pendingIntroWantlist =>
+      'Deze platen zijn hier verwijderd en worden na bevestiging ook van je Discogs-wantlist verwijderd.';
+
+  @override
+  String get pendingIntroBoth =>
+      'Deze platen zijn hier verwijderd en worden na bevestiging ook uit je Discogs-collectie en -wantlist verwijderd.';
+
+  @override
+  String pendingRemoveN(int count) {
+    return '$count van Discogs verwijderen';
+  }
+
+  @override
+  String removingItem(int current, int total) {
+    return 'Item $current van $total verwijderen…';
+  }
+
+  @override
+  String get removingFromDiscogs => 'Verwijderen van Discogs…';
+
+  @override
+  String removedFromDiscogsCount(int count) {
+    return 'Verwijderd van Discogs: $count';
+  }
+
+  @override
+  String couldNotRemoveCount(int count) {
+    return 'Niet verwijderd: $count';
+  }
+
+  @override
+  String get pendingEmptyBody =>
+      'Platen die je verwijdert en ook van Discogs wilt halen, verschijnen hier.';
+
+  @override
+  String get pendingTitle => 'Te synchroniseren verwijderingen';
+
+  @override
+  String get pendingComplete => 'Verwijderen voltooid';
+
+  @override
+  String get pendingEmpty => 'Niets te verwijderen';
+
+  @override
+  String get pendingNoToken =>
+      'Koppel je Discogs-account in Instellingen om verwijderingen te synchroniseren.';
+
+  @override
+  String get pendingLoadFailed => 'Kon de wachtende verwijderingen niet laden.';
+
+  @override
+  String get syncNoToken =>
+      'Koppel je Discogs-account in Instellingen om te synchroniseren.';
+
+  @override
+  String syncDone(int count) {
+    return '$count gesynchroniseerd.';
+  }
+
+  @override
+  String syncFailedCount(int count) {
+    return '$count mislukt.';
+  }
+
+  @override
+  String get syncStoppedEarly =>
+      'Vroegtijdig gestopt; probeer opnieuw om af te ronden.';
+
+  @override
+  String syncingXofY(int current, int total) {
+    return '$current van $total synchroniseren…';
+  }
+
+  @override
+  String syncNChanges(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count wijzigingen synchroniseren',
+      one: '1 wijziging synchroniseren',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncRateLimited =>
+      'Discogs is nu druk. Probeer het over een paar minuten opnieuw.';
+
+  @override
+  String get syncLoadFailed =>
+      'Kon je Discogs-lijsten niet laden. Probeer het later opnieuw.';
+
+  @override
+  String get syncAllInSync => 'Alles is gesynchroniseerd.';
+
+  @override
+  String get syncKindLocalNew => 'nieuw hier';
+
+  @override
+  String get syncKindRemoteNew => 'nieuw op Discogs';
+
+  @override
+  String get syncKindLocalChanged => 'hier gewijzigd';
+
+  @override
+  String get syncKindRemoteChanged => 'gewijzigd op Discogs';
+
+  @override
+  String get syncKindPendingDeletion => 'wachten op verwijdering op Discogs';
+
+  @override
+  String get syncKindDuplicate => 'te koppelen';
+
+  @override
+  String get syncKindConflict => 'in conflict';
+
+  @override
+  String get syncKindUnsupported => 'niet ondersteund';
+
+  @override
+  String get syncDescLocalNew =>
+      'Alleen in Cratewise. Wordt aan Discogs toegevoegd.';
+
+  @override
+  String get syncDescRemoteNew => 'Alleen op Discogs. Wordt hier toegevoegd.';
+
+  @override
+  String get syncDescLocalChanged =>
+      'Hier gewijzigd. Wordt naar Discogs gestuurd.';
+
+  @override
+  String get syncDescRemoteChanged =>
+      'Gewijzigd op Discogs. Wordt hier bijgewerkt.';
+
+  @override
+  String get syncDescPendingDeletion =>
+      'Je hebt dit hier verwijderd. Ook van Discogs verwijderen?';
+
+  @override
+  String get syncDescDuplicateChoice =>
+      'Staat ook op Discogs, met andere gegevens. Welke versie klopt?';
+
+  @override
+  String get syncDescDuplicate => 'Staat ook op Discogs. Wordt gekoppeld.';
+
+  @override
+  String get syncDescBothChanged => 'Hier én op Discogs gewijzigd.';
+
+  @override
+  String get syncDescRemovedOnDiscogs => 'Niet meer op Discogs.';
+
+  @override
+  String get syncDescDifferent => 'Verschilt hier en op Discogs.';
+
+  @override
+  String get syncDescUnsupported =>
+      'Discogs heeft een waarde die Cratewise niet kan opslaan. Overgeslagen.';
+
+  @override
+  String syncHere(String details) {
+    return 'Hier: $details';
+  }
+
+  @override
+  String syncDiscogsSide(String details) {
+    return 'Discogs: $details';
+  }
+
+  @override
+  String get syncKeepMine => 'Mijn versie';
+
+  @override
+  String get syncUseDiscogs => 'Discogs gebruiken';
+
+  @override
+  String get syncSkip => 'Overslaan';
+
+  @override
+  String get syncEmpty => '(leeg)';
+
+  @override
+  String get syncOffline =>
+      'Je bent offline. Synchroniseren met Discogs vraagt een verbinding; er is niets gewijzigd.';
+
+  @override
+  String get syncLastKnown => 'Laatst bekende lokale stand';
+
+  @override
+  String syncUnsentCollection(int count) {
+    return 'Collectie-items nog niet op Discogs: $count';
+  }
+
+  @override
+  String syncUnsentWishlist(int count) {
+    return 'Verlanglijst-items nog niet op Discogs: $count';
+  }
+
+  @override
+  String syncRemovalsWaiting(int count) {
+    return 'Verwijderingen die wachten op Discogs: $count';
+  }
+
+  @override
+  String dupRelease(int id) {
+    return 'Release $id';
+  }
+
+  @override
+  String get dupSameRelease => 'Dezelfde Discogs-release';
+
+  @override
+  String get dupSameArtistTitleYear => 'Zelfde artiest, titel en jaar';
+
+  @override
+  String get dupLoadFailed => 'Kon niet op dubbele platen controleren.';
+
+  @override
+  String get dupNone => 'Geen mogelijke dubbele platen gevonden.';
+
+  @override
+  String get dupSaveFailed => 'Opslaan mislukt. Probeer het opnieuw.';
+
+  @override
+  String get dupKeepMultiple => 'Bewaren als meerdere exemplaren';
+
+  @override
+  String savedDeleted(String name) {
+    return '\"$name\" verwijderd';
+  }
+
+  @override
+  String savedSubtitle(String type, String date) {
+    return '$type · laatst gebruikt $date';
+  }
+
+  @override
+  String get savedRename => 'Naam wijzigen';
+
+  @override
+  String get savedDelete => 'Verwijderen';
+
+  @override
+  String get savedNameHint => 'Naam';
+
+  @override
+  String get savedNoSearches => 'Nog geen opgeslagen zoekopdrachten';
+
+  @override
+  String get savedNoFilters => 'Nog geen opgeslagen filters';
+
+  @override
+  String get savedSearchesHint =>
+      'Tik tijdens het zoeken op het bladwijzericoon om een zoekopdracht op te slaan.';
+
+  @override
+  String get savedFiltersHint =>
+      'Tik in het filtervenster op het bladwijzericoon om een filter op te slaan.';
+
+  @override
+  String get savedTypeSearch => 'Discogs-zoekopdracht';
+
+  @override
+  String get savedTypeCollectionFilter => 'Collectiefilter';
+
+  @override
+  String get savedTypeWishlistFilter => 'Verlanglijstfilter';
 }

@@ -1970,6 +1970,840 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 existing item} other{{count} existing items}}'**
   String existingItemCount(int count);
+
+  /// No description provided for @csvExportCollectionEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your collection is empty. Add items before exporting.'**
+  String get csvExportCollectionEmpty;
+
+  /// No description provided for @csvExportWishlistEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your wishlist is empty. Add items before exporting.'**
+  String get csvExportWishlistEmpty;
+
+  /// No description provided for @exportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Export failed'**
+  String get exportFailed;
+
+  /// No description provided for @csvSampleRows.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Sample data (first row)} other{Sample data (first {count} rows)}}'**
+  String csvSampleRows(int count);
+
+  /// No description provided for @exportRows.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Export 1 row} other{Export {count} rows}}'**
+  String exportRows(int count);
+
+  /// No description provided for @rowsExported.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 row exported} other{{count} rows exported}}'**
+  String rowsExported(int count);
+
+  /// No description provided for @csvFileGone.
+  ///
+  /// In en, this message translates to:
+  /// **'File no longer available. Please export again.'**
+  String get csvFileGone;
+
+  /// No description provided for @csvRowsToExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Rows to export'**
+  String get csvRowsToExport;
+
+  /// No description provided for @csvColumns.
+  ///
+  /// In en, this message translates to:
+  /// **'Columns'**
+  String get csvColumns;
+
+  /// No description provided for @csvNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'No data to preview'**
+  String get csvNoData;
+
+  /// No description provided for @csvEmptyRow.
+  ///
+  /// In en, this message translates to:
+  /// **'(empty row)'**
+  String get csvEmptyRow;
+
+  /// No description provided for @csvGenerating.
+  ///
+  /// In en, this message translates to:
+  /// **'Generating CSV…'**
+  String get csvGenerating;
+
+  /// No description provided for @csvShareAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Again'**
+  String get csvShareAgain;
+
+  /// No description provided for @historyShowing.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing {shown} of {total} jobs'**
+  String historyShowing(int shown, int total);
+
+  /// No description provided for @historyEntryDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry deleted'**
+  String get historyEntryDeleted;
+
+  /// No description provided for @actionUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get actionUndo;
+
+  /// No description provided for @historyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import & Export History'**
+  String get historyTitle;
+
+  /// No description provided for @historyLoadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more'**
+  String get historyLoadMore;
+
+  /// No description provided for @historyRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'Route'**
+  String get historyRoute;
+
+  /// No description provided for @historyStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Started'**
+  String get historyStarted;
+
+  /// No description provided for @historyEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No history yet'**
+  String get historyEmpty;
+
+  /// No description provided for @historyEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Import and export jobs will appear here.'**
+  String get historyEmptyBody;
+
+  /// No description provided for @historyLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load history from device storage.'**
+  String get historyLoadFailed;
+
+  /// No description provided for @jobCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get jobCompleted;
+
+  /// No description provided for @jobCompletedWithErrors.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed with errors'**
+  String get jobCompletedWithErrors;
+
+  /// No description provided for @jobRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Running'**
+  String get jobRunning;
+
+  /// No description provided for @jobIdle.
+  ///
+  /// In en, this message translates to:
+  /// **'Idle'**
+  String get jobIdle;
+
+  /// No description provided for @jobValidating.
+  ///
+  /// In en, this message translates to:
+  /// **'Validating'**
+  String get jobValidating;
+
+  /// No description provided for @jobPreviewing.
+  ///
+  /// In en, this message translates to:
+  /// **'Previewing'**
+  String get jobPreviewing;
+
+  /// No description provided for @jobCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get jobCancelled;
+
+  /// No description provided for @jobAutoSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic sync with Discogs'**
+  String get jobAutoSync;
+
+  /// No description provided for @jobTwoWaySync.
+  ///
+  /// In en, this message translates to:
+  /// **'Two-way sync with Discogs'**
+  String get jobTwoWaySync;
+
+  /// No description provided for @jobSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get jobSent;
+
+  /// No description provided for @jobExported.
+  ///
+  /// In en, this message translates to:
+  /// **'Exported'**
+  String get jobExported;
+
+  /// No description provided for @failedClearAllTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all failed actions?'**
+  String get failedClearAllTitle;
+
+  /// No description provided for @failedClearAllBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All failed action entries will be permanently deleted. This cannot be undone.'**
+  String get failedClearAllBody;
+
+  /// No description provided for @retryingXofY.
+  ///
+  /// In en, this message translates to:
+  /// **'Retrying {current} of {total}…'**
+  String retryingXofY(int current, int total);
+
+  /// No description provided for @failedRetryAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry All'**
+  String get failedRetryAll;
+
+  /// No description provided for @failedTypeRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh release info'**
+  String get failedTypeRefresh;
+
+  /// No description provided for @failedTypeCacheCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Cache cover image'**
+  String get failedTypeCacheCover;
+
+  /// No description provided for @failedTypeUpdateCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'Update collection item'**
+  String get failedTypeUpdateCollection;
+
+  /// No description provided for @failedTypeRemoveCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from collection'**
+  String get failedTypeRemoveCollection;
+
+  /// No description provided for @failedTypeAddWishlist.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to wishlist'**
+  String get failedTypeAddWishlist;
+
+  /// No description provided for @failedTypeUpdateWishlist.
+  ///
+  /// In en, this message translates to:
+  /// **'Update wishlist item'**
+  String get failedTypeUpdateWishlist;
+
+  /// No description provided for @failedQueued.
+  ///
+  /// In en, this message translates to:
+  /// **'Queued'**
+  String get failedQueued;
+
+  /// No description provided for @failedAbandoned.
+  ///
+  /// In en, this message translates to:
+  /// **'Abandoned'**
+  String get failedAbandoned;
+
+  /// No description provided for @failedMsgRefreshed.
+  ///
+  /// In en, this message translates to:
+  /// **'Release info updated.'**
+  String get failedMsgRefreshed;
+
+  /// No description provided for @failedMsgNoToken.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect your Discogs account to retry.'**
+  String get failedMsgNoToken;
+
+  /// No description provided for @failedMsgRateLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate limited — try again shortly.'**
+  String get failedMsgRateLimited;
+
+  /// No description provided for @failedMsgNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Network unavailable — try again later.'**
+  String get failedMsgNetwork;
+
+  /// No description provided for @failedMsgRefreshFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh failed — try again later.'**
+  String get failedMsgRefreshFailed;
+
+  /// No description provided for @failedMsgCoverCached.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover image cached.'**
+  String get failedMsgCoverCached;
+
+  /// No description provided for @failedMsgNoCover.
+  ///
+  /// In en, this message translates to:
+  /// **'No cover image available for this release.'**
+  String get failedMsgNoCover;
+
+  /// No description provided for @failedMsgCoverFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to cache cover image — try again later.'**
+  String get failedMsgCoverFailed;
+
+  /// No description provided for @failedMsgAddedCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'Item added to collection.'**
+  String get failedMsgAddedCollection;
+
+  /// No description provided for @failedMsgAlreadyCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'Already in your collection.'**
+  String get failedMsgAlreadyCollection;
+
+  /// No description provided for @failedMsgInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry failed — item data is invalid.'**
+  String get failedMsgInvalid;
+
+  /// No description provided for @failedMsgCollectionSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save to collection — try again later.'**
+  String get failedMsgCollectionSaveFailed;
+
+  /// No description provided for @failedMsgAddedWishlist.
+  ///
+  /// In en, this message translates to:
+  /// **'Item added to wishlist.'**
+  String get failedMsgAddedWishlist;
+
+  /// No description provided for @failedMsgAlreadyWishlist.
+  ///
+  /// In en, this message translates to:
+  /// **'Already in your wishlist.'**
+  String get failedMsgAlreadyWishlist;
+
+  /// No description provided for @failedMsgWishlistSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save to wishlist — try again later.'**
+  String get failedMsgWishlistSaveFailed;
+
+  /// No description provided for @failedMsgNoRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'No retry available for this action type.'**
+  String get failedMsgNoRetry;
+
+  /// No description provided for @failedAttempts.
+  ///
+  /// In en, this message translates to:
+  /// **'Attempts'**
+  String get failedAttempts;
+
+  /// No description provided for @failedLastTried.
+  ///
+  /// In en, this message translates to:
+  /// **'Last tried'**
+  String get failedLastTried;
+
+  /// No description provided for @failedEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No failed actions'**
+  String get failedEmpty;
+
+  /// No description provided for @failedEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is up to date.'**
+  String get failedEmptyBody;
+
+  /// No description provided for @failedLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load failed actions from device storage.'**
+  String get failedLoadFailed;
+
+  /// No description provided for @pendingIntroCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'These records were removed locally and will be removed from your Discogs collection when you confirm.'**
+  String get pendingIntroCollection;
+
+  /// No description provided for @pendingIntroWantlist.
+  ///
+  /// In en, this message translates to:
+  /// **'These records were removed locally and will be removed from your Discogs wantlist when you confirm.'**
+  String get pendingIntroWantlist;
+
+  /// No description provided for @pendingIntroBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'These records were removed locally and will be removed from your Discogs collection and wantlist when you confirm.'**
+  String get pendingIntroBoth;
+
+  /// No description provided for @pendingRemoveN.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {count} from Discogs'**
+  String pendingRemoveN(int count);
+
+  /// No description provided for @removingItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Removing item {current} of {total}…'**
+  String removingItem(int current, int total);
+
+  /// No description provided for @removingFromDiscogs.
+  ///
+  /// In en, this message translates to:
+  /// **'Removing from Discogs…'**
+  String get removingFromDiscogs;
+
+  /// No description provided for @removedFromDiscogsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from Discogs: {count}'**
+  String removedFromDiscogsCount(int count);
+
+  /// No description provided for @couldNotRemoveCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not remove: {count}'**
+  String couldNotRemoveCount(int count);
+
+  /// No description provided for @pendingEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Records you delete and choose to also remove from Discogs will appear here.'**
+  String get pendingEmptyBody;
+
+  /// No description provided for @pendingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Removals to sync'**
+  String get pendingTitle;
+
+  /// No description provided for @pendingComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Removals complete'**
+  String get pendingComplete;
+
+  /// No description provided for @pendingEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to remove'**
+  String get pendingEmpty;
+
+  /// No description provided for @pendingNoToken.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect your Discogs account in Settings to sync removals.'**
+  String get pendingNoToken;
+
+  /// No description provided for @pendingLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load pending removals.'**
+  String get pendingLoadFailed;
+
+  /// No description provided for @syncNoToken.
+  ///
+  /// In en, this message translates to:
+  /// **'Link your Discogs account in Settings to sync.'**
+  String get syncNoToken;
+
+  /// No description provided for @syncDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Synced {count}.'**
+  String syncDone(int count);
+
+  /// No description provided for @syncFailedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} failed.'**
+  String syncFailedCount(int count);
+
+  /// No description provided for @syncStoppedEarly.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped early; try again to finish.'**
+  String get syncStoppedEarly;
+
+  /// No description provided for @syncingXofY.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing {current} of {total}…'**
+  String syncingXofY(int current, int total);
+
+  /// No description provided for @syncNChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Sync 1 change} other{Sync {count} changes}}'**
+  String syncNChanges(int count);
+
+  /// No description provided for @syncRateLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Discogs is busy right now. Please try again in a few minutes.'**
+  String get syncRateLimited;
+
+  /// No description provided for @syncLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your Discogs lists. Please try again later.'**
+  String get syncLoadFailed;
+
+  /// No description provided for @syncAllInSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is in sync.'**
+  String get syncAllInSync;
+
+  /// No description provided for @syncKindLocalNew.
+  ///
+  /// In en, this message translates to:
+  /// **'new here'**
+  String get syncKindLocalNew;
+
+  /// No description provided for @syncKindRemoteNew.
+  ///
+  /// In en, this message translates to:
+  /// **'new on Discogs'**
+  String get syncKindRemoteNew;
+
+  /// No description provided for @syncKindLocalChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'changed here'**
+  String get syncKindLocalChanged;
+
+  /// No description provided for @syncKindRemoteChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'changed on Discogs'**
+  String get syncKindRemoteChanged;
+
+  /// No description provided for @syncKindPendingDeletion.
+  ///
+  /// In en, this message translates to:
+  /// **'awaiting removal on Discogs'**
+  String get syncKindPendingDeletion;
+
+  /// No description provided for @syncKindDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'to link'**
+  String get syncKindDuplicate;
+
+  /// No description provided for @syncKindConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'in conflict'**
+  String get syncKindConflict;
+
+  /// No description provided for @syncKindUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'not supported'**
+  String get syncKindUnsupported;
+
+  /// No description provided for @syncDescLocalNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Only in Cratewise. Will be added to Discogs.'**
+  String get syncDescLocalNew;
+
+  /// No description provided for @syncDescRemoteNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Only on Discogs. Will be added here.'**
+  String get syncDescRemoteNew;
+
+  /// No description provided for @syncDescLocalChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed here. Will be sent to Discogs.'**
+  String get syncDescLocalChanged;
+
+  /// No description provided for @syncDescRemoteChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed on Discogs. Will be updated here.'**
+  String get syncDescRemoteChanged;
+
+  /// No description provided for @syncDescPendingDeletion.
+  ///
+  /// In en, this message translates to:
+  /// **'You deleted this here. Remove it from Discogs too?'**
+  String get syncDescPendingDeletion;
+
+  /// No description provided for @syncDescDuplicateChoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Also on Discogs, with different details. Which version is right?'**
+  String get syncDescDuplicateChoice;
+
+  /// No description provided for @syncDescDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Also on Discogs. Will be linked.'**
+  String get syncDescDuplicate;
+
+  /// No description provided for @syncDescBothChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed here and on Discogs.'**
+  String get syncDescBothChanged;
+
+  /// No description provided for @syncDescRemovedOnDiscogs.
+  ///
+  /// In en, this message translates to:
+  /// **'No longer on Discogs.'**
+  String get syncDescRemovedOnDiscogs;
+
+  /// No description provided for @syncDescDifferent.
+  ///
+  /// In en, this message translates to:
+  /// **'Different here and on Discogs.'**
+  String get syncDescDifferent;
+
+  /// No description provided for @syncDescUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Discogs has a value Cratewise cannot store. Skipped.'**
+  String get syncDescUnsupported;
+
+  /// No description provided for @syncHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Here: {details}'**
+  String syncHere(String details);
+
+  /// No description provided for @syncDiscogsSide.
+  ///
+  /// In en, this message translates to:
+  /// **'Discogs: {details}'**
+  String syncDiscogsSide(String details);
+
+  /// No description provided for @syncKeepMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep mine'**
+  String get syncKeepMine;
+
+  /// No description provided for @syncUseDiscogs.
+  ///
+  /// In en, this message translates to:
+  /// **'Use Discogs'**
+  String get syncUseDiscogs;
+
+  /// No description provided for @syncSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get syncSkip;
+
+  /// No description provided for @syncEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'(empty)'**
+  String get syncEmpty;
+
+  /// No description provided for @syncOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline. Syncing with Discogs needs a connection; nothing was changed.'**
+  String get syncOffline;
+
+  /// No description provided for @syncLastKnown.
+  ///
+  /// In en, this message translates to:
+  /// **'Last known local state'**
+  String get syncLastKnown;
+
+  /// No description provided for @syncUnsentCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection items not yet on Discogs: {count}'**
+  String syncUnsentCollection(int count);
+
+  /// No description provided for @syncUnsentWishlist.
+  ///
+  /// In en, this message translates to:
+  /// **'Wishlist items not yet on Discogs: {count}'**
+  String syncUnsentWishlist(int count);
+
+  /// No description provided for @syncRemovalsWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Removals waiting for Discogs: {count}'**
+  String syncRemovalsWaiting(int count);
+
+  /// No description provided for @dupRelease.
+  ///
+  /// In en, this message translates to:
+  /// **'Release {id}'**
+  String dupRelease(int id);
+
+  /// No description provided for @dupSameRelease.
+  ///
+  /// In en, this message translates to:
+  /// **'Same Discogs release'**
+  String get dupSameRelease;
+
+  /// No description provided for @dupSameArtistTitleYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Same artist, title and year'**
+  String get dupSameArtistTitleYear;
+
+  /// No description provided for @dupLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not check for duplicates.'**
+  String get dupLoadFailed;
+
+  /// No description provided for @dupNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No possible duplicates found.'**
+  String get dupNone;
+
+  /// No description provided for @dupSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save. Please try again.'**
+  String get dupSaveFailed;
+
+  /// No description provided for @dupKeepMultiple.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep as multiple copies'**
+  String get dupKeepMultiple;
+
+  /// No description provided for @savedDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{name}\" deleted'**
+  String savedDeleted(String name);
+
+  /// No description provided for @savedSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{type} · last used {date}'**
+  String savedSubtitle(String type, String date);
+
+  /// No description provided for @savedRename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get savedRename;
+
+  /// No description provided for @savedDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get savedDelete;
+
+  /// No description provided for @savedNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get savedNameHint;
+
+  /// No description provided for @savedNoSearches.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved searches yet'**
+  String get savedNoSearches;
+
+  /// No description provided for @savedNoFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved filters yet'**
+  String get savedNoFilters;
+
+  /// No description provided for @savedSearchesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the bookmark icon while searching to save a query.'**
+  String get savedSearchesHint;
+
+  /// No description provided for @savedFiltersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the bookmark icon in the filter sheet to save a filter.'**
+  String get savedFiltersHint;
+
+  /// No description provided for @savedTypeSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Discogs search'**
+  String get savedTypeSearch;
+
+  /// No description provided for @savedTypeCollectionFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection filter'**
+  String get savedTypeCollectionFilter;
+
+  /// No description provided for @savedTypeWishlistFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Wishlist filter'**
+  String get savedTypeWishlistFilter;
 }
 
 class _AppLocalizationsDelegate

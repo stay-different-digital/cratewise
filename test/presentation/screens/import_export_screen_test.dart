@@ -262,6 +262,21 @@ void _setWideTallScreen(WidgetTester tester) {
 // ---------------------------------------------------------------------------
 
 void main() {
+  testWidgets('renders in Dutch (US-181)', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: appLocalizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: const Locale('nl'),
+        home: const ImportExportScreen(),
+      ),
+    );
+    await tester.pump();
+    expect(find.text('Importeren en exporteren'), findsOneWidget);
+    expect(find.text('CSV-bestanden'), findsOneWidget);
+    expect(find.text('Collectie exporteren naar CSV'), findsOneWidget);
+  });
+
   group('ImportExportScreen', () {
     group('structure', () {
       testWidgets('shows Import & Export in AppBar', (tester) async {

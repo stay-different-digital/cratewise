@@ -190,7 +190,7 @@ void main() {
         );
         await tester.pumpWidget(_buildSubject(repository: repo));
         await tester.pump();
-        expect(find.text('Import collection from Discogs'), findsOneWidget);
+        expect(find.text('Import Collection from Discogs'), findsOneWidget);
       });
 
       testWidgets('shows status chip', (tester) async {
@@ -350,8 +350,8 @@ void main() {
         );
         await tester.pumpWidget(_buildSubject(repository: repo));
         await tester.pump();
-        expect(find.text('Import collection from Discogs'), findsOneWidget);
-        expect(find.text('Export wishlist to Discogs'), findsOneWidget);
+        expect(find.text('Import Collection from Discogs'), findsOneWidget);
+        expect(find.text('Export Wishlist to Discogs'), findsOneWidget);
       });
 
       testWidgets('does not show counts section when all counts are null', (
@@ -373,7 +373,6 @@ void main() {
         final repo = _FakeJobRepository(jobs: [makeJob()]);
         await tester.pumpWidget(_buildSubject(repository: repo));
         await tester.pump();
-        expect(find.text('Import Collection from Discogs'), findsNothing);
         expect(find.text('Export Collection to Discogs'), findsNothing);
       });
     });
@@ -466,15 +465,15 @@ void main() {
       await tester.pump();
 
       expect(find.textContaining('Showing 1 of 2 jobs'), findsOneWidget);
-      expect(find.text('Import collection from Discogs'), findsOneWidget);
+      expect(find.text('Import Collection from Discogs'), findsOneWidget);
       expect(find.text('Load more'), findsOneWidget);
 
       await tester.tap(find.text('Load more'));
       await tester.pump();
 
       expect(find.textContaining('Showing 2 of 2 jobs'), findsOneWidget);
-      expect(find.text('Import collection from Discogs'), findsOneWidget);
-      expect(find.text('Export collection to CSV'), findsOneWidget);
+      expect(find.text('Import Collection from Discogs'), findsOneWidget);
+      expect(find.text('Export Collection to CSV'), findsOneWidget);
       expect(find.text('Load more'), findsNothing);
     });
 
@@ -660,7 +659,7 @@ void main() {
       await tester.pumpWidget(_buildSubject(repository: repo));
       await tester.pump();
 
-      expect(find.text('Import collection from Discogs'), findsOneWidget);
+      expect(find.text('Import Collection from Discogs'), findsOneWidget);
 
       await tester.drag(
         find.byKey(const ValueKey('j1')),
@@ -668,7 +667,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Import collection from Discogs'), findsNothing);
+      expect(find.text('Import Collection from Discogs'), findsNothing);
     });
 
     testWidgets('swiping shows undo snackbar', (tester) async {
@@ -704,12 +703,12 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Import collection from Discogs'), findsNothing);
+      expect(find.text('Import Collection from Discogs'), findsNothing);
 
       await tester.tap(find.text('Undo'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Import collection from Discogs'), findsOneWidget);
+      expect(find.text('Import Collection from Discogs'), findsOneWidget);
       expect(repo.removedIds, isEmpty);
     });
 

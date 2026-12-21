@@ -10,6 +10,9 @@ import '../../domain/models/wishlist_item.dart';
 import '../../domain/repositories/collection_repository.dart';
 import '../../domain/repositories/wishlist_repository.dart';
 import '../../shared/errors/app_error.dart';
+import '../../app/localization_delegates.dart';
+import '../../l10n/app_localizations.dart';
+import '../widgets/filter_sheet_parts.dart';
 
 /// US-120: read-only review of possible duplicates in collection and
 /// wishlist. Nothing is merged or deleted here; the user opens an item and
@@ -77,9 +80,9 @@ class _DuplicatesScreenState extends State<DuplicatesScreen> {
     } catch (e, st) {
       logSwallowed(e, st, 'DuplicatesScreen');
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Could not save. Please try again.')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(context.l10n.dupSaveFailed)));
       }
       return;
     }
@@ -95,22 +98,22 @@ class _DuplicatesScreenState extends State<DuplicatesScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Possible duplicates')),
+      appBar: AppBar(title: Text(context.l10n.settingsDuplicates)),
       body: FutureBuilder<_Groups>(
         future: _future,
         builder: (context, snapshot) {
           if (snapshot.hasError) {
-            return const Center(child: Text('Could not check for duplicates.'));
+            return Center(child: Text(context.l10n.dupLoadFailed));
           }
           final groups = snapshot.data;
           if (groups == null) {
             return const Center(child: CircularProgressIndicator());
           }
           if (groups.collection.isEmpty && groups.wishlist.isEmpty) {
-            return const Center(
+            return Center(
               child: Padding(
-                padding: EdgeInsets.all(32),
-                child: Text('No possible duplicates found.'),
+                padding: const EdgeInsets.all(32),
+                child: Text(context.l10n.dupNone),
               ),
             );
           }
@@ -118,7 +121,7 @@ class _DuplicatesScreenState extends State<DuplicatesScreen> {
             padding: const EdgeInsets.all(16),
             children: [
               if (groups.collection.isNotEmpty) ...[
-                _header(context, 'Collection'),
+                _header(context, context.l10n.navCollection),
                 for (final g in groups.collection)
                   _GroupCard(
                     group: g,
@@ -127,14 +130,14 @@ class _DuplicatesScreenState extends State<DuplicatesScreen> {
                       for (final i in g.items)
                         _ItemTile(
                           title: '${i.artist} – ${i.title}',
-                          details: _collectionDetails(i),
+                          details: _collectionDetails(context.l10n, i),
                           onTap: () => _open(AppRoutes.collectionDetail(i.id)),
                         ),
                     ],
                   ),
               ],
               if (groups.wishlist.isNotEmpty) ...[
-                _header(context, 'Wishlist'),
+                _header(context, context.l10n.navWishlist),
                 for (final g in groups.wishlist)
                   _GroupCard(
                     group: g,
@@ -143,7 +146,7 @@ class _DuplicatesScreenState extends State<DuplicatesScreen> {
                       for (final i in g.items)
                         _ItemTile(
                           title: '${i.artist} – ${i.title}',
-                          details: _wishlistDetails(i),
+                          details: _wishlistDetails(context.l10n, i),
                           onTap: () => _open(AppRoutes.wishlistDetail(i.id)),
                         ),
                     ],
@@ -162,24 +165,32 @@ class _DuplicatesScreenState extends State<DuplicatesScreen> {
   );
 }
 
-List<String> _collectionDetails(CollectionItem i) => [
-  'Release ${i.discogsReleaseId}${i.year != null ? ' · ${i.year}' : ''}',
-  'Condition ${i.mediaCondition.abbreviation}/${i.sleeveCondition.abbreviation}',
-  if (i.storageLocation?.isNotEmpty ?? false) 'Location: ${i.storageLocation}',
-  if (i.tags.isNotEmpty) 'Tags: ${i.tags.join(', ')}',
-  if (i.notes?.isNotEmpty ?? false) 'Notes: ${i.notes}',
-  'Sync: ${i.syncStatus.name}'
+String _release(AppLocalizations l10n, int id, int? year) =>
+    '${l10n.dupRelease(id)}${year != null ? ' · $year' : ''}';
+
+String _dates(AppLocalizations l10n, DateTime added, DateTime updated) =>
+    '${l10n.detailAdded} ${_date(added)} · ${l10n.detailUpdated} ${_date(updated)}';
+
+List<String> _collectionDetails(AppLocalizations l10n, CollectionItem i) => [
+  _release(l10n, i.discogsReleaseId, i.year),
+  '${l10n.detailMedia}/${l10n.detailSleeve}: '
+      '${i.mediaCondition.abbreviation}/${i.sleeveCondition.abbreviation}',
+  if (i.storageLocation?.isNotEmpty ?? false)
+    '${l10n.detailLocation}: ${i.storageLocation}',
+  if (i.tags.isNotEmpty) '${l10n.detailTags}: ${i.tags.join(', ')}',
+  if (i.notes?.isNotEmpty ?? false) '${l10n.detailNotes}: ${i.notes}',
+  '${l10n.detailStatus}: ${syncStatusLabel(l10n, i.syncStatus)}'
       '${i.discogsInstanceId != null ? ' · instance ${i.discogsInstanceId}' : ''}',
-  'Added ${_date(i.createdAt)} · updated ${_date(i.updatedAt)}',
+  _dates(l10n, i.createdAt, i.updatedAt),
 ];
 
-List<String> _wishlistDetails(WishlistItem i) => [
-  'Release ${i.discogsReleaseId}${i.year != null ? ' · ${i.year}' : ''}',
+List<String> _wishlistDetails(AppLocalizations l10n, WishlistItem i) => [
+  _release(l10n, i.discogsReleaseId, i.year),
   if (i.targetPrice != null)
-    'Target price: ${i.targetPrice!.toStringAsFixed(2)}',
-  if (i.notes?.isNotEmpty ?? false) 'Notes: ${i.notes}',
-  'Sync: ${i.syncStatus.name}',
-  'Added ${_date(i.createdAt)} · updated ${_date(i.updatedAt)}',
+    '${l10n.filterTargetPrice}: ${i.targetPrice!.toStringAsFixed(2)}',
+  if (i.notes?.isNotEmpty ?? false) '${l10n.detailNotes}: ${i.notes}',
+  '${l10n.detailStatus}: ${syncStatusLabel(l10n, i.syncStatus)}',
+  _dates(l10n, i.createdAt, i.updatedAt),
 ];
 
 String _date(DateTime d) => d.toLocal().toIso8601String().substring(0, 10);
@@ -198,8 +209,8 @@ class _GroupCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final reason = switch (group.match) {
-      DuplicateMatch.strong => 'Same Discogs release',
-      DuplicateMatch.soft => 'Same artist, title and year',
+      DuplicateMatch.strong => context.l10n.dupSameRelease,
+      DuplicateMatch.soft => context.l10n.dupSameArtistTitleYear,
     };
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
@@ -214,7 +225,7 @@ class _GroupCard extends StatelessWidget {
               padding: const EdgeInsets.all(8),
               child: TextButton(
                 onPressed: onKeep,
-                child: const Text('Keep as multiple copies'),
+                child: Text(context.l10n.dupKeepMultiple),
               ),
             ),
           ),

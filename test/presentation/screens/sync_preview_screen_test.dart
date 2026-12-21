@@ -89,7 +89,7 @@ void main() {
       ),
     );
     expect(find.text('Collection'), findsOneWidget);
-    expect(find.text('1 conflicts · 1 new on Discogs'), findsOneWidget);
+    expect(find.text('1 in conflict · 1 new on Discogs'), findsOneWidget);
     expect(find.textContaining('Here: "mine"'), findsOneWidget);
     expect(find.textContaining('Discogs: "theirs"'), findsOneWidget);
     // Only the conflict asks for a choice; it starts on Skip.
@@ -178,7 +178,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     // The conflict defaults to Skip, so only the remote-new record counts.
-    expect(find.text('Sync 1 changes'), findsOneWidget);
+    expect(find.text('Sync 1 change'), findsOneWidget);
 
     await tester.tap(find.text('Keep mine'));
     await tester.pumpAndSettle();

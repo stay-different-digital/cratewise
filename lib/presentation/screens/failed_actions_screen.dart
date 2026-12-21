@@ -8,6 +8,7 @@ import '../../domain/models/retry_action.dart';
 import '../../app/app_repositories.dart';
 import '../../domain/repositories/retry_action_repository.dart';
 import '../../shared/utils/date_format_utils.dart';
+import '../../app/localization_delegates.dart';
 
 // ---------------------------------------------------------------------------
 // State machine
@@ -70,20 +71,17 @@ class _FailedActionsScreenState extends State<FailedActionsScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Clear all failed actions?'),
-        content: const Text(
-          'All failed action entries will be permanently deleted. '
-          'This cannot be undone.',
-        ),
+        title: Text(context.l10n.failedClearAllTitle),
+        content: Text(context.l10n.failedClearAllBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.actionCancel),
           ),
           FilledButton.tonal(
             key: const Key('clear-all-confirm-button'),
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text('Clear All'),
+            child: Text(context.l10n.filtersClearAll),
           ),
         ],
       ),
@@ -121,7 +119,7 @@ class _FailedActionsScreenState extends State<FailedActionsScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Failed Actions'),
+        title: Text(context.l10n.settingsFailedActions),
         actions: [
           if (hasEntries)
             PopupMenuButton<String>(
@@ -129,8 +127,11 @@ class _FailedActionsScreenState extends State<FailedActionsScreen> {
               onSelected: (value) {
                 if (value == 'clear-all') _confirmClearAll();
               },
-              itemBuilder: (_) => const [
-                PopupMenuItem(value: 'clear-all', child: Text('Clear All')),
+              itemBuilder: (_) => [
+                PopupMenuItem(
+                  value: 'clear-all',
+                  child: Text(context.l10n.filtersClearAll),
+                ),
               ],
             ),
         ],
@@ -252,14 +253,17 @@ class _ActionListState extends State<_ActionList> {
                           const SizedBox(width: 12),
                           Text(
                             key: const Key('retry-all-progress'),
-                            'Retrying $_retryAllCurrent of $_retryAllTotal…',
+                            context.l10n.retryingXofY(
+                              _retryAllCurrent,
+                              _retryAllTotal,
+                            ),
                           ),
                         ],
                       )
                     : FilledButton.tonal(
                         key: const Key('retry-all-button'),
                         onPressed: _doRetryAll,
-                        child: const Text('Retry All'),
+                        child: Text(context.l10n.failedRetryAll),
                       ),
               ),
             ),
@@ -308,62 +312,62 @@ class _ActionCard extends StatefulWidget {
 class _ActionCardState extends State<_ActionCard> {
   bool _retrying = false;
 
-  static String _friendlyType(RetryActionType type) => switch (type) {
-    RetryActionType.refreshReleaseMetadata => 'Refresh release info',
-    RetryActionType.cacheThumbnail => 'Cache cover image',
-    RetryActionType.addCollectionItem => 'Add to collection',
-    RetryActionType.updateCollectionItem => 'Update collection item',
-    RetryActionType.removeCollectionItem => 'Remove from collection',
-    RetryActionType.addWishlistItem => 'Add to wishlist',
-    RetryActionType.updateWishlistItem => 'Update wishlist item',
-    RetryActionType.removeWishlistItem => 'Remove from wishlist',
+  String _friendlyType(RetryActionType type) => switch (type) {
+    RetryActionType.refreshReleaseMetadata => context.l10n.failedTypeRefresh,
+    RetryActionType.cacheThumbnail => context.l10n.failedTypeCacheCover,
+    RetryActionType.addCollectionItem => context.l10n.detailAddToCollection,
+    RetryActionType.updateCollectionItem =>
+      context.l10n.failedTypeUpdateCollection,
+    RetryActionType.removeCollectionItem =>
+      context.l10n.failedTypeRemoveCollection,
+    RetryActionType.addWishlistItem => context.l10n.failedTypeAddWishlist,
+    RetryActionType.updateWishlistItem => context.l10n.failedTypeUpdateWishlist,
+    RetryActionType.removeWishlistItem => context.l10n.detailRemoveFromWishlist,
   };
 
-  static String _friendlyStatus(RetryActionStatus status) => switch (status) {
-    RetryActionStatus.pending => 'Queued',
-    RetryActionStatus.failed => 'Failed',
-    RetryActionStatus.abandoned => 'Abandoned',
+  String _friendlyStatus(RetryActionStatus status) => switch (status) {
+    RetryActionStatus.pending => context.l10n.failedQueued,
+    RetryActionStatus.failed => context.l10n.countFailed,
+    RetryActionStatus.abandoned => context.l10n.failedAbandoned,
   };
 
-  static String _metadataSnackbarMessage(RetryMetadataResult result) =>
+  String _metadataSnackbarMessage(RetryMetadataResult result) =>
       switch (result) {
-        RetryMetadataSuccess() => 'Release info updated.',
-        RetryMetadataNoToken() => 'Connect your Discogs account to retry.',
-        RetryMetadataRateLimited() => 'Rate limited — try again shortly.',
-        RetryMetadataNetworkError() => 'Network unavailable — try again later.',
-        RetryMetadataFailed() => 'Refresh failed — try again later.',
+        RetryMetadataSuccess() => context.l10n.failedMsgRefreshed,
+        RetryMetadataNoToken() => context.l10n.failedMsgNoToken,
+        RetryMetadataRateLimited() => context.l10n.failedMsgRateLimited,
+        RetryMetadataNetworkError() => context.l10n.failedMsgNetwork,
+        RetryMetadataFailed() => context.l10n.failedMsgRefreshFailed,
       };
 
-  static String _thumbnailSnackbarMessage(
-    RetryThumbnailResult result,
-  ) => switch (result) {
-    RetryThumbnailSuccess() => 'Cover image cached.',
-    RetryThumbnailNoUrl() => 'No cover image available for this release.',
-    RetryThumbnailNetworkError() => 'Network unavailable — try again later.',
-    RetryThumbnailFailed() => 'Failed to cache cover image — try again later.',
-  };
+  String _thumbnailSnackbarMessage(RetryThumbnailResult result) =>
+      switch (result) {
+        RetryThumbnailSuccess() => context.l10n.failedMsgCoverCached,
+        RetryThumbnailNoUrl() => context.l10n.failedMsgNoCover,
+        RetryThumbnailNetworkError() => context.l10n.failedMsgNetwork,
+        RetryThumbnailFailed() => context.l10n.failedMsgCoverFailed,
+      };
 
-  static String _addCollectionSnackbarMessage(
-    RetryAddCollectionItemResult result,
-  ) => switch (result) {
-    RetryAddCollectionItemSuccess() => 'Item added to collection.',
-    RetryAddCollectionItemAlreadyExists() => 'Already in your collection.',
-    RetryAddCollectionItemInvalidPayload() =>
-      'Retry failed — item data is invalid.',
-    RetryAddCollectionItemStorageError() =>
-      'Could not save to collection — try again later.',
-  };
+  String _addCollectionSnackbarMessage(RetryAddCollectionItemResult result) =>
+      switch (result) {
+        RetryAddCollectionItemSuccess() =>
+          context.l10n.failedMsgAddedCollection,
+        RetryAddCollectionItemAlreadyExists() =>
+          context.l10n.failedMsgAlreadyCollection,
+        RetryAddCollectionItemInvalidPayload() => context.l10n.failedMsgInvalid,
+        RetryAddCollectionItemStorageError() =>
+          context.l10n.failedMsgCollectionSaveFailed,
+      };
 
-  static String _addWishlistSnackbarMessage(
-    RetryAddWishlistItemResult result,
-  ) => switch (result) {
-    RetryAddWishlistItemSuccess() => 'Item added to wishlist.',
-    RetryAddWishlistItemAlreadyExists() => 'Already in your wishlist.',
-    RetryAddWishlistItemInvalidPayload() =>
-      'Retry failed — item data is invalid.',
-    RetryAddWishlistItemStorageError() =>
-      'Could not save to wishlist — try again later.',
-  };
+  String _addWishlistSnackbarMessage(RetryAddWishlistItemResult result) =>
+      switch (result) {
+        RetryAddWishlistItemSuccess() => context.l10n.failedMsgAddedWishlist,
+        RetryAddWishlistItemAlreadyExists() =>
+          context.l10n.failedMsgAlreadyWishlist,
+        RetryAddWishlistItemInvalidPayload() => context.l10n.failedMsgInvalid,
+        RetryAddWishlistItemStorageError() =>
+          context.l10n.failedMsgWishlistSaveFailed,
+      };
 
   Future<void> _doRetry() async {
     setState(() => _retrying = true);
@@ -385,7 +389,7 @@ class _ActionCardState extends State<_ActionCard> {
         final result = await widget.addWishlistUseCase!.execute(widget.action);
         message = _addWishlistSnackbarMessage(result);
       default:
-        message = 'No retry available for this action type.';
+        message = context.l10n.failedMsgNoRetry;
     }
 
     if (!mounted) return;
@@ -460,14 +464,17 @@ class _ActionCardState extends State<_ActionCard> {
               ),
             ),
             const SizedBox(height: 8),
-            _InfoRow(label: 'Attempts', value: '${widget.action.attemptCount}'),
+            _InfoRow(
+              label: context.l10n.failedAttempts,
+              value: '${widget.action.attemptCount}',
+            ),
             if (widget.action.lastAttemptedAt != null)
               _InfoRow(
-                label: 'Last tried',
+                label: context.l10n.failedLastTried,
                 value: formatDateTime(widget.action.lastAttemptedAt!, locale),
               ),
             _InfoRow(
-              label: 'Queued',
+              label: context.l10n.failedQueued,
               value: formatDateTime(widget.action.createdAt, locale),
             ),
             if (_showRetryButton) ...[
@@ -482,7 +489,7 @@ class _ActionCardState extends State<_ActionCard> {
                       )
                     : TextButton(
                         onPressed: _doRetry,
-                        child: const Text('Retry'),
+                        child: Text(context.l10n.actionRetry),
                       ),
               ),
             ],
@@ -537,10 +544,10 @@ class _EmptyState extends StatelessWidget {
               color: theme.colorScheme.outlineVariant,
             ),
             const SizedBox(height: 16),
-            Text('No failed actions', style: theme.textTheme.titleMedium),
+            Text(context.l10n.failedEmpty, style: theme.textTheme.titleMedium),
             const SizedBox(height: 8),
             Text(
-              'Everything is up to date.',
+              context.l10n.failedEmptyBody,
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
@@ -570,14 +577,17 @@ class _ErrorState extends StatelessWidget {
             Icon(Icons.error_outline, size: 56, color: theme.colorScheme.error),
             const SizedBox(height: 16),
             Text(
-              'Could not load failed actions from device storage.',
+              context.l10n.failedLoadFailed,
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
             const SizedBox(height: 16),
-            FilledButton.tonal(onPressed: onRetry, child: const Text('Retry')),
+            FilledButton.tonal(
+              onPressed: onRetry,
+              child: Text(context.l10n.actionRetry),
+            ),
           ],
         ),
       ),

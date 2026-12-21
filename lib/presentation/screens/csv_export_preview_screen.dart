@@ -12,6 +12,7 @@ import '../../domain/models/csv_collection_export_preview.dart';
 import '../../domain/models/csv_export_preview.dart';
 import '../../domain/models/csv_wishlist_export_preview.dart';
 import '../../infrastructure/csv/csv_file_writer.dart';
+import '../../app/localization_delegates.dart';
 
 const _kWideBreakpoint = 700.0;
 const _kMaxSampleRows = 3;
@@ -52,8 +53,8 @@ class CollectionCsvExportPreviewScreen extends StatelessWidget {
       );
     }
     return CsvExportPreviewScreen<CsvCollectionExportPreview>(
-      title: 'Export Collection to CSV',
-      emptyMessage: 'Your collection is empty. Add items before exporting.',
+      title: context.l10n.ieExportCollectionCsv,
+      emptyMessage: context.l10n.csvExportCollectionEmpty,
       onShareFile: onShareFile,
       loadPreview: () async => switch (await preview!.execute()) {
         CollectionCsvExportPreviewReady(:final preview) => preview,
@@ -104,8 +105,8 @@ class WishlistCsvExportPreviewScreen extends StatelessWidget {
       );
     }
     return CsvExportPreviewScreen<CsvWishlistExportPreview>(
-      title: 'Export Wishlist to CSV',
-      emptyMessage: 'Your wishlist is empty. Add items before exporting.',
+      title: context.l10n.ieExportWishlistCsv,
+      emptyMessage: context.l10n.csvExportWishlistEmpty,
       onShareFile: onShareFile,
       loadPreview: () async => switch (await preview!.execute()) {
         WishlistCsvExportPreviewReady(:final preview) => preview,
@@ -215,9 +216,9 @@ class _CsvExportPreviewScreenState<P extends CsvExportPreview>
       setState(() => _state = _Done(done));
     } else {
       setState(() => _state = _Ready(preview));
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(error ?? 'Export failed')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(error ?? context.l10n.exportFailed)),
+      );
     }
   }
 
@@ -230,11 +231,9 @@ class _CsvExportPreviewScreenState<P extends CsvExportPreview>
   Future<void> _shareAgain(String filePath) async {
     if (!File(filePath).existsSync()) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('File no longer available. Please export again.'),
-        ),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(context.l10n.csvFileGone)));
       return;
     }
     final share = widget.onShareFile ?? _defaultShareFile;
@@ -346,10 +345,13 @@ class _SummaryCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Export preview', style: theme.textTheme.titleMedium),
+            Text(
+              context.l10n.exportPreview,
+              style: theme.textTheme.titleMedium,
+            ),
             const SizedBox(height: 16),
             _LabelValue(
-              label: 'Rows to export',
+              label: context.l10n.csvRowsToExport,
               value: '${preview.rowCount}',
               valueColor: preview.rowCount > 0
                   ? theme.colorScheme.primary
@@ -365,9 +367,12 @@ class _SummaryCard extends StatelessWidget {
               ),
             ],
             const SizedBox(height: 10),
-            _LabelValue(label: 'Columns', value: '${preview.headers.length}'),
+            _LabelValue(
+              label: context.l10n.csvColumns,
+              value: '${preview.headers.length}',
+            ),
             const SizedBox(height: 16),
-            Text('Columns', style: theme.textTheme.labelMedium),
+            Text(context.l10n.csvColumns, style: theme.textTheme.labelMedium),
             const SizedBox(height: 6),
             Wrap(
               spacing: 6,
@@ -464,8 +469,8 @@ class _SampleCard extends StatelessWidget {
                 const SizedBox(width: 8),
                 Text(
                   sampleRows.isEmpty
-                      ? 'No data to preview'
-                      : 'Sample data (first ${sampleRows.length} ${sampleRows.length == 1 ? 'row' : 'rows'})',
+                      ? context.l10n.csvNoData
+                      : context.l10n.csvSampleRows(sampleRows.length),
                   style: theme.textTheme.labelMedium,
                 ),
               ],
@@ -501,7 +506,7 @@ class _SampleRow extends StatelessWidget {
       if (year.isNotEmpty) year,
     ].join(' – ');
     return Text(
-      summary.isNotEmpty ? summary : '(empty row)',
+      summary.isNotEmpty ? summary : context.l10n.csvEmptyRow,
       style: theme.textTheme.bodySmall,
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
@@ -522,8 +527,8 @@ class _ConfirmBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final label = rowCount == 0
-        ? 'Nothing to export'
-        : 'Export $rowCount ${rowCount == 1 ? 'row' : 'rows'}';
+        ? context.l10n.nothingToExport
+        : context.l10n.exportRows(rowCount);
     return SafeArea(
       top: false,
       child: Padding(
@@ -553,7 +558,7 @@ class _ExportingBody extends StatelessWidget {
           const CircularProgressIndicator(),
           const SizedBox(height: 16),
           Text(
-            'Generating CSV…',
+            context.l10n.csvGenerating,
             style: Theme.of(context).textTheme.bodyMedium,
           ),
         ],
@@ -596,13 +601,13 @@ class _DoneBody extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'Export complete',
+                  context.l10n.exportComplete,
                   style: theme.textTheme.titleLarge,
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  '${result.rowCount} ${result.rowCount == 1 ? 'row' : 'rows'} exported',
+                  context.l10n.rowsExported(result.rowCount),
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
@@ -629,10 +634,13 @@ class _DoneBody extends StatelessWidget {
               children: [
                 OutlinedButton(
                   onPressed: onShareAgain,
-                  child: const Text('Share Again'),
+                  child: Text(context.l10n.csvShareAgain),
                 ),
                 const SizedBox(height: 8),
-                FilledButton(onPressed: onDone, child: const Text('Done')),
+                FilledButton(
+                  onPressed: onDone,
+                  child: Text(context.l10n.actionDone),
+                ),
               ],
             ),
           ),
@@ -669,7 +677,7 @@ class _ErrorBody extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               Text(
-                'Something went wrong. Check your connection and try again.',
+                context.l10n.somethingWentWrongConnection,
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
@@ -678,7 +686,7 @@ class _ErrorBody extends StatelessWidget {
               const SizedBox(height: 24),
               OutlinedButton(
                 onPressed: onRetry,
-                child: const Text('Try again'),
+                child: Text(context.l10n.actionTryAgain),
               ),
             ],
           ),

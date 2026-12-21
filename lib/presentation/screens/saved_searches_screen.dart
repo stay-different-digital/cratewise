@@ -4,6 +4,8 @@ import 'package:intl/intl.dart';
 import '../../app/app_repositories.dart';
 import '../../domain/models/saved_search.dart';
 import '../../domain/repositories/saved_search_repository.dart';
+import '../../app/localization_delegates.dart';
+import '../../l10n/app_localizations.dart';
 
 final _dateFmt = DateFormat.yMMMd();
 
@@ -48,21 +50,21 @@ class _SavedSearchesScreenState extends State<SavedSearchesScreen> {
     final name = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Rename'),
+        title: Text(context.l10n.savedRename),
         content: TextField(
           controller: controller,
           autofocus: true,
-          decoration: const InputDecoration(hintText: 'Name'),
+          decoration: InputDecoration(hintText: context.l10n.savedNameHint),
           onSubmitted: (v) => Navigator.of(ctx).pop(v.trim()),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.actionCancel),
           ),
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(controller.text.trim()),
-            child: const Text('Save'),
+            child: Text(context.l10n.actionSave),
           ),
         ],
       ),
@@ -78,12 +80,12 @@ class _SavedSearchesScreenState extends State<SavedSearchesScreen> {
     setState(() => _items = _items.where((i) => i.id != item.id).toList());
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('"${item.name}" deleted'),
+        content: Text(context.l10n.savedDeleted(item.name)),
         // Since Flutter 3.29 a SnackBar with an action persists by default;
         // the undo offer must expire by itself (US-167).
         persist: false,
         action: SnackBarAction(
-          label: 'Undo',
+          label: context.l10n.actionUndo,
           onPressed: () async {
             await _repository.save(item);
             _load();
@@ -93,6 +95,12 @@ class _SavedSearchesScreenState extends State<SavedSearchesScreen> {
     );
   }
 
+  String _typeLabel(AppLocalizations l10n, SavedSearchType t) => switch (t) {
+    SavedSearchType.discogsSearch => l10n.savedTypeSearch,
+    SavedSearchType.collectionFilter => l10n.savedTypeCollectionFilter,
+    SavedSearchType.wishlistFilter => l10n.savedTypeWishlistFilter,
+  };
+
   void _open(SavedSearch item) {
     Navigator.of(context).pop(item);
   }
@@ -100,11 +108,12 @@ class _SavedSearchesScreenState extends State<SavedSearchesScreen> {
   @override
   Widget build(BuildContext context) {
     final title = widget.filterType == null
-        ? 'Saved searches'
+        ? context.l10n.savedSearchesTooltip
         : switch (widget.filterType!) {
-            SavedSearchType.discogsSearch => 'Saved searches',
-            SavedSearchType.collectionFilter => 'Saved filters',
-            SavedSearchType.wishlistFilter => 'Saved filters',
+            SavedSearchType.discogsSearch => context.l10n.savedSearchesTooltip,
+            SavedSearchType.collectionFilter =>
+              context.l10n.savedFiltersTooltip,
+            SavedSearchType.wishlistFilter => context.l10n.savedFiltersTooltip,
           };
 
     return Scaffold(
@@ -134,7 +143,10 @@ class _SavedSearchesScreenState extends State<SavedSearchesScreen> {
                     leading: _TypeIcon(type: item.type),
                     title: Text(item.name),
                     subtitle: Text(
-                      '${item.type.displayName} · last used ${_dateFmt.format(item.lastUsedAt)}',
+                      context.l10n.savedSubtitle(
+                        _typeLabel(context.l10n, item.type),
+                        _dateFmt.format(item.lastUsedAt),
+                      ),
                       style: Theme.of(context).textTheme.bodySmall,
                     ),
                     trailing: PopupMenuButton<_Action>(
@@ -142,14 +154,14 @@ class _SavedSearchesScreenState extends State<SavedSearchesScreen> {
                         if (action == _Action.rename) _rename(item);
                         if (action == _Action.delete) _delete(item);
                       },
-                      itemBuilder: (_) => const [
+                      itemBuilder: (_) => [
                         PopupMenuItem(
                           value: _Action.rename,
-                          child: Text('Rename'),
+                          child: Text(context.l10n.savedRename),
                         ),
                         PopupMenuItem(
                           value: _Action.delete,
-                          child: Text('Delete'),
+                          child: Text(context.l10n.savedDelete),
                         ),
                       ],
                     ),
@@ -207,18 +219,19 @@ class _EmptyState extends StatelessWidget {
             const SizedBox(height: 16),
             Text(
               filterType == null
-                  ? 'No saved searches yet'
+                  ? context.l10n.savedNoSearches
                   : switch (filterType!) {
-                      SavedSearchType.discogsSearch => 'No saved searches yet',
-                      _ => 'No saved filters yet',
+                      SavedSearchType.discogsSearch =>
+                        context.l10n.savedNoSearches,
+                      _ => context.l10n.savedNoFilters,
                     },
               style: theme.textTheme.titleMedium,
             ),
             const SizedBox(height: 8),
             Text(
               filterType == null || filterType == SavedSearchType.discogsSearch
-                  ? 'Tap the bookmark icon while searching to save a query.'
-                  : 'Tap the bookmark icon in the filter sheet to save a filter.',
+                  ? context.l10n.savedSearchesHint
+                  : context.l10n.savedFiltersHint,
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,

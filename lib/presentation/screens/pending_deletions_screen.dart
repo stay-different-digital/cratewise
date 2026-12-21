@@ -6,6 +6,8 @@ import '../../app/app_repositories.dart';
 import '../../domain/repositories/pending_discogs_deletion_repository.dart';
 import '../../infrastructure/discogs/discogs_api_client.dart';
 import '../../infrastructure/secure_storage/discogs_token_storage.dart';
+import '../../app/localization_delegates.dart';
+import '../../l10n/app_localizations.dart';
 
 // ---------------------------------------------------------------------------
 // State machine
@@ -124,7 +126,7 @@ class _PendingDeletionsScreenState extends State<PendingDeletionsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Removals to sync')),
+      appBar: AppBar(title: Text(context.l10n.pendingTitle)),
       body: switch (_state) {
         _Loading() => const Center(child: CircularProgressIndicator()),
         _Loaded(:final deletions) when deletions.isEmpty => const _EmptyBody(),
@@ -167,8 +169,7 @@ class _ListBody extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
           child: Text(
-            'These records were removed locally and will be removed from your '
-            'Discogs ${_listsLabel()} when you confirm.',
+            _intro(context.l10n),
             style: theme.textTheme.bodyMedium?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
             ),
@@ -192,8 +193,7 @@ class _ListBody extends StatelessWidget {
                     ),
                     title: Text(d.title),
                     subtitle: Text(
-                      '${d.artist} · '
-                      '${d.entityType == DeletionEntityType.collection ? 'Collection' : 'Wantlist'}',
+                      '${d.artist} · ${d.entityType == DeletionEntityType.collection ? context.l10n.navCollection : 'Wantlist'}',
                     ),
                   ),
                 );
@@ -209,7 +209,7 @@ class _ListBody extends StatelessWidget {
               key: const Key('confirm-removals-button'),
               onPressed: onConfirm,
               icon: const Icon(Icons.cloud_off_outlined),
-              label: Text('Remove ${deletions.length} from Discogs'),
+              label: Text(context.l10n.pendingRemoveN(deletions.length)),
             ),
           ),
         ),
@@ -217,16 +217,16 @@ class _ListBody extends StatelessWidget {
     );
   }
 
-  String _listsLabel() {
+  String _intro(AppLocalizations l10n) {
     final hasCollection = deletions.any(
       (d) => d.entityType == DeletionEntityType.collection,
     );
     final hasWishlist = deletions.any(
       (d) => d.entityType == DeletionEntityType.wishlist,
     );
-    if (hasCollection && hasWishlist) return 'collection and wantlist';
-    if (hasWishlist) return 'wantlist';
-    return 'collection';
+    if (hasCollection && hasWishlist) return l10n.pendingIntroBoth;
+    if (hasWishlist) return l10n.pendingIntroWantlist;
+    return l10n.pendingIntroCollection;
   }
 }
 
@@ -258,8 +258,8 @@ class _RemovingBody extends StatelessWidget {
             const SizedBox(height: 16),
             Text(
               hasProgress
-                  ? 'Removing item $current of $total…'
-                  : 'Removing from Discogs…',
+                  ? context.l10n.removingItem(current, total)
+                  : context.l10n.removingFromDiscogs,
               style: theme.textTheme.bodyMedium,
             ),
             if (hasProgress && currentItem.isNotEmpty) ...[
@@ -302,15 +302,19 @@ class _DoneBody extends StatelessWidget {
               color: theme.colorScheme.primary,
             ),
             const SizedBox(height: 16),
-            Text('Removals complete', style: theme.textTheme.titleLarge),
+            Text(
+              context.l10n.pendingComplete,
+              style: theme.textTheme.titleLarge,
+            ),
             const SizedBox(height: 16),
-            Text('Removed from Discogs: ${result.removed}'),
-            if (result.failed > 0) Text('Could not remove: ${result.failed}'),
+            Text(context.l10n.removedFromDiscogsCount(result.removed)),
+            if (result.failed > 0)
+              Text(context.l10n.couldNotRemoveCount(result.failed)),
             const SizedBox(height: 24),
             FilledButton(
               key: const Key('removals-done-button'),
               onPressed: onDone,
-              child: const Text('Done'),
+              child: Text(context.l10n.actionDone),
             ),
           ],
         ),
@@ -337,11 +341,10 @@ class _EmptyBody extends StatelessWidget {
               color: theme.colorScheme.outlineVariant,
             ),
             const SizedBox(height: 16),
-            Text('Nothing to remove', style: theme.textTheme.titleMedium),
+            Text(context.l10n.pendingEmpty, style: theme.textTheme.titleMedium),
             const SizedBox(height: 8),
             Text(
-              'Records you delete and choose to also remove from Discogs '
-              'will appear here.',
+              context.l10n.pendingEmptyBody,
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
@@ -364,7 +367,7 @@ class _NoTokenBody extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(32),
         child: Text(
-          'Connect your Discogs account in Settings to sync removals.',
+          context.l10n.pendingNoToken,
           textAlign: TextAlign.center,
           style: theme.textTheme.bodyMedium?.copyWith(
             color: theme.colorScheme.onSurfaceVariant,
@@ -386,9 +389,12 @@ class _ErrorBody extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Text('Could not load pending removals.'),
+          Text(context.l10n.pendingLoadFailed),
           const SizedBox(height: 16),
-          FilledButton.tonal(onPressed: onRetry, child: const Text('Retry')),
+          FilledButton.tonal(
+            onPressed: onRetry,
+            child: Text(context.l10n.actionRetry),
+          ),
         ],
       ),
     );
