@@ -1,113 +1,60 @@
 # AGENTS.md
 
-## Project context
+Single source of instructions for every AI tool on this repo (Claude, Codex,
+Copilot). Keep it short and current.
 
-Cratewise is a Flutter app for vinyl collectors and DJs.
+## What this is
 
-The app is an independent Discogs companion. It must never pretend to be Discogs.
+Cratewise: a Flutter app for Fred's own vinyl collection, built on the
+Discogs API. Android and iPhone (iPad works, no priority). Local-first
+(drift/SQLite). No App Store / Google Play releases since 2026-11-16: a
+release is a git tag plus a signed APK on GitHub Releases. The repo is public
+(GPL-3.0). An independent Discogs companion; never suggest it is Discogs.
 
-The app must support:
+## Commands
 
-- Android phones
-- iPhones
-- iPads
+| Task | Command |
+|---|---|
+| Full local CI (format, analyze, tests, Android + iOS build) | `tool/ci_local.sh` |
+| Tests | `flutter test` |
+| Translations after editing ARB files | `flutter gen-l10n` |
+| Release APK to GitHub | `tool/release.sh <version>` (see `docs/release/RELEASE.md`) |
+| Live Discogs test | `flutter test integration_test/discogs_live_test.dart -d <device> --dart-define-from-file=.env` |
 
-The app uses:
+## Layout
 
-- Flutter
-- Dart
-- Discogs API
-- Local-first storage
-- Secure token storage
+`lib/domain` (models, repository interfaces) → `lib/application` (use cases,
+services) → `lib/infrastructure` (Discogs client, drift DB, CSV, storage) →
+`lib/presentation` (screens, widgets). `lib/app` wires it (router,
+`AppRepositories`). Widgets never call Discogs or the DB directly. Decisions:
+`docs/architecture/` (ADRs). Discogs quirks: `docs/api/DISCOGS_API.md`.
 
-## Main product goals
+## Hard rules
 
-The app helps users:
+1. **Discogs token.** Fred's real test token is in `.env`
+   (`DISCOGS_TEST_TOKEN`, gitignored). Never put it in code, commits, docs,
+   logs, command arguments or shown output. In the app the token lives only in
+   secure storage, masked in the UI. Never pass `--dart-define-from-file=.env`
+   to a release build.
+2. **Writes to Discogs** (add, remove, enable auto-sync) in tests only after
+   Fred says yes for that run.
+3. **GitHub Actions** runs only on a `vX.0.0` tag or by hand. Do not start it
+   unless Fred asks (it costs minutes). `tool/ci_local.sh` is the check.
+4. **UI text** goes through `context.l10n`, with the key in all five ARB files
+   (`lib/l10n/app_{en,nl,de,fr,es}.arb`). `test/l10n/no_hardcoded_ui_strings_test.dart`
+   enforces it.
+5. **DB schema.** When you raise `schemaVersion`, dump the new schema and
+   regenerate the test helpers (commands at the top of
+   `test/infrastructure/local_database/migration_test.dart`); add a migration
+   test; never edit existing `drift_schemas/*.json`.
 
-- Search Discogs data
-- View release details
-- Add releases to a local collection
-- Manage wishlist items
-- Scan barcodes on Android
-- Scan barcode on iPhone
-- Scan barcode on iPad
-- Use the collection offline
-- Import and export CSV files
+## Way of working
 
-## Important docs
-
-Read these files before planning or implementing:
-
-- [Project brief](docs/product/PROJECT_BRIEF.md)
-- [Architecture](docs/architecture/ARCHITECTURE.md)
-- [Design system](docs/design/DESIGN_SYSTEM.md)
-- [Discogs API notes](docs/api/DISCOGS_API.md)
-- [Security rules](docs/security/SECURITY.md)
-- [Story workflow](docs/workflow/STORY_CHECKLIST.md)
-
-## Development principles
-
-- Keep changes small.
-- Plan before coding.
-- Implement one feature slice at a time.
-- Keep UI, domain logic, infrastructure, and app state separated.
-- Avoid large files.
-- Add tests for important behavior.
-- Run formatting before finalizing work.
-- Update documentation when decisions or behavior change.
-
-## Security principles
-
-- Never hardcode Discogs tokens.
-- Never hardcode API secrets.
-- Never log tokens.
-- Never show tokens in error messages.
-- Store tokens only with secure storage.
-- Use a backend proxy later if production OAuth secrets are needed.
-
-## Branding principles
-
-Allowed wording:
-
-- Connect your Discogs account
-- Search Discogs
-- Import from Discogs
-- Uses the Discogs API
-
-Avoid wording that suggests an official partnership.
-
-Do not use:
-
-- Discogs logo without permission
-- Discogs brand identity
-- Airbnb logo
-- Airbnb brand identity
-
-## Git and commit rules
-
-Agents must commit their own changes automatically.
-
-- After every completed change, create a git commit. Do not leave finished work uncommitted.
-- Only commit after checks pass: `dart format`, `flutter analyze`, and `flutter test` (when tests are available).
-- Commit on the current branch. Never push unless the user explicitly asks.
-- Never commit secrets, tokens, or `.env` files.
-
-Commit message format:
-
-- User story work: `Resolved: US-XX: <user story title>`
-  - Example: `Resolved: US-52: Recent search results are cached locally`
-- Bug fixes outside a user story: `Resolved <short description of the fix>`
-- Docs, config, or workflow changes: short imperative summary, e.g. `Updated roadmap for release phases`
-- Keep the subject line under 72 characters. Add a body only when the change needs explanation.
-- One logical change per commit. Include the related test and doc updates in the same commit.
-
-## Agent workflow
-
-Use these agents:
-
-- Product Planner for scope and acceptance criteria
-- Flutter Architect for technical plans and architecture
-- Flutter Implementer for code changes
-- QA Reviewer for tests and quality checks
-- Security Reviewer for authentication and token safety
-- UI Designer for Figma-inspired Flutter UI guidance
+- Stories live in `docs/user-stories/`; follow
+  `docs/workflow/STORY_CHECKLIST.md` (one commit per story). Closed work is in
+  `docs/archive/`; ignore it unless asked.
+- Commit as `2884813+stay-different-digital@users.noreply.github.com` (set in
+  the repo config). Push only when Fred asks; `master` is protected against
+  force-push.
+- Smallest change that meets the acceptance criteria; tests with the change.
+- Fred writes Dutch; reply in Dutch. Code, commits and ARB keys are English.

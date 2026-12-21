@@ -17,13 +17,10 @@ The app must:
 - Mask it in the UI.
 - Allow the user to remove it.
 
-## Future authentication
+## Authentication
 
-Add full Discogs login flow later.
-
-Do not hardcode consumer secrets in the Flutter app.
-
-Use a backend proxy if production credentials require secrecy.
+Personal access token only (no OAuth, no backend proxy: the app is for own use).
+Never hardcode secrets in the app.
 
 ## API client responsibilities
 
