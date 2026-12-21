@@ -47,7 +47,7 @@ commando's om hun werk te controleren.
 
 ### US-185: Eén instructiebestand: `AGENTS.md`
 
-**Status: Open**
+**Status: ✅ Resolved (2026-12-21)**
 
 **Priority: High · 3 SP**
 
@@ -87,7 +87,7 @@ commando's om hun werk te controleren.
 
 ### US-187: Lichtere story-workflow
 
-**Status: Open**
+**Status: ✅ Resolved (2026-12-21)**
 
 **Priority: High · 2 SP**
 
@@ -102,7 +102,7 @@ commando's om hun werk te controleren.
 - Geen aparte "mark in progress"- en "close"-commits meer.
 - Geen verplichte memory-update per story (git en het story-bestand zijn de
   bron); memory alleen voor wat niet in de repo staat.
-- Te bevestigen door Fred: is één commit per story oké?
+- Fred akkoord met één commit per story (2026-12-21).
 
 ### US-188: Graphify optioneel, instellingen opgeschoond
 
