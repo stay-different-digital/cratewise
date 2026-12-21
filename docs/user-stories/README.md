@@ -31,4 +31,4 @@ the highest is US-189.
 
 | Story | File | Status |
 |---|---|---|
-| US-188: graphify optional, settings cleaned up | `phase-21-ai-ready-stories.md` | Open |
+| — | none open | |

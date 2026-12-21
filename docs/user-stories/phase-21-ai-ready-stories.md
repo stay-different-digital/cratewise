@@ -106,7 +106,7 @@ commando's om hun werk te controleren.
 
 ### US-188: Graphify optioneel, instellingen opgeschoond
 
-**Status: Open**
+**Status: ✅ Resolved (2026-12-21)**
 
 **Priority: Medium · 1 SP**
 
