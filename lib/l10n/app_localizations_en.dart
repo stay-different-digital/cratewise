@@ -1675,4 +1675,125 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get savedTypeWishlistFilter => 'Wishlist filter';
+
+  @override
+  String get onboardingWelcomeTitle => 'Welcome to Cratewise';
+
+  @override
+  String get onboardingConnectTitle => 'Connect Discogs';
+
+  @override
+  String get onboardingImportTitle => 'Import collection';
+
+  @override
+  String get onboardingWelcomeHeadline =>
+      'Your record collection, always at hand.';
+
+  @override
+  String get onboardingWelcomeBody =>
+      'Cratewise stores your Discogs collection and wishlist on your device, so you can quickly look up what you have, anywhere. In the next steps you connect your Discogs account and import your data.';
+
+  @override
+  String get onboardingStart => 'Get started';
+
+  @override
+  String get onboardingNext => 'Next';
+
+  @override
+  String get onboardingImportBody =>
+      'Import your collection and wishlist from Discogs. This fetches all your records and stores them on your device.';
+
+  @override
+  String get onboardingGoToImport => 'Go to Import & Export';
+
+  @override
+  String get onboardingSkip => 'Skip';
+
+  @override
+  String get aboutTitle => 'About Cratewise';
+
+  @override
+  String get aboutLoading => 'Loading…';
+
+  @override
+  String aboutVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get aboutLegalese =>
+      'Free software under the GNU GPL v3.0. Uses the Discogs API. Not affiliated with Discogs.';
+
+  @override
+  String get feedbackTitle => 'Send feedback';
+
+  @override
+  String get feedbackSubtitle => 'Report a problem or share an idea by email';
+
+  @override
+  String feedbackNoMailApp(String address) {
+    return 'Could not open a mail app. Email $address instead.';
+  }
+
+  @override
+  String get tokenBrowserFailed =>
+      'Could not open browser. Visit discogs.com/settings/developers manually.';
+
+  @override
+  String get tokenInvalid =>
+      'Token not recognised. Check your token and try again.';
+
+  @override
+  String get tokenNoInternet =>
+      'No internet connection. Check your network and try again.';
+
+  @override
+  String get tokenSaveFailed =>
+      'Token validated but could not be saved. Try again.';
+
+  @override
+  String get tokenDiscogsUnreachable =>
+      'Could not reach Discogs. Try again later.';
+
+  @override
+  String get tokenRemoveFailed => 'Could not remove token. Try again.';
+
+  @override
+  String get tokenIntro =>
+      'Connect your Discogs account using a personal access token.';
+
+  @override
+  String tokenConnectedAs(String username) {
+    return 'Connected as @$username';
+  }
+
+  @override
+  String get tokenDisconnect => 'Disconnect';
+
+  @override
+  String get tokenLabel => 'Personal access token';
+
+  @override
+  String get tokenHint => 'Paste your token here';
+
+  @override
+  String get tokenHelper => 'Discogs personal access tokens are 40 characters';
+
+  @override
+  String get tokenShow => 'Show token';
+
+  @override
+  String get tokenHide => 'Hide token';
+
+  @override
+  String get tokenValidate => 'Validate token';
+
+  @override
+  String get tokenRemove => 'Remove token';
+
+  @override
+  String get tokenValidating => 'Validating…';
+
+  @override
+  String get tokenFindAt => 'Find your token at ';
 }

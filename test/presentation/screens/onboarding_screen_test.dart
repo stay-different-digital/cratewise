@@ -27,6 +27,7 @@ GoRouter _routerWith(Widget screen) => GoRouter(
 Widget _wrap(Widget screen) => MaterialApp.router(
   localizationsDelegates: appLocalizationsDelegates,
   supportedLocales: AppLocalizations.supportedLocales,
+  locale: const Locale('nl'),
   routerConfig: _routerWith(screen),
 );
 

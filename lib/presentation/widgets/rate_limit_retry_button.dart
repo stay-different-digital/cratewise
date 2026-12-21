@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import '../../app/localization_delegates.dart';
 
 /// Default countdown applied after a Discogs 429 (rate-limited) response.
 const kRateLimitCountdownSeconds = 60;
@@ -81,7 +82,11 @@ class _RateLimitRetryButtonState extends State<RateLimitRetryButton> {
     final active = _secondsLeft == 0;
     return FilledButton(
       onPressed: active ? widget.onRetry : null,
-      child: Text(active ? 'Retry' : 'Retry in $_secondsLeft s'),
+      child: Text(
+        active
+            ? context.l10n.actionRetry
+            : context.l10n.retryInSeconds(_secondsLeft),
+      ),
     );
   }
 }

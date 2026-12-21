@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../app/localization_delegates.dart';
 
 const feedbackEmailAddress = 'hellowerecratewise@gmail.com';
 
@@ -67,11 +68,8 @@ class SendFeedbackTile extends StatelessWidget {
     }
     if (!launched && context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            'Could not open a mail app. '
-            'Email $feedbackEmailAddress instead.',
-          ),
+        SnackBar(
+          content: Text(context.l10n.feedbackNoMailApp(feedbackEmailAddress)),
         ),
       );
     }
@@ -94,8 +92,8 @@ class SendFeedbackTile extends StatelessWidget {
     return ListTile(
       contentPadding: EdgeInsets.zero,
       leading: const Icon(Icons.feedback_outlined),
-      title: const Text('Send feedback'),
-      subtitle: const Text('Report a problem or share an idea by email'),
+      title: Text(context.l10n.feedbackTitle),
+      subtitle: Text(context.l10n.feedbackSubtitle),
       trailing: const Icon(Icons.chevron_right),
       onTap: () => _sendFeedback(context),
     );

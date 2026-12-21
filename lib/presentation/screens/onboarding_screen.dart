@@ -6,6 +6,7 @@ import '../../application/services/discogs_connection_service.dart';
 import '../../application/services/onboarding_service.dart';
 import '../widgets/discogs_token_section.dart';
 import '../widgets/version_footer.dart';
+import '../../app/localization_delegates.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({
@@ -65,7 +66,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        title: Text(_titles[_step]),
+        title: Text(
+          [
+            context.l10n.onboardingWelcomeTitle,
+            context.l10n.onboardingConnectTitle,
+            context.l10n.onboardingImportTitle,
+          ][_step],
+        ),
       ),
       body: SafeArea(
         child: Column(
@@ -82,12 +89,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       ),
     );
   }
-
-  static const _titles = [
-    'Welkom bij Cratewise',
-    'Discogs koppelen',
-    'Collectie importeren',
-  ];
 
   Widget _buildStep() {
     return switch (_step) {
@@ -119,18 +120,19 @@ class _WelcomeStep extends StatelessWidget {
         Icon(Icons.album, size: 72, color: theme.colorScheme.primary),
         const SizedBox(height: 24),
         Text(
-          'Jouw platencollectie, overal bij de hand.',
+          context.l10n.onboardingWelcomeHeadline,
           style: theme.textTheme.headlineSmall,
         ),
         const SizedBox(height: 16),
         Text(
-          'Cratewise slaat je Discogs-collectie en verlanglijst lokaal op, '
-          'zodat je altijd en overal snel kunt opzoeken wat je hebt. '
-          'In de volgende stappen koppel je je Discogs-account en importeer je je data.',
+          context.l10n.onboardingWelcomeBody,
           style: theme.textTheme.bodyLarge,
         ),
         const SizedBox(height: 32),
-        FilledButton(onPressed: onNext, child: const Text('Aan de slag')),
+        FilledButton(
+          onPressed: onNext,
+          child: Text(context.l10n.onboardingStart),
+        ),
       ],
     );
   }
@@ -153,7 +155,7 @@ class _TokenStep extends StatelessWidget {
         FilledButton(
           key: const Key('onboarding-next-token'),
           onPressed: onNext,
-          child: const Text('Volgende'),
+          child: Text(context.l10n.onboardingNext),
         ),
       ],
     );
@@ -174,21 +176,20 @@ class _ImportStep extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Importeer je collectie en verlanglijst vanuit Discogs. '
-          'Dit haalt al je records op en slaat ze lokaal op.',
+          context.l10n.onboardingImportBody,
           style: theme.textTheme.bodyLarge,
         ),
         const SizedBox(height: 32),
         FilledButton(
           key: const Key('onboarding-import'),
           onPressed: onImport,
-          child: const Text('Naar Import & Export'),
+          child: Text(context.l10n.onboardingGoToImport),
         ),
         const SizedBox(height: 16),
         TextButton(
           key: const Key('onboarding-skip'),
           onPressed: onSkip,
-          child: const Text('Sla over'),
+          child: Text(context.l10n.onboardingSkip),
         ),
       ],
     );

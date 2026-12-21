@@ -914,5 +914,61 @@
   "savedFiltersHint": "Tap the bookmark icon in the filter sheet to save a filter.",
   "savedTypeSearch": "Discogs search",
   "savedTypeCollectionFilter": "Collection filter",
-  "savedTypeWishlistFilter": "Wishlist filter"
+  "savedTypeWishlistFilter": "Wishlist filter",
+  "onboardingWelcomeTitle": "Welcome to Cratewise",
+  "onboardingConnectTitle": "Connect Discogs",
+  "onboardingImportTitle": "Import collection",
+  "onboardingWelcomeHeadline": "Your record collection, always at hand.",
+  "onboardingWelcomeBody": "Cratewise stores your Discogs collection and wishlist on your device, so you can quickly look up what you have, anywhere. In the next steps you connect your Discogs account and import your data.",
+  "onboardingStart": "Get started",
+  "onboardingNext": "Next",
+  "onboardingImportBody": "Import your collection and wishlist from Discogs. This fetches all your records and stores them on your device.",
+  "onboardingGoToImport": "Go to Import & Export",
+  "onboardingSkip": "Skip",
+  "aboutTitle": "About Cratewise",
+  "aboutLoading": "Loading…",
+  "aboutVersion": "Version {version}",
+  "@aboutVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutLegalese": "Free software under the GNU GPL v3.0. Uses the Discogs API. Not affiliated with Discogs.",
+  "feedbackTitle": "Send feedback",
+  "feedbackSubtitle": "Report a problem or share an idea by email",
+  "feedbackNoMailApp": "Could not open a mail app. Email {address} instead.",
+  "@feedbackNoMailApp": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "tokenBrowserFailed": "Could not open browser. Visit discogs.com/settings/developers manually.",
+  "tokenInvalid": "Token not recognised. Check your token and try again.",
+  "tokenNoInternet": "No internet connection. Check your network and try again.",
+  "tokenSaveFailed": "Token validated but could not be saved. Try again.",
+  "tokenDiscogsUnreachable": "Could not reach Discogs. Try again later.",
+  "tokenRemoveFailed": "Could not remove token. Try again.",
+  "tokenIntro": "Connect your Discogs account using a personal access token.",
+  "tokenConnectedAs": "Connected as @{username}",
+  "@tokenConnectedAs": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "tokenDisconnect": "Disconnect",
+  "tokenLabel": "Personal access token",
+  "tokenHint": "Paste your token here",
+  "tokenHelper": "Discogs personal access tokens are 40 characters",
+  "tokenShow": "Show token",
+  "tokenHide": "Hide token",
+  "tokenValidate": "Validate token",
+  "tokenRemove": "Remove token",
+  "tokenValidating": "Validating…",
+  "tokenFindAt": "Find your token at "
 }

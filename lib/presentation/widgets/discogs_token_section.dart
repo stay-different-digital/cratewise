@@ -4,6 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../application/services/discogs_connection_service.dart';
 import '../../shared/errors/app_error.dart';
+import '../../app/localization_delegates.dart';
 
 const _developerSettingsUrl = 'discogs.com/settings/developers';
 
@@ -76,13 +77,9 @@ class _DiscogsTokenSectionState extends State<DiscogsTokenSection> {
       launched = false;
     }
     if (!launched && mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            'Could not open browser. Visit discogs.com/settings/developers manually.',
-          ),
-        ),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(context.l10n.tokenBrowserFailed)));
     }
   }
 
@@ -108,32 +105,31 @@ class _DiscogsTokenSectionState extends State<DiscogsTokenSection> {
       if (!mounted) return;
       setState(() {
         _status = _ConnectionState.failure;
-        _errorMessage = 'Token not recognised. Check your token and try again.';
+        _errorMessage = context.l10n.tokenInvalid;
       });
     } on RateLimitedError {
       if (!mounted) return;
       setState(() {
         _status = _ConnectionState.failure;
-        _errorMessage = 'Too many requests. Wait a moment and try again.';
+        _errorMessage = context.l10n.searchErrorRateLimited;
       });
     } on NetworkError {
       if (!mounted) return;
       setState(() {
         _status = _ConnectionState.failure;
-        _errorMessage =
-            'No internet connection. Check your network and try again.';
+        _errorMessage = context.l10n.tokenNoInternet;
       });
     } on StorageError {
       if (!mounted) return;
       setState(() {
         _status = _ConnectionState.failure;
-        _errorMessage = 'Token validated but could not be saved. Try again.';
+        _errorMessage = context.l10n.tokenSaveFailed;
       });
     } on AppError {
       if (!mounted) return;
       setState(() {
         _status = _ConnectionState.failure;
-        _errorMessage = 'Could not reach Discogs. Try again later.';
+        _errorMessage = context.l10n.tokenDiscogsUnreachable;
       });
     }
   }
@@ -149,9 +145,9 @@ class _DiscogsTokenSectionState extends State<DiscogsTokenSection> {
       });
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not remove token. Try again.')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(context.l10n.tokenRemoveFailed)));
     }
   }
 
@@ -174,7 +170,7 @@ class _DiscogsTokenSectionState extends State<DiscogsTokenSection> {
         Text('Discogs', style: theme.textTheme.titleMedium),
         const SizedBox(height: 4),
         Text(
-          'Connect your Discogs account using a personal access token.',
+          context.l10n.tokenIntro,
           style: theme.textTheme.bodyMedium?.copyWith(
             color: theme.colorScheme.onSurfaceVariant,
           ),
@@ -193,7 +189,7 @@ class _DiscogsTokenSectionState extends State<DiscogsTokenSection> {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  'Connected as @$_connectedUsername',
+                  context.l10n.tokenConnectedAs(_connectedUsername ?? ''),
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: theme.colorScheme.primary,
                   ),
@@ -204,7 +200,7 @@ class _DiscogsTokenSectionState extends State<DiscogsTokenSection> {
           const SizedBox(height: 16),
           OutlinedButton(
             onPressed: _disconnect,
-            child: const Text('Disconnect'),
+            child: Text(context.l10n.tokenDisconnect),
           ),
         ] else ...[
           TextField(
@@ -216,16 +212,18 @@ class _DiscogsTokenSectionState extends State<DiscogsTokenSection> {
             maxLength: 40,
             maxLengthEnforcement: MaxLengthEnforcement.none,
             decoration: InputDecoration(
-              labelText: 'Personal access token',
-              hintText: 'Paste your token here',
-              helperText: 'Discogs personal access tokens are 40 characters',
+              labelText: context.l10n.tokenLabel,
+              hintText: context.l10n.tokenHint,
+              helperText: context.l10n.tokenHelper,
               helperMaxLines: 3,
               border: const OutlineInputBorder(),
               suffixIcon: IconButton(
                 icon: Icon(
                   _obscureToken ? Icons.visibility_off : Icons.visibility,
                 ),
-                tooltip: _obscureToken ? 'Show token' : 'Hide token',
+                tooltip: _obscureToken
+                    ? context.l10n.tokenShow
+                    : context.l10n.tokenHide,
                 onPressed: () => setState(() => _obscureToken = !_obscureToken),
               ),
             ),
@@ -244,11 +242,11 @@ class _DiscogsTokenSectionState extends State<DiscogsTokenSection> {
                 children: [
                   FilledButton.tonal(
                     onPressed: hasText && !isLoading ? _connect : null,
-                    child: const Text('Validate token'),
+                    child: Text(context.l10n.tokenValidate),
                   ),
                   OutlinedButton(
                     onPressed: hasText && !isLoading ? _clearToken : null,
-                    child: const Text('Remove token'),
+                    child: Text(context.l10n.tokenRemove),
                   ),
                 ],
               );
@@ -267,7 +265,10 @@ class _DiscogsTokenSectionState extends State<DiscogsTokenSection> {
                   ),
                 ),
                 const SizedBox(width: 10),
-                Text('Validating…', style: theme.textTheme.bodyMedium),
+                Text(
+                  context.l10n.tokenValidating,
+                  style: theme.textTheme.bodyMedium,
+                ),
               ],
             ),
           ],
@@ -322,7 +323,7 @@ class _HelpLink extends StatelessWidget {
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
                 children: [
-                  const TextSpan(text: 'Find your token at '),
+                  TextSpan(text: context.l10n.tokenFindAt),
                   TextSpan(
                     text: 'discogs.com/settings/developers',
                     style: theme.textTheme.bodySmall?.copyWith(
@@ -367,7 +368,7 @@ class _ConnectedTokenDisplay extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Personal access token',
+                  context.l10n.tokenLabel,
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: theme.colorScheme.primary,
                   ),

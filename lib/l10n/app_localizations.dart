@@ -2804,6 +2804,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Wishlist filter'**
   String get savedTypeWishlistFilter;
+
+  /// No description provided for @onboardingWelcomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Cratewise'**
+  String get onboardingWelcomeTitle;
+
+  /// No description provided for @onboardingConnectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect Discogs'**
+  String get onboardingConnectTitle;
+
+  /// No description provided for @onboardingImportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import collection'**
+  String get onboardingImportTitle;
+
+  /// No description provided for @onboardingWelcomeHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Your record collection, always at hand.'**
+  String get onboardingWelcomeHeadline;
+
+  /// No description provided for @onboardingWelcomeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Cratewise stores your Discogs collection and wishlist on your device, so you can quickly look up what you have, anywhere. In the next steps you connect your Discogs account and import your data.'**
+  String get onboardingWelcomeBody;
+
+  /// No description provided for @onboardingStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get onboardingStart;
+
+  /// No description provided for @onboardingNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get onboardingNext;
+
+  /// No description provided for @onboardingImportBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Import your collection and wishlist from Discogs. This fetches all your records and stores them on your device.'**
+  String get onboardingImportBody;
+
+  /// No description provided for @onboardingGoToImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Import & Export'**
+  String get onboardingGoToImport;
+
+  /// No description provided for @onboardingSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get onboardingSkip;
+
+  /// No description provided for @aboutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About Cratewise'**
+  String get aboutTitle;
+
+  /// No description provided for @aboutLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading…'**
+  String get aboutLoading;
+
+  /// No description provided for @aboutVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String aboutVersion(String version);
+
+  /// No description provided for @aboutLegalese.
+  ///
+  /// In en, this message translates to:
+  /// **'Free software under the GNU GPL v3.0. Uses the Discogs API. Not affiliated with Discogs.'**
+  String get aboutLegalese;
+
+  /// No description provided for @feedbackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send feedback'**
+  String get feedbackTitle;
+
+  /// No description provided for @feedbackSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a problem or share an idea by email'**
+  String get feedbackSubtitle;
+
+  /// No description provided for @feedbackNoMailApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open a mail app. Email {address} instead.'**
+  String feedbackNoMailApp(String address);
+
+  /// No description provided for @tokenBrowserFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open browser. Visit discogs.com/settings/developers manually.'**
+  String get tokenBrowserFailed;
+
+  /// No description provided for @tokenInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Token not recognised. Check your token and try again.'**
+  String get tokenInvalid;
+
+  /// No description provided for @tokenNoInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection. Check your network and try again.'**
+  String get tokenNoInternet;
+
+  /// No description provided for @tokenSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Token validated but could not be saved. Try again.'**
+  String get tokenSaveFailed;
+
+  /// No description provided for @tokenDiscogsUnreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reach Discogs. Try again later.'**
+  String get tokenDiscogsUnreachable;
+
+  /// No description provided for @tokenRemoveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not remove token. Try again.'**
+  String get tokenRemoveFailed;
+
+  /// No description provided for @tokenIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect your Discogs account using a personal access token.'**
+  String get tokenIntro;
+
+  /// No description provided for @tokenConnectedAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected as @{username}'**
+  String tokenConnectedAs(String username);
+
+  /// No description provided for @tokenDisconnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect'**
+  String get tokenDisconnect;
+
+  /// No description provided for @tokenLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal access token'**
+  String get tokenLabel;
+
+  /// No description provided for @tokenHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste your token here'**
+  String get tokenHint;
+
+  /// No description provided for @tokenHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Discogs personal access tokens are 40 characters'**
+  String get tokenHelper;
+
+  /// No description provided for @tokenShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show token'**
+  String get tokenShow;
+
+  /// No description provided for @tokenHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide token'**
+  String get tokenHide;
+
+  /// No description provided for @tokenValidate.
+  ///
+  /// In en, this message translates to:
+  /// **'Validate token'**
+  String get tokenValidate;
+
+  /// No description provided for @tokenRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove token'**
+  String get tokenRemove;
+
+  /// No description provided for @tokenValidating.
+  ///
+  /// In en, this message translates to:
+  /// **'Validating…'**
+  String get tokenValidating;
+
+  /// No description provided for @tokenFindAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Find your token at '**
+  String get tokenFindAt;
 }
 
 class _AppLocalizationsDelegate

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../shared/utils/app_version.dart';
+import '../../app/localization_delegates.dart';
 
 /// Settings tile showing the app name and runtime version, opening the
 /// standard Flutter about dialog with the open-source licence viewer.
@@ -40,17 +41,18 @@ class _AboutSectionTileState extends State<AboutSectionTile> {
     return ListTile(
       contentPadding: EdgeInsets.zero,
       leading: const Icon(Icons.info_outline),
-      title: const Text('About Cratewise'),
-      subtitle: Text(_version == null ? 'Loading…' : 'Version $_version'),
+      title: Text(context.l10n.aboutTitle),
+      subtitle: Text(
+        _version == null
+            ? context.l10n.aboutLoading
+            : context.l10n.aboutVersion(_version!),
+      ),
       trailing: const Icon(Icons.chevron_right),
       onTap: () => showAboutDialog(
         context: context,
         applicationName: 'Cratewise',
         applicationVersion: _version ?? '',
-        applicationLegalese:
-            'Free software under the GNU GPL v3.0. '
-            'Uses the Discogs API. '
-            'Not affiliated with Discogs.',
+        applicationLegalese: context.l10n.aboutLegalese,
       ),
     );
   }
