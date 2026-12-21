@@ -146,7 +146,7 @@ Bouwt voort op US-112 en US-113. Standaard volgt de app de apparaattaal (met fal
 
 ### US-181: Alle zichtbare teksten vertalen, ook op schermen van na fase 15
 
-**Status: In Progress**
+**Status: ✅ Resolved (2026-12-21)**
 
 **Priority: Medium · 8 SP**
 
