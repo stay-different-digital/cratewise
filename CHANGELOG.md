@@ -10,6 +10,15 @@ The detailed pre-1.0 development history (134 incremental entries) lives in
 
 ---
 
+## [1.7.0] — 2026-12-21
+
+### Changed
+- Every screen now follows the app language (US-181): detail screens,
+  statistics, import/export with all its sub-screens, sync preview,
+  duplicates, failed actions, removals, saved searches, onboarding, the
+  Discogs token section and messages. Counts use proper plurals.
+- A test now fails on new hardcoded text in `lib/presentation`.
+
 ## [1.6.2] — 2026-12-18
 
 ### Changed
