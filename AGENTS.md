@@ -39,12 +39,11 @@ The app helps users:
 Read these files before planning or implementing:
 
 - [Project brief](docs/product/PROJECT_BRIEF.md)
-- [Roadmap](docs/product/ROADMAP.md)
 - [Architecture](docs/architecture/ARCHITECTURE.md)
 - [Design system](docs/design/DESIGN_SYSTEM.md)
 - [Discogs API notes](docs/api/DISCOGS_API.md)
 - [Security rules](docs/security/SECURITY.md)
-- [Workflow](docs/workflow/AGENT_WORKFLOW.md)
+- [Story workflow](docs/workflow/STORY_CHECKLIST.md)
 
 ## Development principles
 

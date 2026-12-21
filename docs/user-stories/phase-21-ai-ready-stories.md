@@ -22,7 +22,7 @@ commando's om hun werk te controleren.
 
 ### US-184: Oude bestanden naar het archief
 
-**Status: Open**
+**Status: ✅ Resolved (2026-12-21)**
 
 **Priority: High · 2 SP**
 

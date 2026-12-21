@@ -88,14 +88,14 @@ The `docs/` tree holds the supporting documentation:
 
 - [docs/architecture/](docs/architecture/) — architecture overview and ADRs.
 - [docs/api/](docs/api/) — Discogs API notes ([DISCOGS_API.md](docs/api/DISCOGS_API.md)).
-- [docs/product/](docs/product/) — product roadmap ([ROADMAP_V2.md](docs/product/ROADMAP_V2.md)).
+- [docs/product/](docs/product/) — project brief.
 - [docs/design/](docs/design/) — design system.
 - [docs/security/](docs/security/) — security model and token handling.
-- [docs/qa/](docs/qa/) — QA plans and results.
-- [docs/release/](docs/release/) — release and store-review process.
-- [docs/store/](docs/store/) — store listings and the [privacy policy](docs/store/PRIVACY_POLICY.md).
-- [docs/user-stories/](docs/user-stories/) — the user-story backlog.
-- [docs/beta/](docs/beta/), [docs/workflow/](docs/workflow/), [docs/archive/](docs/archive/) — beta triage, workflow notes, and history.
+- [docs/release/](docs/release/) — release process.
+- [docs/PRIVACY_POLICY.md](docs/PRIVACY_POLICY.md) — privacy policy.
+- [docs/user-stories/](docs/user-stories/) — open user stories.
+- [docs/workflow/](docs/workflow/) — story workflow.
+- [docs/archive/](docs/archive/) — closed stories and outdated docs, kept for history.
 
 ## Getting started
 
@@ -199,4 +199,4 @@ Questions or feedback: **hellowerecratewise@gmail.com**.
 - **Discogs:** data from the Discogs API falls under the
   Discogs API terms (see [discogs.com/developers](https://www.discogs.com/developers)),
   not under this license. Cratewise is not affiliated with Discogs.
-- **Privacy:** see the [privacy policy](docs/store/PRIVACY_POLICY.md).
+- **Privacy:** see the [privacy policy](docs/PRIVACY_POLICY.md).

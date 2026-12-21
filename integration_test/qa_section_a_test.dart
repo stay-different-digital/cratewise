@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 
 /// Drives Section A (First launch and setup) of
-/// docs/qa/PHASE_10_DEVICE_VALIDATION.md on a real device or simulator.
+/// docs/archive/qa/PHASE_10_DEVICE_VALIDATION.md on a real device or simulator.
 ///
 /// Not part of `flutter test` — run with:
 /// flutter drive --driver=test_driver/integration_test.dart \

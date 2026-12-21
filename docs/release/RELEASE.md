@@ -2,8 +2,8 @@
 
 Since 2026-11-16 Cratewise is **not** published to the App Store or Google
 Play. A release is a version tag on GitHub plus a signed Android APK attached
-to a GitHub Release. The older store documents in this folder and in
-`docs/store/` are kept for history only.
+to a GitHub Release. The older store documents are in
+`docs/archive/` for history only.
 
 ## 1. Check
 
